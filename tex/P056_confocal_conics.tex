@@ -1,0 +1,1343 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric,patterns}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={The Gronchi--Bau--Grassi Coplanar Conjecture Is False: Exact Stationary-Point Maxima Are 12 (Coplanar Ellipses) and 5 (Non-Obtuse Parabolas)},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\coordsRminus}{(-7.1,0.4802) (-7.0165,0.3966) (-6.9329,0.3131) (-6.8494,0.2296) (-6.7658,0.146) (-6.6823,0.0625) (-6.5987,-0.0211) (-6.5152,-0.1046) (-6.4316,-0.1882) (-6.3481,-0.2717) (-6.2646,-0.3552) (-6.181,-0.4388) (-6.0975,-0.5223) (-6.0139,-0.6058) (-5.9304,-0.6894) (-5.8468,-0.7729) (-5.7633,-0.8564) (-5.6797,-0.94) (-5.5962,-1.0235) (-5.5127,-1.107) (-5.4291,-1.1905) (-5.3456,-1.274) (-5.262,-1.3576) (-5.1785,-1.441) (-5.0949,-1.5245) (-5.0114,-1.608) (-4.9278,-1.6915) (-4.8443,-1.7749) (-4.7608,-1.8583) (-4.6772,-1.9417) (-4.5937,-2.025) (-4.5101,-2.1083) (-4.4266,-2.1916) (-4.343,-2.2748) (-4.2595,-2.3579) (-4.1759,-2.441) (-4.0924,-2.5239) (-4.0089,-2.6067) (-3.9253,-2.6893) (-3.8418,-2.7718) (-3.7582,-2.854) (-3.6747,-2.936) (-3.5911,-3.0176) (-3.5076,-3.0988) (-3.4241,-3.1796) (-0.118,-3.1734) (-0.1067,-3.0783) (-0.0955,-2.9706) (-0.0843,-2.8469) (-0.073,-2.702) (-0.0618,-2.5278) (-0.0506,-2.3108) (-0.0393,-2.0258) (-0.0281,-1.617) (-0.0169,-0.9264) (-0.0056,0.0548) (0.0056,0.2412) (0.0169,0.3417) (0.0281,0.4484) (0.0393,0.5606) (0.0506,0.6731) (0.0618,0.7817) (0.073,0.8842) (0.0843,0.9797) (0.0955,1.0682) (0.1067,1.15) (0.118,1.2257) (0.1292,1.2957) (0.1404,1.3608) (0.1517,1.4212) (0.1629,1.4776) (0.1742,1.5304) (0.1854,1.5797) (0.1966,1.6261) (0.2079,1.6697) (0.2191,1.7108) (0.2303,1.7495) (0.2416,1.7862) (0.2528,1.8208) (0.264,1.8537) (0.2753,1.8849) (0.2865,1.9145) (0.2978,1.9426) (0.309,1.9694) (0.3202,1.9949) (0.3315,2.0192) (0.3427,2.0423) (0.3539,2.0644) (0.3652,2.0854) (0.3764,2.1055) (0.3876,2.1247) (0.3989,2.1431) (0.4101,2.1606) (0.4213,2.1774) (0.4326,2.1934) (0.4438,2.2087) (0.4551,2.2233) (0.4663,2.2373) (0.4775,2.2507) (0.4888,2.2635) (0.5,2.2758) (0.5582,2.3312) (0.6165,2.3751) (0.6747,2.4097) (0.7329,2.4367) (0.7911,2.4574) (0.8494,2.4729) (0.9076,2.484) (0.9658,2.4916) (1.0241,2.4961) (1.0823,2.4979) (1.1405,2.4974) (1.1987,2.4948) (1.257,2.4902) (1.3152,2.4839) (1.3734,2.4758) (1.4316,2.4661) (1.4899,2.4546) (1.5481,2.4414) (1.6063,2.4264) (1.6646,2.4097) (1.7228,2.3911) (1.781,2.3707) (1.8392,2.3483) (1.8975,2.324) (1.9557,2.2977) (2.0139,2.2693) (2.0722,2.239) (2.1304,2.2068) (2.1886,2.1726) (2.2468,2.1365) (2.3051,2.0986) (2.3633,2.0589) (2.4215,2.0176) (2.4797,1.9747) (2.538,1.9303) (2.5962,1.8846) (2.6544,1.8376) (2.7127,1.7895) (2.7709,1.7402) (2.8291,1.69) (2.8873,1.6389) (2.9456,1.5871) (3.0038,1.5345) (3.062,1.4812) (3.1203,1.4274) (3.1785,1.373) (3.2367,1.3182) (3.2949,1.263) (3.3532,1.2074) (3.4114,1.1516) (3.4696,1.0954) (3.5278,1.039) (3.5861,0.9823) (3.6443,0.9255) (3.7025,0.8685) (3.7608,0.8113) (3.819,0.754) (3.8772,0.6966) (3.9354,0.6391) (3.9937,0.5815) (4.0519,0.5238) (4.1101,0.4661) (4.1684,0.4083) (4.2266,0.3504) (4.2848,0.2925) (4.343,0.2346) (4.4013,0.1766) (4.4595,0.1186) (4.5177,0.0605) (4.5759,0.0025) (4.6342,-0.0556) (4.6924,-0.1137) (4.7506,-0.1718) (4.8089,-0.23) (4.8671,-0.2881) (4.9253,-0.3462) (4.9835,-0.4044) (5.0418,-0.4626) (5.1,-0.5208)}
+\newcommand{\coordsRtminus}{(-2.4215,3.1454) (-2.338,3.0866) (-2.2544,3.0311) (-2.1709,2.9794) (-2.0873,2.9314) (-2.0038,2.8874) (-1.9203,2.8474) (-1.8367,2.8112) (-1.7532,2.7788) (-1.6696,2.7499) (-1.5861,2.7242) (-1.5025,2.7013) (-1.419,2.6808) (-1.3354,2.6621) (-1.2519,2.6447) (-1.1684,2.6278) (-1.0848,2.6104) (-1.0013,2.5915) (-0.9177,2.5696) (-0.8342,2.543) (-0.7506,2.5093) (-0.6671,2.4654) (-0.5835,2.4074) (-0.5,2.3298) (-0.4888,2.3174) (-0.4775,2.3046) (-0.4663,2.2912) (-0.4551,2.2773) (-0.4438,2.2628) (-0.4326,2.2476) (-0.4213,2.2319) (-0.4101,2.2154) (-0.3989,2.1982) (-0.3876,2.1803) (-0.3764,2.1616) (-0.3652,2.1421) (-0.3539,2.1217) (-0.3427,2.1003) (-0.3315,2.078) (-0.3202,2.0547) (-0.309,2.0302) (-0.2978,2.0046) (-0.2865,1.9778) (-0.2753,1.9496) (-0.264,1.9201) (-0.2528,1.889) (-0.2416,1.8563) (-0.2303,1.8218) (-0.2191,1.7855) (-0.2079,1.7471) (-0.1966,1.7066) (-0.1854,1.6636) (-0.1742,1.618) (-0.1629,1.5696) (-0.1517,1.5179) (-0.1404,1.4628) (-0.1292,1.4038) (-0.118,1.3406) (-0.1067,1.2725) (-0.0955,1.1992) (-0.0843,1.1199) (-0.073,1.0342) (-0.0618,0.9415) (-0.0506,0.8415) (-0.0393,0.7339) (-0.0281,0.6178) (-0.0169,0.4734) (-0.0056,-0.1865) (0.0056,-1.163) (0.0169,-1.7175) (0.0281,-2.0902) (0.0393,-2.3653) (0.0506,-2.5792) (0.0618,-2.7518) (0.073,-2.8953) (0.0843,-3.0175) (0.0955,-3.1236)}
+\newcommand{\coordsRplus}{(-7.1,3.0822) (-7.0165,2.9987) (-6.9329,2.9152) (-6.8494,2.8316) (-6.7658,2.7481) (-6.6823,2.6645) (-6.5987,2.581) (-6.5152,2.4974) (-6.4316,2.4139) (-6.3481,2.3304) (-6.2646,2.2468) (-6.181,2.1633) (-6.0975,2.0797) (-6.0139,1.9962) (-5.9304,1.9127) (-5.8468,1.8291) (-5.7633,1.7456) (-5.6797,1.6621) (-5.5962,1.5786) (-5.5127,1.495) (-5.4291,1.4115) (-5.3456,1.328) (-5.262,1.2445) (-5.1785,1.161) (-5.0949,1.0775) (-5.0114,0.9941) (-4.9278,0.9106) (-4.8443,0.8272) (-4.7608,0.7438) (-4.6772,0.6604) (-4.5937,0.577) (-4.5101,0.4937) (-4.4266,0.4105) (-4.343,0.3273) (-4.2595,0.2441) (-4.1759,0.1611) (-4.0924,0.0782) (-4.0089,-0.0046) (-3.9253,-0.0873) (-3.8418,-0.1697) (-3.7582,-0.252) (-3.6747,-0.3339) (-3.5911,-0.4155) (-3.5076,-0.4968) (-3.4241,-0.5775) (-3.3405,-0.6577) (-3.257,-0.7372) (-3.1734,-0.8159) (-3.0899,-0.8937) (-3.0063,-0.9703) (-2.9228,-1.0456) (-2.8392,-1.1194) (-2.7557,-1.1914) (-2.6722,-1.2613) (-2.5886,-1.3289) (-2.5051,-1.3938) (-2.4215,-1.4558) (-2.338,-1.5146) (-2.2544,-1.5699) (-2.1709,-1.6215) (-2.0873,-1.6692) (-2.0038,-1.713) (-1.9203,-1.7527) (-1.8367,-1.7883) (-1.7532,-1.8201) (-1.6696,-1.8481) (-1.5861,-1.8726) (-1.5025,-1.8939) (-1.419,-1.9121) (-1.3354,-1.9275) (-1.2519,-1.9405) (-1.1684,-1.9513) (-1.0848,-1.9602) (-1.0013,-1.9672) (-0.9177,-1.9727) (-0.8342,-1.9767) (-0.7506,-1.9792) (-0.6671,-1.9803) (-0.5835,-1.9798) (-0.5,-1.9772) (-0.4888,-1.9767) (-0.4775,-1.9761) (-0.4663,-1.9755) (-0.4551,-1.9748) (-0.4438,-1.974) (-0.4326,-1.9732) (-0.4213,-1.9723) (-0.4101,-1.9713) (-0.3989,-1.9702) (-0.3876,-1.969) (-0.3764,-1.9678) (-0.3652,-1.9664) (-0.3539,-1.9649) (-0.3427,-1.9632) (-0.3315,-1.9614) (-0.3202,-1.9595) (-0.309,-1.9574) (-0.2978,-1.955) (-0.2865,-1.9524) (-0.2753,-1.9496) (-0.264,-1.9465) (-0.2528,-1.943) (-0.2416,-1.9391) (-0.2303,-1.9348) (-0.2191,-1.93) (-0.2079,-1.9245) (-0.1966,-1.9182) (-0.1854,-1.9111) (-0.1742,-1.9029) (-0.1629,-1.8934) (-0.1517,-1.8822) (-0.1404,-1.8689) (-0.1292,-1.853) (-0.118,-1.8336) (-0.1067,-1.8096) (-0.0955,-1.7792) (-0.0843,-1.74) (-0.073,-1.6877) (-0.0618,-1.6156) (-0.0506,-1.5114) (-0.0393,-1.3515) (-0.0281,-1.0811) (-0.0169,-0.5423) (-0.0056,0.2749) (0.0056,0.2894) (0.0169,0.2161) (0.0281,0.1539) (0.0393,0.1074) (0.0506,0.0742) (0.0618,0.0506) (0.073,0.0339) (0.0843,0.0217) (0.0955,0.0128) (0.1067,0.006) (0.118,0.0008) (0.1292,-0.0033) (0.1404,-0.0066) (0.1517,-0.0092) (0.1629,-0.0115) (0.1742,-0.0134) (0.1854,-0.015) (0.1966,-0.0164) (0.2079,-0.0176) (0.2191,-0.0187) (0.2303,-0.0197) (0.2416,-0.0206) (0.2528,-0.0214) (0.264,-0.0222) (0.2753,-0.0229) (0.2865,-0.0236) (0.2978,-0.0242) (0.309,-0.0248) (0.3202,-0.0254) (0.3315,-0.026) (0.3427,-0.0265) (0.3539,-0.027) (0.3652,-0.0275) (0.3764,-0.028) (0.3876,-0.0285) (0.3989,-0.029) (0.4101,-0.0295) (0.4213,-0.03) (0.4326,-0.0304) (0.4438,-0.0309) (0.4551,-0.0314) (0.4663,-0.0319) (0.4775,-0.0323) (0.4888,-0.0328) (0.5,-0.0333) (0.5582,-0.0358) (0.6165,-0.0385) (0.6747,-0.0414) (0.7329,-0.0446) (0.7911,-0.048) (0.8494,-0.0519) (0.9076,-0.0562) (0.9658,-0.0611) (1.0241,-0.0665) (1.0823,-0.0725) (1.1405,-0.0793) (1.1987,-0.0869) (1.257,-0.0954) (1.3152,-0.1049) (1.3734,-0.1155) (1.4316,-0.1272) (1.4899,-0.1403) (1.5481,-0.1548) (1.6063,-0.1707) (1.6646,-0.1883) (1.7228,-0.2075) (1.781,-0.2285) (1.8392,-0.2513) (1.8975,-0.276) (1.9557,-0.3026) (2.0139,-0.3311) (2.0722,-0.3616) (2.1304,-0.394) (2.1886,-0.4284) (2.2468,-0.4646) (2.3051,-0.5026) (2.3633,-0.5423) (2.4215,-0.5837) (2.4797,-0.6266) (2.538,-0.671) (2.5962,-0.7168) (2.6544,-0.7638) (2.7127,-0.812) (2.7709,-0.8612) (2.8291,-0.9115) (2.8873,-0.9626) (2.9456,-1.0145) (3.0038,-1.0671) (3.062,-1.1204) (3.1203,-1.1742) (3.1785,-1.2285) (3.2367,-1.2834) (3.2949,-1.3386) (3.3532,-1.3942) (3.4114,-1.45) (3.4696,-1.5062) (3.5278,-1.5627) (3.5861,-1.6193) (3.6443,-1.6761) (3.7025,-1.7332) (3.7608,-1.7903) (3.819,-1.8476) (3.8772,-1.905) (3.9354,-1.9625) (3.9937,-2.0201) (4.0519,-2.0778) (4.1101,-2.1356) (4.1684,-2.1934) (4.2266,-2.2512) (4.2848,-2.3091) (4.343,-2.3671) (4.4013,-2.425) (4.4595,-2.4831) (4.5177,-2.5411) (4.5759,-2.5992) (4.6342,-2.6572) (4.6924,-2.7153) (4.7506,-2.7735) (4.8089,-2.8316) (4.8671,-2.8897) (4.9253,-2.9479) (4.9835,-3.006) (5.0418,-3.0642) (5.1,-3.1224)}
+\newcommand{\coordsRtplus}{(-5.1785,3.1606) (-5.0949,3.0771) (-5.0114,2.9936) (-4.9278,2.9102) (-4.8443,2.8267) (-4.7608,2.7433) (-4.6772,2.66) (-4.5937,2.5766) (-4.5101,2.4933) (-4.4266,2.41) (-4.343,2.3268) (-4.2595,2.2437) (-4.1759,2.1607) (-4.0924,2.0777) (-4.0089,1.9949) (-3.9253,1.9123) (-3.8418,1.8298) (-3.7582,1.7476) (-3.6747,1.6656) (-3.5911,1.584) (-3.5076,1.5028) (-3.4241,1.422) (-3.3405,1.3418) (-3.257,1.2623) (-3.1734,1.1836) (-3.0899,1.1058) (-3.0063,1.0292) (-2.9228,0.9538) (-2.8392,0.8801) (-2.7557,0.8081) (-2.6722,0.7381) (-2.5886,0.6705) (-2.5051,0.6055) (-2.4215,0.5434) (-2.338,0.4846) (-2.2544,0.4292) (-2.1709,0.3775) (-2.0873,0.3297) (-2.0038,0.2858) (-1.9203,0.2459) (-1.8367,0.21) (-1.7532,0.178) (-1.6696,0.1496) (-1.5861,0.1248) (-1.5025,0.1031) (-1.419,0.0844) (-1.3354,0.0682) (-1.2519,0.0545) (-1.1684,0.0427) (-1.0848,0.0327) (-1.0013,0.0243) (-0.9177,0.0171) (-0.8342,0.0111) (-0.7506,0.0059) (-0.6671,0.0016) (-0.5835,-0.002) (-0.5,-0.005) (-0.4888,-0.0054) (-0.4775,-0.0057) (-0.4663,-0.0061) (-0.4551,-0.0064) (-0.4438,-0.0067) (-0.4326,-0.007) (-0.4213,-0.0073) (-0.4101,-0.0076) (-0.3989,-0.0078) (-0.3876,-0.0081) (-0.3764,-0.0083) (-0.3652,-0.0085) (-0.3539,-0.0087) (-0.3427,-0.0089) (-0.3315,-0.0091) (-0.3202,-0.0092) (-0.309,-0.0093) (-0.2978,-0.0094) (-0.2865,-0.0095) (-0.2753,-0.0095) (-0.264,-0.0095) (-0.2528,-0.0094) (-0.2416,-0.0093) (-0.2303,-0.0091) (-0.2191,-0.0089) (-0.2079,-0.0085) (-0.1966,-0.0081) (-0.1854,-0.0075) (-0.1742,-0.0068) (-0.1629,-0.0059) (-0.1517,-0.0048) (-0.1404,-0.0033) (-0.1292,-0.0015) (-0.118,0.0008) (-0.1067,0.0039) (-0.0955,0.0078) (-0.0843,0.013) (-0.073,0.0199) (-0.0618,0.0293) (-0.0506,0.0421) (-0.0393,0.0596) (-0.0281,0.0819) (-0.0169,0.0894) (-0.0056,-0.4066) (0.0056,-1.2112) (0.0169,-1.5918) (0.0281,-1.7957) (0.0393,-1.9121) (0.0506,-1.9803) (0.0618,-2.0208) (0.073,-2.045) (0.0843,-2.0596) (0.0955,-2.0682) (0.1067,-2.0732) (0.118,-2.076) (0.1292,-2.0773) (0.1404,-2.0777) (0.1517,-2.0774) (0.1629,-2.0768) (0.1742,-2.076) (0.1854,-2.075) (0.1966,-2.074) (0.2079,-2.0729) (0.2191,-2.0719) (0.2303,-2.0708) (0.2416,-2.0698) (0.2528,-2.0688) (0.264,-2.0678) (0.2753,-2.0669) (0.2865,-2.066) (0.2978,-2.0652) (0.309,-2.0644) (0.3202,-2.0637) (0.3315,-2.063) (0.3427,-2.0624) (0.3539,-2.0618) (0.3652,-2.0612) (0.3764,-2.0607) (0.3876,-2.0602) (0.3989,-2.0598) (0.4101,-2.0594) (0.4213,-2.059) (0.4326,-2.0586) (0.4438,-2.0583) (0.4551,-2.058) (0.4663,-2.0578) (0.4775,-2.0575) (0.4888,-2.0573) (0.5,-2.0572) (0.5582,-2.0566) (0.6165,-2.0568) (0.6747,-2.0575) (0.7329,-2.0587) (0.7911,-2.0606) (0.8494,-2.063) (0.9076,-2.0661) (0.9658,-2.0698) (1.0241,-2.0742) (1.0823,-2.0794) (1.1405,-2.0854) (1.1987,-2.0923) (1.257,-2.1002) (1.3152,-2.1092) (1.3734,-2.1193) (1.4316,-2.1306) (1.4899,-2.1433) (1.5481,-2.1575) (1.6063,-2.1732) (1.6646,-2.1905) (1.7228,-2.2095) (1.781,-2.2303) (1.8392,-2.2529) (1.8975,-2.2774) (1.9557,-2.3039) (2.0139,-2.3323) (2.0722,-2.3627) (2.1304,-2.3951) (2.1886,-2.4293) (2.2468,-2.4655) (2.3051,-2.5034) (2.3633,-2.5431) (2.4215,-2.5844) (2.4797,-2.6273) (2.538,-2.6717) (2.5962,-2.7174) (2.6544,-2.7644) (2.7127,-2.8126) (2.7709,-2.8618) (2.8291,-2.912) (2.8873,-2.9631) (2.9456,-3.015) (3.0038,-3.0676) (3.062,-3.1209) (3.1203,-3.1747)}
+
+
+\title[The Gronchi--Ba\`u--Grassi Coplanar Conjecture Is False]{The Gronchi--Ba\`u--Grassi Coplanar Conjecture Is False: Exact Stationary-Point Maxima Are 12 (Coplanar Ellipses) and 5 (Non-Obtuse Parabolas)}
+\author{Dave Goel}
+\subjclass[2020]{Primary 70F15; Secondary 70F10, 14P05, 65G20}
+\keywords{Keplerian orbits, confocal conics, minimum orbit intersection distance, stationary points of squared distance, BKK mixed volume, interval arithmetic}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 9, 2026. This version: December 9, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Kholshevnikov and Vassiliev (1999) and Gronchi (2002) asked for the maximum number of real stationary points of the squared distance between two distinct confocal Keplerian conics in $\mathbb{R}^3$ (Problem~8 of Albouy, Cabral, and Santos, 2012). In 2023, Gronchi, Ba\`u, and Grassi proved a coplanar upper bound of twelve for two ellipses and conjectured ten. We disprove this conjecture via an explicit rational pair of coplanar confocal ellipses with twelve nondegenerate real stationary points, fixing twelve as the sharp coplanar maximum. Counted with full complex intersection multiplicity, we also prove that every distinct spatial pair of noncircular confocal ellipses has at most sixteen stationary points, give a computer-free proof of the sharp bound ten for a circle and spatial confocal ellipse (complementing Mishra and Senthilkumar, November~2026), prove the sharp bound five for confocal parabolas with non-obtuse axis angle, and certify the spatial bound twelve over $86.6\%$ of a compact six-dimensional coordinate atlas.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+This paper disproves the coplanar confocal ellipses conjecture of Gronchi, Ba\`u, and Grassi \cite[\S 7]{GBG2023}, establishes sharp full-multiplicity stationary-point bounds across three confocal conic families, and provides outward-rounded interval certification across $86.64\%$ of the coordinate volume of a compact six-dimensional parameter atlas for two spatial confocal ellipses (Figure~\ref{fig:before-after} and Table~\ref{tab:summary}).
+
+Bounding the number of stationary points of the squared Euclidean distance $d^2(P_1, P_2) = \|P_1 - P_2\|^2$ between two confocal Keplerian conics $\mathcal{E}_1, \mathcal{E}_2 \subset \mathbb{R}^3$---orbits sharing a common focus $O$---is a classical problem at the intersection of celestial mechanics and real algebraic geometry. Because the Minimum Orbit Intersection Distance (MOID) between two Keplerian orbits is attained at a global minimum of $d^2$ among competing local minima, algebraic MOID algorithms locate all stationary points of $d^2$ simultaneously \cite{KV1999,Gronchi2002,MilaniGronchi2010}, and have been extended to arbitrary unbounded conic orbits \cite{Gronchi2005,BK2005}. Algebraic elimination yields generic complex upper bounds of $16$ for two confocal ellipses \cite{KV1999,Gronchi2002} and $12$ for a circle and a confocal ellipse \cite{Gronchi2002,Gronchi2005}, yet confocal examples in the literature attained at most $12$ and $10$, respectively. Featured as Problem~8 in the Smale-style open problem list of Albouy, Cabral, and Santos \cite{ACS2012}, the problem asks whether $12$ is maximal for two distinct noncircular confocal ellipses in $\mathbb{R}^3$ and whether the bound drops to $10$ when one orbit is circular. On 9~November~2026, Mishra and Senthilkumar \cite{MishraSenthilkumar2026} posted a four-parameter computer-assisted proof of the sharp bound $10$ for a circle and a spatial confocal ellipse. Earlier, Gronchi, Ba\`u, and Grassi \cite[\S 7]{GBG2023} proved an algebraic upper bound of $12$ for two coplanar confocal ellipses, exhibited a $10$-point example, and conjectured from extensive numerical searches that the coplanar maximum is at most $10$.
+
+Throughout, \emph{stationary points} (equivalently \emph{critical points} of $d^2$ \cite{Gronchi2002,GBG2023}) are counted with \emph{full local complex intersection multiplicity} $M(\mathcal{E}_1, \mathcal{E}_2)$ (Definition~\ref{def:mult}), so every distinct real stationary point contributes at least $1$ and every degenerate point at least $2$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.63cm, y=0.98cm, font=\small]
+  \definecolor{ruledRed}{RGB}{188,54,50}
+  \definecolor{priorCapRed}{RGB}{224,132,126}
+  \definecolor{capDot}{RGB}{168,224,182}
+  \definecolor{badgeGreen}{RGB}{22,132,68}
+  \definecolor{starGreen}{RGB}{72,228,130}
+  \definecolor{openGray}{gray}{0.90}
+
+  \begin{scope}[yshift=8.85cm, font=\scriptsize]
+    \fill[ruledRed] (-2.60,0.44) rectangle (-2.05,0.72);
+    \draw[black!85, line width=0.45pt] (-2.60,0.44) rectangle (-2.05,0.72);
+    \node[anchor=west, inner sep=3.5pt] at (-2.05,0.58) {Ruled out};
+
+    \fill[openGray] (1.15,0.44) rectangle (1.70,0.72);
+    \draw[black!85, line width=0.45pt] (1.15,0.44) rectangle (1.70,0.72);
+    \node[anchor=west, inner sep=3.5pt] at (1.70,0.58) {Open ($?$)};
+
+    \fill[priorCapRed] (4.85,0.44) rectangle (5.40,0.72);
+    \fill[pattern=north east lines, pattern color=black!45] (4.85,0.44) rectangle (5.40,0.72);
+    \draw[black!85, line width=0.45pt] (4.85,0.44) rectangle (5.40,0.72);
+    \node[anchor=west, inner sep=3.5pt] at (5.40,0.58) {Ruled out by prior comp.-assisted proof (Nov 2026)};
+
+    \node[star, star points=5, star point ratio=2.25, fill=starGreen, draw=black, line width=0.65pt, inner sep=1.9pt] at (-0.60,0.08) {};
+    \node[anchor=west, inner sep=5pt] at (-0.42,0.08) {Exact max (newly settled)};
+
+    \node[diamond, fill=starGreen, draw=black, line width=0.65pt, inner sep=2.0pt] at (7.30,0.08) {};
+    \node[anchor=west, inner sep=5pt] at (7.48,0.08) {New computer-free proof (same sharp max)};
+  \end{scope}
+
+  \foreach \gx in {5, 10, 12, 16} {
+    \draw[black!22, densely dotted, line width=0.6pt] (\gx, -0.18) -- (\gx, 8.45);
+  }
+
+  \foreach \gy in {1.94, 4.18, 6.42} {
+    \draw[black!18, line width=0.5pt] (-3.85, \gy) -- (19.6, \gy);
+  }
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-1.55, 7.34) {Coplanar\\ellipses};
+  \node[anchor=east, font=\scriptsize, text=black!75] at (-0.18, 7.78) {Before};
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.18, 6.90) {After};
+
+  \fill[ruledRed] (0, 7.54) rectangle (10, 8.02);
+  \fill[openGray] (10, 7.54) rectangle (12, 8.02);
+  \fill[ruledRed] (12, 7.54) rectangle (16, 8.02);
+  \draw[black!85, line width=0.6pt] (0, 7.54) rectangle (16, 8.02);
+  \draw[black!85, line width=0.6pt] (10, 7.54) -- (10, 8.02);
+  \draw[black!85, line width=0.6pt] (12, 7.54) -- (12, 8.02);
+  \node[font=\scriptsize\bfseries] at (11, 7.78) {$?$};
+  \node[font=\scriptsize, text=white] at (4.8, 7.78) {attained $10$};
+  \node[font=\scriptsize, text=white] at (14.0, 7.78) {$>12$ excluded};
+  \filldraw[fill=white, draw=black, line width=0.95pt] (10, 7.78) circle (3.3pt);
+  \node[above, font=\scriptsize, inner sep=2.5pt] at (10, 8.05) {conj.\ $=10$};
+
+  \fill[ruledRed] (0, 6.66) rectangle (16, 7.14);
+  \draw[black!85, line width=0.6pt] (0, 6.66) rectangle (16, 7.14);
+  \draw[->, >=stealth, black!85, line width=0.8pt] (10, 7.60) -- (10, 7.16);
+  \filldraw[fill=white, draw=ruledRed!85!black, line width=1.0pt] (10, 6.90) circle (4.4pt);
+  \draw[ruledRed!85!black, line width=1.35pt] (10, 6.90) +(-2.4pt,-2.4pt) -- +(2.4pt,2.4pt) +(-2.4pt,2.4pt) -- +(2.4pt,-2.4pt);
+  \node[fill=white, draw=ruledRed!75!black, rounded corners=1.2pt, inner sep=1.6pt, font=\tiny\bfseries, text=ruledRed!85!black] at (7.35, 6.90) {DISPROVED};
+  \node[star, star points=5, star point ratio=2.25, fill=starGreen, draw=black, line width=0.85pt, inner sep=2.8pt] at (12, 6.90) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=white, inner sep=8.5pt] at (12.18, 6.90) {exact $=12$};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-1.55, 5.10) {Circle $+$\\ellipse};
+  \node[anchor=east, font=\scriptsize, text=black!75] at (-0.18, 5.52) {Before};
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.18, 4.66) {After};
+
+  \fill[ruledRed] (0, 5.28) rectangle (10, 5.76);
+  \fill[priorCapRed] (10, 5.28) rectangle (12, 5.76);
+  \fill[pattern=north east lines, pattern color=black!45] (10, 5.28) rectangle (12, 5.76);
+  \fill[ruledRed] (12, 5.28) rectangle (16, 5.76);
+  \draw[black!85, line width=0.6pt] (0, 5.28) rectangle (16, 5.76);
+  \draw[black!85, line width=0.6pt] (10, 5.28) -- (10, 5.76);
+  \draw[black!85, line width=0.6pt] (12, 5.28) -- (12, 5.76);
+  \node[font=\scriptsize, text=white] at (4.8, 5.52) {attained $10$};
+  \node[font=\scriptsize, text=white] at (14.0, 5.52) {$>12$ excluded};
+  \filldraw[fill=capDot, draw=black, line width=0.85pt] (10, 5.52) circle (3.3pt);
+  \node[above, font=\scriptsize, inner sep=2.5pt] at (11.2, 5.79) {comp.-assisted $=10$ (Nov 2026)};
+
+  \fill[ruledRed] (0, 4.42) rectangle (16, 4.90);
+  \draw[black!85, line width=0.6pt] (0, 4.42) rectangle (16, 4.90);
+  \node[diamond, fill=starGreen, draw=black, line width=0.85pt, inner sep=2.8pt] at (10, 4.66) {};
+  \node[anchor=east, font=\scriptsize\bfseries, text=white, inner sep=8.0pt] at (9.85, 4.66) {exact $=10$ (computer-free)};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-1.55, 2.86) {Non-obtuse\\parabolas};
+  \node[anchor=east, font=\scriptsize, text=black!75] at (-0.18, 3.28) {Before};
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.18, 2.42) {After};
+
+  \fill[ruledRed] (0, 3.04) rectangle (1, 3.52);
+  \fill[openGray] (1, 3.04) rectangle (9, 3.52);
+  \fill[ruledRed] (9, 3.04) rectangle (16, 3.52);
+  \draw[black!85, line width=0.6pt] (0, 3.04) rectangle (16, 3.52);
+  \draw[black!85, line width=0.6pt] (1, 3.04) -- (1, 3.52);
+  \draw[black!85, line width=0.6pt] (9, 3.04) -- (9, 3.52);
+  \node[font=\scriptsize] at (5.0, 3.28) {$\le 9$ (alg.\ deg.\ [2, 5]), sharp $?$};
+  \node[font=\scriptsize, text=white] at (12.5, 3.28) {$>9$ excluded};
+
+  \fill[ruledRed] (0, 2.18) rectangle (16, 2.66);
+  \draw[black!85, line width=0.6pt] (0, 2.18) rectangle (16, 2.66);
+  \node[star, star points=5, star point ratio=2.25, fill=starGreen, draw=black, line width=0.85pt, inner sep=2.8pt] at (5, 2.42) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=white, inner sep=8.0pt] at (5.15, 2.42) {exact $=5$ (analytic $+$ interval)};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-1.55, 0.78) {Spatial\\ellipses};
+  \node[anchor=east, font=\scriptsize, text=black!75] at (-0.18, 1.24) {Before};
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.18, 0.36) {After};
+
+  \fill[ruledRed] (0, 1.00) rectangle (12, 1.48);
+  \fill[openGray] (12, 1.00) rectangle (16, 1.48);
+  \draw[black!85, line width=0.6pt] (0, 1.00) rectangle (16, 1.48);
+  \draw[black!85, line width=0.6pt] (12, 1.00) -- (12, 1.48);
+  \node[font=\scriptsize, text=white] at (6.0, 1.24) {attained $12$};
+  \node[font=\scriptsize] at (14.0, 1.24) {$12\text{--}16$ ($?$)};
+  \node[anchor=west, font=\tiny, text=black!75, inner sep=1.5pt] at (16.18, 1.24) {generic $\le 16$ [4, 7]};
+
+  \fill[ruledRed] (0, 0.12) rectangle (12, 0.60);
+  \fill[openGray] (12, 0.12) rectangle (16, 0.60);
+  \draw[black!85, line width=0.6pt] (0, 0.12) rectangle (16, 0.60);
+  \draw[black!85, line width=0.6pt] (12, 0.12) -- (12, 0.60);
+  \node[font=\scriptsize, text=white] at (6.0, 0.36) {attained $12$ (coplanar)};
+  \node[font=\scriptsize] at (14.0, 0.36) {$12\text{--}16$ ($?$)};
+  \node[anchor=west, align=left, font=\tiny, inner sep=1.5pt] at (16.18, 0.36) {$\le 16$ everywhere;\\{\bfseries\color{badgeGreen}$86.6\%$ atlas vol.\ $\le 12$}};
+
+  \draw[black, line width=0.8pt] (0, -0.22) -- (16, -0.22);
+  \foreach \k in {0, 2, 4, 6, 8, 10, 12, 14, 16} {
+    \draw[black, line width=0.7pt] (\k, -0.14) -- (\k, -0.32);
+    \node[below, font=\scriptsize] at (\k, -0.34) {$\k$};
+  }
+  \draw[black, line width=0.6pt] (5, -0.16) -- (5, -0.30);
+  \node[below, font=\scriptsize] at (5, -0.34) {$5$};
+  \node[below, font=\footnotesize] at (8.0, -0.82) {Candidate value of the maximum real stationary-point count $M_{\max}$ (confocal conics)};
+\end{tikzpicture}
+
+\caption{Before and after this paper for the maximum real stationary-point count $M_{\max}$ across four confocal conic families, drawn to scale on $[0, 16]$. Red bars mark values ruled out for $M_{\max}$ (below known attained bounds---including $M \ge 1$ by existence of a global minimum on Row~3---or above proved upper bounds); light gray bars ($?$) mark open intervals; red hatched bars mark $(10, 12]$ ruled out by the November~2026 computer-assisted proof of Mishra and Senthilkumar \cite{MishraSenthilkumar2026}. Bright green stars mark newly settled exact sharp maxima (coplanar ellipses $= 12$, Theorem~\ref{thm:B}; non-obtuse parabolas $= 5$, Theorem~\ref{thm:C}), while the bright green diamond marks our independent computer-free proof of $M_{\max} = 10$ for a circle and a spatial confocal ellipse (Theorem~\ref{thm:A}). For two spatial confocal ellipses, the global maximum $M_{\max} \in [12, 16]$ remains open (gray), while Theorem~\ref{thm:coprimality} upgrades generic $\le 16$ to $M \le 16$ everywhere and Theorem~\ref{thm:E} certifies $M \le 12$ across $86.64\%$ of the coordinate volume of a compact six-dimensional atlas (Figure~\ref{fig:atlas}).}
+\label{fig:before-after}
+\end{figure}
+
+Our first main result refutes the coplanar conjecture of Gronchi, Ba\`u, and Grassi \cite[\S 7]{GBG2023} completely by hand and settles the coplanar confocal ellipses problem.
+
+\begin{theorem}[Coplanar disproof and exact maximum $12$]\label{thm:B}
+Two distinct noncircular coplanar confocal ellipses can admit $12$ distinct nondegenerate real stationary points of $d^2$, attained on an explicit rational pair in Section~\ref{subsec:thmB-proof} and hence on an open parameter set, with Morse counts $4$ minima, $2$ maxima, and $6$ saddles. Combined with the algebraic upper bound $M \le 12$ of \cite[\S 7]{GBG2023} (upgraded to full local multiplicity in Lemma~\ref{lem:copl-upper}), the exact sharp maximum for two distinct noncircular coplanar confocal ellipses is $M_{\max} = 12$. When the major axes are collinear, the exact sharp full-multiplicity maximum is $6$ if the periapses (points closest to the shared focus) point in opposite directions and $10$ if they point in the same direction. By contrast, two non-confocal concentric coplanar ellipses can attain all $16$ nondegenerate real stationary points (Proposition~\ref{prop:nonconfocal16}).
+\end{theorem}
+
+The explicit rational counterexample in Section~\ref{subsec:thmB-proof} also explains why numerical searches missed $12$: the extra stationary pairs live inside a narrow high-eccentricity boundary layer (where one ellipse is much thinner than the other and their major axes differ by less than $2^\circ$) in which two parallel-normal stationary pairs lie within $10^{-6}$ and $10^{-4}$ radians of the degenerate normal-angle endpoints (Section~\ref{subsec:copl-setup} and Figure~\ref{fig:thmB}).
+
+Our remaining main results address all spatial confocal conic families:
+\begin{itemize}
+  \item \textbf{Uniform finiteness and $16$-root capacity (Theorem~\ref{thm:coprimality}, Section~\ref{sec:coprimality}).} For \emph{every} distinct pair of noncircular spatial confocal ellipses $\mathcal{E}_1 \ne \mathcal{E}_2$ in $\mathbb{R}^3$---including all coplanar, perpendicular, and equal-scale faces---the bivariate Laurent stationarity system is coprime, so the stationary locus is strictly zero-dimensional of total complex local intersection multiplicity at most $16$.
+  \item \textbf{Circle and spatial confocal ellipse: computer-free proof of $M \le 10$ (Theorem~\ref{thm:A}, Section~\ref{sec:thmA}).} For every circle centered at a focus of a noncircular ellipse in $\mathbb{R}^3$, $M \le 10$ with full local complex multiplicity, and $10$ is sharp on an open set of oblique configurations. Complementing the independent 9~November~2026 computer-assisted proof of Mishra and Senthilkumar \cite{MishraSenthilkumar2026}, our proof is completely computer-free and elementary line by line.
+  \item \textbf{Non-obtuse two confocal parabolas: sharp bound $M \le 5$ (Theorem~\ref{thm:C}, Section~\ref{sec:thmC}).} For any two distinct confocal parabolas in $\mathbb{R}^3$ whose periapsis directions form a non-obtuse angle ($0 \le \mathbf{u}_1 \cdot \mathbf{u}_2 \le 1$, including aligned axes), $M \le 5$ with full local complex multiplicity (sharp via an explicit rational $5$-point pair), proved by combining four self-contained analytic collars (Appendix~\ref{app:collars}), an elementary aligned-axis proof, and outward-rounded interval-arithmetic certification over $960$ compact tiles covering the remaining interior.
+  \item \textbf{Spatial two confocal ellipses: $86.64\%$ certified 6D atlas volume (Theorem~\ref{thm:E}, Section~\ref{sec:thmE}).} Mapping all distinct noncircular pairs into an exact $12$-chart compact six-dimensional atlas equipped with $16$ local boundary and corner sufficient tests, outward-rounded IEEE-754 and $256$-bit MPFR interval verifiers independently certify $M \le 12$ across $196{,}317{,}461$ closed leaf boxes over all $76{,}800$ base cubes ($46{,}591$ fully certified), achieving half-balanced coordinate-volume fraction $86.64\%$ (weighting the two inclination halves equally; unweighted $12$-chart ratio $87.22\%$; exact figures in Theorem~\ref{thm:E} and Table~\ref{tab:tally}). The remaining open residual ($13.36\%$ half-balanced / $12.78\%$ unweighted, including boundary-touching boxes) is explicitly tabulated.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of full-multiplicity stationary-point bounds $M$ across confocal conic families before and after this paper.}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+Subfamily & Best result before this paper & New result / status (this paper) \\
+\midrule
+Coplanar noncircular confocal ellipses (\S\ref{sec:thmB}) &
+$\le 12$ proved, $10$ attained, coplanar $\le 10$ conjectured \cite[\S 7]{GBG2023} (non-confocal $16$ known \cite{KV1999,Gronchi2002,ACS2012}) &
+\textbf{Theorem~\ref{thm:B} (computer-free):} Disproof of coplanar $\le 10$ via explicit rational $12$-point pair; exact sharp max $= 12$ (collinear: $6$ anti-aligned, $10$ aligned; self-contained non-confocal $16$ witness in Prop.~\ref{prop:nonconfocal16}) \\[4pt]
+Circle + confocal ellipse in $\mathbb{R}^3$ (\S\ref{sec:thmA}) &
+$\le 12$ algebraically \cite{Gronchi2002,Gronchi2005}; $\le 10$ via $4$-parameter computer-assisted proof \cite{MishraSenthilkumar2026} (9~Nov~2026) &
+\textbf{Theorem~\ref{thm:A} (computer-free):} Independent, completely computer-free elementary proof of $M \le 10$ (full multiplicity, sharp $10$) \\[4pt]
+Non-obtuse two confocal parabolas (\S\ref{sec:thmC}) &
+Algebraic degree $9$ formulation \cite{BK2005,Gronchi2005}; sharp bound open &
+\textbf{Theorem~\ref{thm:C} (analytic $+$ interval):} Complete proof of $M \le 5$ (sharp $5$ via explicit rational witness; four analytic collars + $960$ certified compact tiles) \\[4pt]
+Mixed parabola + confocal ellipse (\S\ref{sec:discussion}) &
+Algebraic degree $12$ formulation \cite{BK2005,Gronchi2005}; sharp bound open &
+\textbf{Exploratory progress (\S\ref{sec:discussion}, Conj.~\ref{conj:mixed10}):} Partial boundary-collar, cusp-wall, and $1$D contact-locus interval certifications recorded in companion archive; global $M \le 10$ open \\[4pt]
+Two spatial confocal ellipses in $\mathbb{R}^3$ (\S\ref{sec:thmE}) &
+$\le 16$ generic algebraic bound \cite{KV1999,Gronchi2002}; $12$ attained; $\le 12$ open \cite{ACS2012} &
+\textbf{Theorems~\ref{thm:coprimality} \& \ref{thm:E}:} Unconditional global coprimality ($M \le 16$ everywhere) + $86.639020\%$ half-balanced ($87.215829\%$ unweighted) 6D atlas certified $\le 12$ ($196.32\text{M}$ leaf boxes; $13.36\%$ residual open) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:coprimality} introduces the canonical confocal parametrization, local complex intersection multiplicity, and the elementary Newton-polygon proof of Theorem~\ref{thm:coprimality}. Section~\ref{sec:thmB} proves Theorem~\ref{thm:B} and Proposition~\ref{prop:nonconfocal16}. Section~\ref{sec:thmA} gives the computer-free proof of Theorem~\ref{thm:A}. Section~\ref{sec:thmC} proves Theorem~\ref{thm:C}, delegating the self-contained proofs of the four analytic collars to Appendix~\ref{app:collars}. Section~\ref{sec:thmE} develops the $12$-chart compact 6D atlas, the outward-rounded verification architecture, and Theorem~\ref{thm:E}, with the $16$-stratum sufficient-guard summary, per-chart exact-rational tally, and companion source-code registry collected in Appendix~\ref{app:tables}. Section~\ref{sec:discussion} discusses open problems (including partial mixed parabola--ellipse progress) and states three formal conjectures.
+
+\section{Global Algebraic Formulation and Coprimality}\label{sec:coprimality}
+
+\subsection{Canonical confocal parametrization and local multiplicity}\label{subsec:param}
+
+Let $\mathcal{E}_1, \mathcal{E}_2 \subset \mathbb{R}^3$ be two noncircular confocal ellipses sharing a focus at the origin $O = (0,0,0) \in \mathbb{R}^3$, with semi-major axes $a_1, a_2 > 0$, eccentricities $e_1, e_2 \in (0, 1)$, and minor-axis ratios $\beta_k := \sqrt{1 - e_k^2} \in (0, 1)$. Relabeling $\mathcal{E}_1 \leftrightarrow \mathcal{E}_2$ if necessary, we set $R := a_2 / a_1 > 0$ (with $R \le 1$ whenever convenient; in the rationalized coordinates of Section~\ref{sec:thmE}, $e_k = (1 - t_k^2)/(1 + t_k^2)$, $\beta_k = 2 t_k/(1 + t_k^2)$ for $t_k \in (0, 1)$, and $R = b(1 + t_2^2)/((1 - b)(1 + t_1^2))$ with $b \in (0, \frac{1}{2}]$).
+
+Choose an orthonormal frame $(\mathbf{u}_k, \mathbf{w}_k)$ in the plane $\Pi_k$ of $\mathcal{E}_k$ such that $\mathbf{u}_k$ points from the center toward periapsis (so the center of $\mathcal{E}_k$ is $-a_k e_k \mathbf{u}_k$). Each ellipse is parametrized by its eccentric anomaly $u, v \in \mathbb{R}/2\pi\mathbb{Z}$ as
+\begin{equation}\label{eq:orbit-param}
+\mathbf{r}_1(u) = a_1\big((\cos u - e_1)\mathbf{u}_1 + \beta_1\sin u\,\mathbf{w}_1\big), \qquad \mathbf{r}_2(v) = a_2\big((\cos v - e_2)\mathbf{u}_2 + \beta_2\sin v\,\mathbf{w}_2\big).
+\end{equation}
+Define the normalized two-dimensional orbit vectors and the $2 \times 2$ orbital-frame overlap matrix
+\begin{equation}\label{eq:overlap-Q}
+\hat P_k(\theta) := \begin{pmatrix} \cos\theta - e_k \\ \beta_k\sin\theta \end{pmatrix}, \qquad \hat P_k'(\theta) = \begin{pmatrix} -\sin\theta \\ \beta_k\cos\theta \end{pmatrix}, \qquad Q := \begin{pmatrix} \mathbf{u}_1^T \\ \mathbf{w}_1^T \end{pmatrix}\begin{pmatrix} \mathbf{u}_2 & \mathbf{w}_2 \end{pmatrix} \in \mathbb{R}^{2\times 2}.
+\end{equation}
+Let $I \in [0, \pi/2]$ be the unoriented dihedral angle (mutual inclination) between $\Pi_1$ and $\Pi_2$, and set $c := \cos I \in [0, 1]$. Replacing $\mathbf{w}_2 \mapsto -\mathbf{w}_2$ (which merely negates $v$) ensures $\det Q = +c \ge 0$, and the singular values of $Q$ are $\{1, c\}$. Explicitly, in terms of arguments of periapsis $\omega_1, \omega_2$ measured from a line of nodes $\mathbf{n} \in \Pi_1 \cap \Pi_2$,
+\begin{equation}\label{eq:Q-explicit}
+Q = \begin{pmatrix} \cos\omega_1\cos\omega_2 + c\sin\omega_1\sin\omega_2 & -\cos\omega_1\sin\omega_2 + c\sin\omega_1\cos\omega_2 \\ -\sin\omega_1\cos\omega_2 + c\cos\omega_1\sin\omega_2 & \sin\omega_1\sin\omega_2 + c\cos\omega_1\cos\omega_2 \end{pmatrix}.
+\end{equation}
+
+For the half squared distance $E(u, v) := \frac{1}{2}\|\mathbf{r}_1(u) - \mathbf{r}_2(v)\|^2$, using $\|\hat P_k(\theta)\|^2 = (1 - e_k\cos\theta)^2$, dividing $\partial_u E = 0$ by $a_1^2$ and $\partial_v E = 0$ by $a_1 a_2$ yields the exact analytic stationarity system on the complex torus $(\mathbb{C}/2\pi\mathbb{Z})^2$:
+\begin{align}
+F_1(u, v) &:= e_1\sin u(1 - e_1\cos u) - R\,\hat P_1'(u)^T Q \hat P_2(v) = 0, \label{eq:F1}\\
+F_2(u, v) &:= R\, e_2\sin v(1 - e_2\cos v) - \hat P_1(u)^T Q \hat P_2'(v) = 0. \label{eq:F2}
+\end{align}
+
+\begin{definition}[Full local complex intersection multiplicity]\label{def:mult}
+Whenever $\{F_1 = F_2 = 0\} \subset (\mathbb{C}/2\pi\mathbb{Z})^2$ is zero-dimensional, the \emph{full-multiplicity real stationary-point count} is
+\begin{equation}\label{eq:mult-def}
+M(\mathcal{E}_1, \mathcal{E}_2) \;:=\; \sum_{(u, v) \in (\mathbb{R}/2\pi\mathbb{Z})^2} \dim_{\mathbb{C}}\!\left(\frac{\mathcal{O}_{\mathbb{C}^2, (u, v)}}{(F_1, F_2)}\right).
+\end{equation}
+Every distinct real stationary point contributes at least $1$ to $M(\mathcal{E}_1, \mathcal{E}_2)$, and every degenerate stationary point contributes at least $2$.
+\end{definition}
+
+\subsection{Global coprimality and the BKK-\texorpdfstring{$16$}{16} theorem}\label{subsec:bkk16}
+
+Substituting $w := e^{iu} \in \mathbb{C}^*$ and $z := e^{iv} \in \mathbb{C}^*$ and clearing denominators defines the exact polynomials
+\begin{equation}\label{eq:H1H2}
+H_1(w, z) := 4 i\, w^2 z\, F_1(u, v) \in \mathbb{C}[w, z], \qquad H_2(w, z) := 4 i\, w z^2\, F_2(u, v) \in \mathbb{C}[w, z].
+\end{equation}
+Their generic containing Newton polygons are the lattice hexagons
+\begin{equation}\label{eq:newton-hex}
+\begin{aligned}
+N_1^{\rm gen} &= \operatorname{conv}\{(0,1),(1,0),(3,0),(4,1),(3,2),(1,2)\},\\
+N_2^{\rm gen} &= \operatorname{conv}\{(1,0),(0,1),(0,3),(1,4),(2,3),(2,1)\}.
+\end{aligned}
+\end{equation}
+For special parameters (such as $Q = \operatorname{diag}(c, 1)$ with $c = \beta_1\beta_2$), an intermediate mixed corner coefficient can vanish so that $N(H_k) \subsetneq N_k^{\rm gen}$; monotonicity of mixed volume under polygon inclusion preserves the uniform upper bound $\mathrm{MV}(N(H_1), N(H_2)) \le \mathrm{MV}(N_1^{\rm gen}, N_2^{\rm gen}) = 16$, and the four extreme vertices $(0,1),(4,1)$ of $N(H_1)$ and $(1,0),(1,4)$ of $N(H_2)$ always remain nonzero for $e_1, e_2, R > 0$. Direct area calculation gives $\operatorname{Area}(N_1^{\rm gen}) = \operatorname{Area}(N_2^{\rm gen}) = 6$, while $N_1^{\rm gen} + N_2^{\rm gen} = \operatorname{conv}\{(2,0),(4,0),(6,2),(6,4),(4,6),(2,6),(0,4),(0,2)\}$ has area $36 - 4(2) = 28$. Hence the Bernstein--Khovanskii--Kushnirenko (BKK) mixed volume bound \cite{Bernshtein1975} gives
+\begin{equation}\label{eq:bkk16}
+\mathrm{MV}\big(N(H_1), N(H_2)\big) \;\le\; \mathrm{MV}\big(N_1^{\rm gen}, N_2^{\rm gen}\big) \;=\; 28 - 6 - 6 \;=\; 16.
+\end{equation}
+
+\begin{theorem}[Global coprimality and $16$-root complex capacity]\label{thm:coprimality}
+Let $e_1, e_2 \in (0, 1)$, $R > 0$, $c \in [0, 1]$, and let $Q \in \mathbb{R}^{2\times 2}$ have singular values $\{1, c\}$. Then $H_1(w, z)$ and $H_2(w, z)$ share a non-unit common factor in $\mathbb{C}[w^{\pm 1}, z^{\pm 1}]$ if and only if the two confocal ellipses coincide as point sets in $\mathbb{R}^3$ (i.e., $c = 1$, $R = 1$, $e_1 = e_2$, and $Q \in \{I_2, \operatorname{diag}(1, -1)\}$; under $\det Q = +c$, solely $Q = I_2$).
+
+Consequently, for every distinct pair of spatial confocal ellipses $\mathcal{E}_1 \ne \mathcal{E}_2$ (including all $c = 0$, $c = 1$, and $R = 1$ boundary faces), $\{F_1 = F_2 = 0\} \subset (\mathbb{C}/2\pi\mathbb{Z})^2$ is strictly zero-dimensional of total complex local intersection multiplicity at most $16$. In particular, if $(F_1, F_2)$ admits $k$ strictly non-real zeros (counted with multiplicity) in $(\mathbb{C}/2\pi\mathbb{Z})^2 \setminus (\mathbb{R}/2\pi\mathbb{Z})^2$, then $M(\mathcal{E}_1, \mathcal{E}_2) \le 16 - k$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $H_1, H_2$ share an irreducible factor $g(w, z) \in \mathbb{C}[w, z]$ not divisible by $w$ or $z$.
+
+\emph{Step 1 (Edge normals of $N(g)$).}
+In $H_1$, the unique rightmost vertex $(4,1)$ has coefficient $-e_1^2 \ne 0$ and the unique leftmost vertex $(0,1)$ has coefficient $+e_1^2 \ne 0$. Hence $F_1(u, v_0) \not\equiv 0$ for every $v_0$ (ruling out any horizontal factor $z - z_0$), and every outer normal $\nu = (p, q)$ with $|p| > |q|$ supports a single vertex of $N(H_1)$. Symmetrically, the unique top and bottom vertices $(1,4), (1,0)$ of $N(H_2)$ have coefficients $\mp R e_2^2 \ne 0$, ruling out vertical factors $w - w_0$ and all outer normals with $|q| > |p|$. Because $N(g)$ is a Minkowski summand of both $N(H_1)$ and $N(H_2)$, every outer edge normal of $N(g)$ lies in $\{(\pm 1, \pm 1)\}$.
+
+\emph{Step 2 (Classification of $N(g)$).}
+Since $g \mid H_1$ ($\deg_z H_1 = 2$) and $g \mid H_2$ ($\deg_w H_2 = 2$) with $g$ neither vertical nor horizontal, we have $1 \le \deg_w g, \deg_z g \le 2$. A lattice polygon inside a $2 \times 2$ box with all outer edge normals in $\{(\pm 1, \pm 1)\}$ is either:
+\begin{itemize}
+  \item \emph{Case A (unit diamond):} $N(g) = \operatorname{conv}\{(1,0),(2,1),(1,2),(0,1)\}$ up to translation, with $\deg_w g = \deg_z g = 2$; or
+  \item \emph{Case B (diagonal segment of slope $\pm 1$):} irreducibility over $\mathbb{C}$ forces $g$ to be linear, i.e., $z - \lambda w$ ($v = u + \delta$) or $w z - \lambda$ ($v = -u + \delta$) with $\lambda = e^{i\delta} \in \mathbb{C}^*$.
+\end{itemize}
+
+\emph{Step 3 (Eliminating Case A).}
+If $\deg_z g = 2$, the cofactor $q = H_1 / g$ has $\deg_z q = 0$ and $\deg_w q = 2$ with nonzero constant term. Picking any root $w_0 = e^{iu_0} \in \mathbb{C}^*$ of $q(w) = 0$ gives $F_1(u_0, v) \equiv 0$ for all $v \in \mathbb{C}$. Equating the constant, $\cos v$, and $\sin v$ coefficients of~\eqref{eq:F1} forces $Q^T \hat P_1'(u_0) = \mathbf{0}$ and $e_1\sin u_0(1 - e_1\cos u_0) = 0$.
+If $c > 0$, then $\det Q \ne 0$ forces $\hat P_1'(u_0) = (-\sin u_0, \beta_1\cos u_0)^T = \mathbf{0}$, impossible since $\beta_1 > 0$.
+If $c = 0$, then $Q = \boldsymbol{\alpha}\mathbf{q}^T$ ($\boldsymbol{\alpha} = (\alpha_1, \alpha_2)^T$, $\|\boldsymbol{\alpha}\| = \|\mathbf{q}\| = 1$), so $\boldsymbol{\alpha} \cdot \hat P_1'(u_0) = 0$ forces $u_0 \in \mathbb{R}$, whence $1 - e_1\cos u_0 > 0$ forces $\sin u_0 = 0$, $\hat P_1'(u_0) = (0, \pm\beta_1)^T$, and $\alpha_2 = 0$, i.e., $Q = \bigl(\begin{smallmatrix} q_1 & q_2 \\ 0 & 0 \end{smallmatrix}\bigr)$ with $q_1^2 + q_2^2 = 1$. Then $F_1(u, v) = \sin u \cdot \tilde g(u, v)$ with $\tilde g(u, v) = e_1(1 - e_1\cos u) + R(q_1(\cos v - e_2) + q_2\beta_2\sin v)$. If $\tilde g \mid F_2$ with $u$-independent cofactor $\tilde r(v)$ (as $\deg_w H_2 = \deg_w \tilde g = 2$), matching $\cos u$ forces $\tilde r(v) = e_1^{-2}(-q_1\sin v + q_2\beta_2\cos v)$. Equating the second harmonic of $\tilde r(v)\cdot R(q_1\cos v + q_2\beta_2\sin v)$ to $-R e_2^2\sin v\cos v$ yields: (i) from $\cos(2v)$, $R\beta_2 q_1 q_2 / e_1^2 = 0$, so $q_1 = 0$ or $q_2 = 0$; (ii) if $q_2 = 0$ ($q_1^2 = 1$), $-R / e_1^2 = -R e_2^2 \implies e_1 e_2 = 1$, impossible; (iii) if $q_1 = 0$ ($q_2^2 = 1$), $+R\beta_2^2 / e_1^2 = -R e_2^2$, impossible ($> 0$ versus $< 0$). Thus Case~A cannot occur for any $c \in [0, 1]$.
+
+\emph{Step 4 (Classifying Case B: $v = \sigma u + \delta$, $\sigma \in \{+1, -1\}$).}
+Substituting $v = \sigma u + \delta$ into $F_1 \equiv 0$ and $F_2 \equiv 0$:
+\begin{enumerate}
+  \item First-harmonic terms of $F_1$ ($e_1\sin u + R e_2(-Q_{11}\sin u + \beta_1 Q_{21}\cos u) \equiv 0$) force $Q_{21} = 0$ and $R e_2 Q_{11} = e_1$. Symmetrically, first-harmonic terms of $F_2$ force $Q_{12} = 0$ and $e_1 Q_{11} = R e_2$. Since $e_1, e_2, R > 0$, we get $Q_{11} = +1$, $R = e_1 / e_2$, and $Q = \operatorname{diag}(1, \epsilon c)$ with $\epsilon \in \{+1, -1\}$.
+  \item Using $-\sin u\cos(\sigma u + \delta) = -\frac{1}{2}\sin(2u + \sigma\delta) + \frac{\sigma}{2}\sin\delta$ and $\cos u\sin(\sigma u + \delta) = \frac{\sigma}{2}\sin(2u + \sigma\delta) + \frac{1}{2}\sin\delta$, the negative of the $0$th- and $2$nd-harmonic part of $F_1(u, \sigma u + \delta) \equiv 0$ is
+  \[
+  \frac{e_1^2}{2}\sin(2u) + \frac{R}{2}\Big[(-1 + \sigma\epsilon c\beta_1\beta_2)\sin(2u + \sigma\delta) + (\sigma + \epsilon c\beta_1\beta_2)\sin\delta\Big] \equiv 0.
+  \]
+  Matching the constant term and the $\cos(2u)$ term and subtracting yields $R\sigma\sin\delta = 0$, so $\sin\delta = 0$ and $\cos\delta = \tau \in \{+1, -1\}$.
+  \item Matching $\sin(2u)$ in $F_1$ (with $R = e_1/e_2$) gives $e_1 e_2 = \tau(1 - \sigma\epsilon c\beta_1\beta_2)$. Since $e_1 e_2 > 0$ and $1 - \sigma\epsilon c\beta_1\beta_2 \ge 1 - \beta_1\beta_2 > 0$, we must have $\tau = +1$ ($\delta = 0$) and $1 - e_1 e_2 = \sigma\epsilon c\beta_1\beta_2 \le c\beta_1\beta_2 \le \beta_1\beta_2$.
+  \item Because $(1 - \beta_1\beta_2)^2 - e_1^2 e_2^2 = (\beta_1 - \beta_2)^2 \ge 0$, we have $1 - e_1 e_2 \ge \beta_1\beta_2$ with equality if and only if $\beta_1 = \beta_2$. Hence equality forces $e_1 = e_2$, $R = 1$, $c = 1$, and $\sigma\epsilon = +1$, i.e., $\mathcal{E}_1 = \mathcal{E}_2$.
+\end{enumerate}
+
+Finally, when $H_1, H_2$ are coprime in $\mathbb{C}[w^{\pm 1}, z^{\pm 1}]$, Bernshtein's theorem \cite{Bernshtein1975} and~\eqref{eq:bkk16} bound the sum of local intersection multiplicities in $(\mathbb{C}^*)^2$ by $\mathrm{MV}(N(H_1), N(H_2)) \le 16$. Because $(u, v) \mapsto (e^{iu}, e^{iv})$ is a local biholomorphism $(\mathbb{C}/2\pi\mathbb{Z})^2 \xrightarrow{\sim} (\mathbb{C}^*)^2$, local intersection multiplicities agree identically.
+\end{proof}
+
+\section{Coplanar Confocal Ellipses: Disproof of the Bound \texorpdfstring{$10$}{10} and Exact Maximum \texorpdfstring{$12$}{12}}\label{sec:thmB}
+
+In this section we prove Theorem~\ref{thm:B} and Proposition~\ref{prop:nonconfocal16}. Let $\mathcal{E}_1, \mathcal{E}_2 \subset \mathbb{R}^2$ be two distinct noncircular confocal ellipses sharing focus $O = (0,0)$ with centers $\mathbf{c}_1 = -a_1 e_1(1,0)$ and $\mathbf{c}_2 = -a_2 e_2(\cos\omega, \sin\omega)$, where the relative periapsis angle satisfies $\omega := \omega_2 - \omega_1 \in [0, \pi]$ without loss of generality, semi-latus recta $\ell_k := a_k(1 - e_k^2)$, and focal-shift ratio $\lambda := (a_2 e_2)/(a_1 e_1) > 0$. (When one ellipse is circular, Section~\ref{subsec:thmA-boundary}(1) gives $M \le 6$; two distinct concentric circles are excluded as they have a one-dimensional continuum of stationary pairs.)
+
+\subsection{Transverse crossings, support-function ratios, and the upper bound \texorpdfstring{$12$}{12}}\label{subsec:copl-setup}
+
+\begin{lemma}[Transverse two-intersection criterion]\label{lem:transverse2}
+In polar coordinates $r_1(f) = \ell_1 / (1 + e_1\cos f)$ and $r_2(f) = \ell_2 / (1 + e_2\cos(f - \omega))$, the intersection equation $r_1(f) = r_2(f)$ is linear in $(\cos f, \sin f)$ with discriminant
+\[
+(\ell_2 e_1 - \ell_1 e_2\cos\omega)^2 + (\ell_1 e_2\sin\omega)^2 - (\ell_1 - \ell_2)^2 = (1 - e_1^2)(1 - e_2^2)\big(\|\mathbf{c}_1 - \mathbf{c}_2\|^2 - (a_1 - a_2)^2\big).
+\]
+Consequently, $\mathcal{E}_1$ and $\mathcal{E}_2$ intersect transversely in $2$ distinct points if and only if $|a_1 - a_2| < \|\mathbf{c}_1 - \mathbf{c}_2\|$.
+\end{lemma}
+
+\begin{proof}
+Expanding $\ell_1(1 + e_2\cos(f - \omega)) = \ell_2(1 + e_1\cos f)$ gives
+\[
+(\ell_2 e_1 - \ell_1 e_2\cos\omega)\cos f - \ell_1 e_2\sin\omega\sin f = \ell_1 - \ell_2,
+\]
+which has two distinct real roots on $S^1$ if and only if the discriminant above is strictly positive. Substituting $\ell_k = a_k(1 - e_k^2)$ and $\|\mathbf{c}_1 - \mathbf{c}_2\|^2 = a_1^2 e_1^2 + a_2^2 e_2^2 - 2 a_1 a_2 e_1 e_2\cos\omega$ yields the identity.
+\end{proof}
+
+\begin{lemma}[Bijective four-ratio classification of parallel-normal pairs]\label{lem:four-ratios}
+Let $\mathbf{e}(\theta) := (\cos\theta, \sin\theta) \in S^1$. The support functions $h_k(\theta) = \max_{P \in \mathcal{E}_k} (P \cdot \mathbf{e}(\theta)) = a_k\big(-e_k\cos(\theta - \omega_k) + D_k(\theta - \omega_k)\big)$, where $D_k(\psi) := \sqrt{1 - e_k^2\sin^2\psi}$ and $s_k(\psi) := e_k\cos\psi / D_k(\psi) \in [-e_k, e_k]$, satisfy
+\[
+h_k'(\theta) = a_k e_k \sin(\theta - \omega_k)\big(1 - s_k(\theta - \omega_k)\big).
+\]
+Non-intersection stationary pairs of $d^2$ correspond bijectively to critical points on $S^1$ of $F_-(\theta) := h_1(\theta) + h_2(\theta + \pi) > 0$ (opposite outer normals) and of $F_+(\theta) := h_1(\theta) - h_2(\theta)$ with $F_+(\theta) \ne 0$ (same outer normals; zeros where $F_+(\theta) = F_+'(\theta) = 0$ are same-normal internal tangencies, i.e., intersection points). For $\omega \in (0, \pi)$ (taking $\omega_1 = 0, \omega_2 = \omega$ without loss of generality), all critical points of $F_\pm$ lie in $I_+ = (\omega, \pi)$ or $I_- = (\omega + \pi, 2\pi)$, splitting bijectively and disjointly into roots on $\phi \in (\omega, \pi)$ of four smooth positive ratios (each tending to $+\infty$ as $\phi \to \omega^+$ and to $0^+$ as $\phi \to \pi^-$):
+\begin{equation}\label{eq:four-ratios}
+\begin{aligned}
+R_-(\phi) &= K(\phi)\frac{1-s_1(\phi)}{1+s_2(\phi-\omega)}, &
+\widetilde R_-(\phi) &= K(\phi)\frac{1+s_1(\phi)}{1-s_2(\phi-\omega)},\\
+R_+(\phi) &= K(\phi)\frac{1-s_1(\phi)}{1-s_2(\phi-\omega)}, &
+\widetilde R_+(\phi) &= K(\phi)\frac{1+s_1(\phi)}{1+s_2(\phi-\omega)},
+\end{aligned}
+\end{equation}
+where $K(\phi) := \sin\phi / \sin(\phi - \omega)$, each set equal to $\lambda$. Since $K(\phi)$, $1 + s_1(\phi)$, and $(1 - s_2(\phi - \omega))^{-1}$ all strictly decrease on $(\omega, \pi)$, $\widetilde R_-(\phi) = \lambda$ has a unique simple root for every $\omega \in (0, \pi)$.
+\end{lemma}
+
+\begin{proof}
+Differentiating $h_k$ yields $h_k'(\theta) = a_k e_k\sin(\theta - \omega_k)(1 - s_k(\theta - \omega_k))$. Since a common normal chord between strictly convex closed curves joins points with parallel tangents, non-intersection stationary pairs occur precisely where $F_-'(\theta) = h_1'(\theta) + h_2'(\theta + \pi) = 0$ (opposite outer normals, noting $h_2'(\theta + \pi) = -a_2 e_2\sin(\theta - \omega_2)(1 + s_2(\theta - \omega_2))$) or $F_+'(\theta) = h_1'(\theta) - h_2'(\theta) = 0$ with $F_+(\theta) \ne 0$ (same outer normals). Because $1 \pm s_k > 0$ everywhere, $\sin\theta$ and $\sin(\theta - \omega)$ must share the same sign, restricting $\theta$ to $(\omega, \pi) \cup (\omega + \pi, 2\pi)$. Setting $\phi = \theta$ on $(\omega, \pi)$ and $\phi = \theta - \pi$ on $(\omega + \pi, 2\pi)$ gives the four equations in~\eqref{eq:four-ratios}. On $(\omega, \pi)$, $K'(\phi) = -\sin\omega / \sin^2(\phi - \omega) < 0$ and $s_k'(\psi) = -e_k(1 - e_k^2)\sin\psi / D_k(\psi)^3 < 0$, so $\widetilde R_-(\phi)$ strictly decreases from $+\infty$ to $0^+$ and hits $\lambda$ at a unique simple root.
+\end{proof}
+
+\begin{lemma}[Degree-$5$ trigonometric upper bound and contact-multiplicity accounting]\label{lem:copl-upper}
+For any two distinct noncircular coplanar confocal ellipses with $0 < \omega < \pi$, the total real stationary-point count with full local complex intersection multiplicity satisfies $M(\mathcal{E}_1, \mathcal{E}_2) \le 12$: the parallel-tangent contribution is at most $10$ (cf.\ \cite[\S 7, pp.~19--20]{GBG2023}), and the intersection-multiplicity contribution (including multiplicity $2$ at an ordinary tangency) is at most $2$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbf{d}_k$ be the unit periapsis direction of $\mathcal{E}_k$, let $\mathbf{z} \in S^1$ be the radial unit vector on $\mathcal{E}_1$ ($\mathbf{r}_1 = \ell_1 \mathbf{z} / (1 + e_1\mathbf{d}_1\cdot\mathbf{z})$), set $\mathbf{w} := \mathbf{z} + e_1\mathbf{d}_1$ (parallel to the outward normal to $\mathcal{E}_1$), and let $\mathbf{m} := \mathbf{w}^\perp$ be its $90^\circ$ rotation. Put $L := \|\mathbf{w}\|^2 > 0$, $T := 1 + e_1\mathbf{d}_1\cdot\mathbf{z} > 0$, $H_k := \mathbf{m}\cdot\mathbf{d}_k$, and $J := \mathbf{d}_2\cdot\mathbf{w}$. The two points on $\mathcal{E}_2$ with tangents parallel to $T_{\mathbf{r}_1}\mathcal{E}_1$ have unit radial vectors $\mathbf{z}_2 = \alpha\mathbf{w} - e_2\mathbf{d}_2$, where
+\[
+L\alpha^2 - 2 e_2 J\alpha + (e_2^2 - 1) = 0.
+\]
+The two roots $\alpha_\pm(\mathbf{z})$ are real-analytic and distinct everywhere on $S^1$ since $L > 0$ and $e_2 < 1$. Clearing positive radial denominators in the remaining stationarity equation $(\mathbf{r}_1 - \mathbf{r}_2)\cdot\mathbf{m} = 0$ gives $A(\mathbf{z}) + B(\mathbf{z})\alpha = 0$, where $A := e_1\ell_1 H_1(1 - e_2^2) - e_2\ell_2 H_2 T$ and $B := e_1 e_2\ell_1 H_1 J$. Taking the norm over both $\alpha$-branches produces the trigonometric polynomial on $S^1$:
+\[
+P_{\rm copl}(\mathbf{z}) := L A^2 + 2 e_2 J A B + (e_2^2 - 1) B^2.
+\]
+Because $L$ has trigonometric degree $1$ and $A, B$ have degree at most $2$ on $S^1$, $P_{\rm copl}$ has trigonometric degree at most $5$. Moreover $P_{\rm copl}(\mathbf{d}_1) \ne 0$ (since $H_1 = 0$ while $H_2 = (1 + e_1)\sin\omega \ne 0$), so $P_{\rm copl}$ has at most $10$ real zeros on $S^1$ counted with multiplicity.
+
+To account for full local intersection multiplicity at contacts (including tangent intersections), write $\boldsymbol{\Delta} := \mathbf{r}_1 - \mathbf{r}_2$ and let $\mathbf{T}_1, \mathbf{T}_2$ be the unit tangents. Whenever $\boldsymbol{\Delta}\cdot\mathbf{T}_1 = 0$, writing $\boldsymbol{\Delta} = (\boldsymbol{\Delta}\cdot\mathbf{n}_1)\mathbf{n}_1$ factors the second stationarity equation as
+\[
+\boldsymbol{\Delta}\cdot\mathbf{T}_2 \;=\; (\boldsymbol{\Delta}\cdot\mathbf{n}_1)(\mathbf{n}_1\cdot\mathbf{T}_2) \;=\; (\boldsymbol{\Delta}\cdot\mathbf{n}_1)\det(\mathbf{T}_1, \mathbf{T}_2)
+\]
+up to a nonvanishing unit. At any contact ($\boldsymbol{\Delta} = \mathbf{0}$), $\boldsymbol{\Delta}\cdot\mathbf{T}_1 = 0$ has nonzero derivative along $\mathcal{E}_1$ and eliminates one curve parameter holomorphically. By additivity of local intersection multiplicity over product factors, $\det(\mathbf{T}_1, \mathbf{T}_2)$ contributes the parallel-tangent order bounded by $P_{\rm copl}$ (total $\le 10$ across $S^1$), while $\boldsymbol{\Delta}\cdot\mathbf{n}_1$ contributes the exact geometric intersection multiplicity of $\mathcal{E}_1$ and $\mathcal{E}_2$ at that contact ($1$ at a transverse crossing, $2$ at an ordinary tangency---for example, $1/r_1 = 1 + \frac{1}{2}\cos f$ and $1/r_2 = \frac{9}{8} + \frac{1}{2}\cos f + \frac{1}{8}\sin f$ have $P_{\rm copl}$ order $1$ and local stationarity length $1 + 2 = 3$). Because $r_1(f)^{-1} - r_2(f)^{-1}$ is a nonzero first harmonic plus a constant, the sum of all real intersection multiplicities is at most $2$, giving $M \le 10 + 2 = 12$ with full local multiplicity.
+\end{proof}
+
+\begin{remark}\label{rem:gbg-errata}
+Our proof of Lemma~\ref{lem:copl-upper} is completely self-contained and preserves full multiplicity at tangencies. Readers consulting the source manuscript of \cite[\S 7]{GBG2023} (\texttt{arXiv:2305.13900v2}) should note two minor typographical slips there: a missing radial factor $r_2$ in the displayed expression preceding the planar reduction, and an omitted orthogonality condition in the coplanar reduction setup; neither affects the degree-$5$ conclusion or our self-contained proof above. We also note that the planar conjecture of \cite[\S 7]{GBG2023} was recently recorded as an open hypothesis (\texttt{ConfocalEllipsesTenCriticalPointsConjecture}) in the Lean~4 formalization of \cite{GBG2023} at \url{https://github.com/google-deepmind/formal-papers-2023/tree/main/arxiv/2305.13900} and is refuted by Theorem~\ref{thm:B}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:B}: explicit rational \texorpdfstring{$12$}{12}-point counterexample and collinear bounds}\label{subsec:thmB-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Consider the exact rational orbital parameters (satisfying $e_k^2 + \beta_k^2 = 1$ and $C^2 + S^2 = 1$ identically):
+\begin{equation}\label{eq:thmB-witness}
+\begin{aligned}
+a_1 &= 1, & e_1 &= \frac{39999}{40001}, & \beta_1 &= \frac{400}{40001}, &
+e_2 &= \frac{399}{401}, & \beta_2 &= \frac{40}{401},\\
+a_2 &= \frac{21 e_1}{20 e_2}\;\; (\lambda = \tfrac{21}{20}), &
+C := \cos\omega &= \frac{4095}{4097}, & S := \sin\omega &= \frac{128}{4097}. &&
+\end{aligned}
+\end{equation}
+Here $0.0099 < \beta_1 < 0.0101$, $0.099 < \beta_2 < 0.101$, $0.029 < S < 0.032$, $C > 0.9994$, and $1 < a_2 < 1.056$ (Figure~\ref{fig:thmB}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \definecolor{colE1}{RGB}{24,90,168}
+  \definecolor{colE2}{RGB}{196,58,48}
+  \definecolor{colR1}{RGB}{196,52,44}
+  \definecolor{colR2}{RGB}{100,100,100}
+  \definecolor{colR3}{RGB}{26,118,196}
+  \definecolor{colR4}{RGB}{24,148,74}
+
+  \begin{axis}[
+    name=axA,
+    width=0.46\textwidth,
+    height=4.8cm,
+    xmin=-2.28, xmax=0.22,
+    ymin=-0.18, ymax=0.12,
+    xlabel={$x$},
+    ylabel={$y$ \ (vertical scale $5\times$)},
+    title={\footnotesize (a) Rational confocal pair~\eqref{eq:thmB-witness} ($\omega \approx 1.79^\circ$)},
+    title style={yshift=-2pt},
+    xlabel style={yshift=2pt},
+    ylabel style={yshift=-2pt},
+    tick label style={font=\tiny},
+    tick align=outside,
+    xtick pos=lower,
+    ytick pos=left,
+    grid=major,
+    grid style={black!10},
+    legend columns=2,
+    legend style={at={(0.5,-0.34)}, anchor=north, font=\tiny, fill=white, draw=black!35, inner sep=1.5pt, column sep=4pt, cells={anchor=west}},
+    clip=true,
+  ]
+    \addplot[colE1, line width=1.2pt, domain=0:360, samples=160]
+      ({cos(x) - 0.999950}, {0.010000*sin(x)});
+    \addlegendentry{$\mathcal{E}_1$ ($\beta_1 \approx 0.01$)}
+
+    \addplot[colE2, line width=1.1pt, densely dashed, domain=0:360, samples=160]
+      ({0.999512*(1.055210*(cos(x) - 0.995012)) - 0.031242*(0.105258*sin(x))},
+       {0.031242*(1.055210*(cos(x) - 0.995012)) + 0.999512*(0.105258*sin(x))});
+    \addlegendentry{$\mathcal{E}_2$ ($\beta_2 \approx 0.10$)}
+
+    \addplot[only marks, mark=diamond*, mark size=2.8pt, fill=colR4, draw=black]
+      coordinates {(-1.8916, 0.0045) (-1.9375, -0.0035)};
+    \addlegendentry{$2$ crossings ($d=0$)}
+
+    \addplot[forget plot, only marks, mark=*, mark size=2.1pt, black] coordinates {(0,0)};
+    \node[above right, font=\tiny\bfseries, inner sep=3.2pt] at (axis cs:0.01,0.008) {$O$};
+
+    \draw[->, >=stealth, black!75, line width=0.55pt] (axis cs:-1.90, 0.083) -- (axis cs:-1.895, 0.015);
+    \node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:-2.22, 0.095) {$2$ transverse crossings};
+  \end{axis}
+
+  \begin{axis}[
+    at={(axA.south east)},
+    anchor=south west,
+    xshift=1.44cm,
+    width=0.48\textwidth,
+    height=4.8cm,
+    xmin=-7.2, xmax=5.2,
+    ymin=-2.8, ymax=2.8,
+    xlabel={$\xi(\phi) = \log_{10}\!\bigl(\frac{\phi-\omega}{\pi-\phi}\bigr)$},
+    ylabel={$\log_{10}\!\bigl(R(\phi)/\lambda\bigr)$},
+    title={\footnotesize (b) Four ratio curves ($3+1+3+3=10$ roots)},
+    title style={yshift=-2pt},
+    xlabel style={yshift=2pt},
+    ylabel style={yshift=-3pt},
+    tick label style={font=\tiny},
+    tick align=outside,
+    xtick pos=lower,
+    ytick pos=left,
+    grid=major,
+    grid style={black!10},
+    legend columns=2,
+    legend style={at={(0.5,-0.34)}, anchor=north, font=\tiny, fill=white, draw=black!35, inner sep=1.5pt, column sep=6pt, cells={anchor=west}},
+    clip=true,
+  ]
+    \addplot[forget plot, black, line width=0.8pt, densely dotted] coordinates {(-7.2, 0) (5.2, 0)};
+
+    \addplot[colR1, line width=1.15pt] coordinates {\coordsRminus};
+    \addlegendentry{$R_-$ ($3$)}
+    \addplot[colR2, line width=1.0pt, densely dashdotted] coordinates {\coordsRtminus};
+    \addlegendentry{$\widetilde{R}_-$ ($1$)}
+    \addplot[colR3, line width=1.1pt, densely dashed] coordinates {\coordsRplus};
+    \addlegendentry{$R_+$ ($3$)}
+    \addplot[colR4, line width=1.2pt, dotted] coordinates {\coordsRtplus};
+    \addlegendentry{$\widetilde{R}_+$ ($3$)}
+
+    \addplot[forget plot, only marks, mark=*, mark size=1.8pt, fill=colR1, draw=black] coordinates {(-6.62, 0) (4.578, 0)};
+    \addplot[forget plot, only marks, mark=square*, mark size=1.7pt, fill=colR3, draw=black] coordinates {(-4.014, 0) (0.12, 0)};
+    \addplot[forget plot, only marks, mark=triangle*, mark size=2.1pt, fill=colR4, draw=black] coordinates {(-0.631, 0) (-0.122, 0)};
+    \addplot[forget plot, only marks, mark=o, mark size=3.4pt, black, line width=0.75pt] coordinates {(-0.009, 0)};
+
+    \draw[->, >=stealth, colR1, line width=0.6pt] (axis cs:-6.62, -1.66) -- (axis cs:-6.62, -0.15);
+    \node[anchor=south west, align=left, font=\tiny, text=colR1, inner sep=1.0pt] at (axis cs:-7.08, -2.72) {$\phi-\omega\approx$\\[-1pt]$7.5{\times}10^{-7}$};
+
+    \draw[->, >=stealth, black!80, line width=0.6pt] (axis cs:0.95, 0.62) -- (axis cs:0.16, 0.14);
+    \node[anchor=center, align=center, font=\tiny, inner sep=1.0pt] at (axis cs:1.55, 1.05) {$4$ roots\\[-1pt]($\phi\approx\pi/2$)};
+
+    \draw[->, >=stealth, colR1, line width=0.6pt] (axis cs:4.62, 1.92) -- (axis cs:4.58, 0.16);
+    \node[anchor=north east, align=right, font=\tiny, text=colR1, inner sep=1.0pt] at (axis cs:5.15, 2.74) {$\pi-\phi\approx$\\[-1pt]$8.2{\times}10^{-5}$};
+  \end{axis}
+\end{tikzpicture}
+
+\caption{The explicit rational $12$-point coplanar counterexample~\eqref{eq:thmB-witness} of Theorem~\ref{thm:B}. (a)~Confocal ellipses $\mathcal{E}_1$ ($\beta_1 = 400/40001 \approx 0.01$) and $\mathcal{E}_2$ ($\beta_2 = 40/401 \approx 0.10$) sharing focus $O$ at tilt $\omega = \arctan(128/4095) \approx 1.79^\circ$, shown with $5\times$ vertical magnification to expose the narrow high-eccentricity boundary layer and the $2$ transverse crossings near $x \approx -1.91$. (b)~Log-ratio plots $\log_{10}(R(\phi)/\lambda)$ of the four support-function ratios~\eqref{eq:four-ratios} against the monotone coordinate $\xi(\phi) = \log_{10}\!\bigl((\phi-\omega)/(\pi-\phi)\bigr)$, crossing zero ($R = \lambda = 21/20$) at $3 + 1 + 3 + 3 = 10$ simple parallel-normal roots. The two extremal roots of $R_-$ sit at $\phi - \omega \approx 7.46 \times 10^{-7}$ and $\pi - \phi \approx 8.21 \times 10^{-5}$ radians, explaining why uniform-grid numerical searches missed $12$.}
+\label{fig:thmB}
+\end{figure}
+
+\emph{1. Two transverse crossings.}
+We have $\|\mathbf{c}_1 - \mathbf{c}_2\|^2 = e_1^2[(1 - \lambda)^2 + 2\lambda(1 - C)] > 0.9998[0.0025 + 1.05(0.029)^2] > 0.0033 > 0.0032 > (a_2 - 1)^2$. By Lemma~\ref{lem:transverse2}, $\mathcal{E}_1$ and $\mathcal{E}_2$ intersect transversely in $2$ points and have zero tangencies.
+
+\emph{2. Parallel-normal roots via three test angles.}
+By Lemma~\ref{lem:four-ratios}, $\widetilde R_-(\phi) = 1.05$ has exactly $1$ root on $(\omega, \pi)$. Evaluating the other three ratios in~\eqref{eq:four-ratios} at three explicit angles:
+\begin{itemize}
+  \item At $\phi = \frac{\pi}{4}$: $K = (C - S)^{-1} < 1.034$, $1 - s_1 < 0.0101^2 / (2 \cdot 0.69^2) < 0.00011$, $s_2 > 0.98$, and $1 - s_2 > 0.099^2 / 2 > 0.0049$, whence $R_-(\frac{\pi}{4}), R_+(\frac{\pi}{4}), \widetilde R_+(\frac{\pi}{4}) < 1.034 \cdot (2 / 1.98) < 1.05$.
+  \item At $\phi = \frac{\pi}{2} + \omega$: $s_2 = 0$, $K = C > 0.9994$, and $-s_1 > 0.9$, whence $R_-(\frac{\pi}{2} + \omega) = R_+(\frac{\pi}{2} + \omega) > 0.9994(1.9) > 1.05$.
+  \item At $\phi = \frac{\pi}{2} - \omega$: $s_1 > 0.9$, $0 < s_2 < 2S/\beta_2 < 0.65$, and $K = C/\cos(2\omega) > 1$, whence $\widetilde R_+(\frac{\pi}{2} - \omega) > 1.9 / 1.65 > 1.05$.
+\end{itemize}
+Since each ratio tends to $+\infty$ as $\phi \to \omega^+$ and to $0^+$ as $\phi \to \pi^-$, the Intermediate Value Theorem gives at least $3$ distinct roots on $(\omega, \pi)$ for each of $R_- = 1.05$, $R_+ = 1.05$, and $\widetilde R_+ = 1.05$ (Figure~\ref{fig:thmB}(b)).
+
+\emph{3. Exact count, nondegeneracy, and Morse indices.}
+Summing yields at least $2 + 1 + 3 + 3 + 3 = 12$ distinct real stationary pairs. By Lemma~\ref{lem:copl-upper}, there are at most $10$ parallel-normal pairs counted with multiplicity, so all $10$ parallel-normal pairs and both transverse crossings are simple and nondegenerate. Along an ellipse parametrized by outward-normal angle $\theta$, the support point $\mathbf{x}_k(\theta) = h_k(\theta)\mathbf{e}(\theta) + h_k'(\theta)\mathbf{e}'(\theta)$ has arc-length derivative $\rho_k(\theta) = h_k(\theta) + h_k''(\theta) > 0$ (the radius of curvature). Differentiating $E(\theta_1, \theta_2) = \frac{1}{2}\|\mathbf{x}_1(\theta_1) - \mathbf{x}_2(\theta_2)\|^2$ at a parallel-normal critical point of signed separation $d = F_\pm(\theta)$ yields the $2 \times 2$ arc-length Hessian
+\begin{align*}
+H_{\rm arc} &= \begin{pmatrix} 1 - d/\rho_1 & -1 \\ -1 & 1 + d/\rho_2 \end{pmatrix} \quad (\text{same normals } F_+),\\
+H_{\rm arc} &= \begin{pmatrix} 1 - d/\rho_1 & 1 \\ 1 & 1 - d/\rho_2 \end{pmatrix} \quad (\text{opposite normals } F_-),
+\end{align*}
+whose determinants equal $+d F_+''(\theta)/(\rho_1 \rho_2)$ on $F_+$ and $-d F_-''(\theta)/(\rho_1 \rho_2)$ on $F_-$. On $F_-$ ($4$ critical points on $S^1$, alternating local maxima and minima of $F_- > 0$), we obtain $2$ maxima and $2$ saddles of $d^2$. On $F_+$, no critical point can be a local maximum of $d^2$: because $\operatorname{tr}(H_{\rm arc}) = 2 + d(\rho_2^{-1} - \rho_1^{-1})$ and $\det(H_{\rm arc}) = d(\rho_2^{-1} - \rho_1^{-1}) - d^2/(\rho_1\rho_2)$ at a point with $\det > 0$ force $d(\rho_2^{-1} - \rho_1^{-1}) > d^2/(\rho_1\rho_2) > 0$, we automatically have $\operatorname{tr}(H_{\rm arc}) > 2 > 0$, so every non-saddle on $F_+$ is a local minimum. By Morse theory on the $2$-torus ($\#\mathrm{min} - \#\mathrm{saddle} + \#\mathrm{max} = \chi(\mathbb{T}^2) = 0$) with $\#\mathrm{max} = 2$ and total count $12$, we obtain $\#\mathrm{saddle} = 6$ and $\#\mathrm{min} = 4$ ($2$ transverse crossings plus $2$ minima and $4$ saddles on $F_+$). By the Implicit Function Theorem, all $12$ persist on an open $4$D coplanar set (modulo scaling; $5$D unscaled) and an open $6$D spatial neighborhood (modulo scaling).
+
+\emph{4. Sharp collinear bounds ($\omega \in \{0, \pi\}$).}
+Using the product-factorization contact accounting of Lemma~\ref{lem:copl-upper}:
+\begin{itemize}
+  \item \emph{Anti-aligned ($\omega = \pi$):} Here $s_2(\theta - \pi) = -s_2(\theta)$, so $F_\pm'(\theta) = \sin\theta \cdot [a_1 e_1(1 - s_1(\theta)) + a_2 e_2(1 \pm s_2(\theta))]$ has strictly positive bracket on $S^1$, leaving only $4$ simple parallel-tangent zeros at $\theta \in \{0, \pi\}$ plus total intersection multiplicity $\le 2$, so $M \le 4 + 2 = 6$ with full local multiplicity (sharp whenever $|a_1 - a_2| < a_1 e_1 + a_2 e_2$).
+  \item \emph{Aligned ($\omega = 0$):} Assume without loss of generality that $e_1 \ge e_2$.
+  If $e_1 = e_2$ ($a_1 \ne a_2$, $\lambda = a_2/a_1 \ne 1$), then $r_2(f)/r_1(f) \equiv a_2/a_1 \ne 1$ ($0$ intersections), $F_+'(\theta) = a_1 e_1(1 - \lambda)\sin\theta(1 - s_1(\theta))$ has $2$ simple zeros, and $F_-'(\theta) = a_1 e_1\sin\theta(1 + s_1(\cos\theta))\bigl(\frac{1 - s_1(\cos\theta)}{1 + s_1(\cos\theta)} - \lambda\bigr)$ where $R_{\rm opp}(x) := (1 - s_1(x))/(1 + s_1(x))$ satisfies $R_{\rm opp}'(x) < 0$ strictly on $[-1, 1]$, giving at most $4$ units on $F_-'$ and $M \le 6 \le 10$.
+  If $e_1 > e_2$, set $x = \cos\theta \in [-1, 1]$ and $s_e(x) = e x / \sqrt{1 - e^2 + e^2 x^2}$. For $F_-'$, $R_{\rm opp}(x) := (1 - s_1(x))/(1 + s_2(x))$ has $R_{\rm opp}'(x) < 0$ strictly on $[-1, 1]$, contributing $\le 4$ units with multiplicity. For $F_+'(\theta) = a_1 e_1\sin\theta(1 - s_2(\cos\theta))(Q(\cos\theta) - \lambda)$ with $Q(x) := (1 - s_1(x))/(1 - s_2(x))$, we have $Q'(x)/Q(x) = m_{e_2}(x) - m_{e_1}(x)$ where $m_e(x) = e(1 + s_e(x)) / \sqrt{D}$ with $D := 1 - e^2(1 - x^2)$: $Q'(x) < 0$ strictly on $[0, 1]$ and $\frac{d}{dx}\ln m_e(x) = \frac{e}{\sqrt{D}} - \frac{2 e^2 x}{D}$ is strictly increasing in $e$ on $[-1, 0]$ (so $\frac{d}{dx}\ln(m_{e_1}/m_{e_2}) > 0$ strictly on $[-1, 0]$), whence $Q'$ vanishes at most once on $[-1, 1]$ (at a nondegenerate local maximum $x_* \in [-1, 0)$ with $Q''(x_*) < 0$). Because an endpoint root of $Q - \lambda$ of multiplicity $m$ at $x = \pm 1$ adds $2m$ to the simple zero of $\sin\theta$, the full-multiplicity count on $F_+'$ equals $2 + 2\,\#_{[-1,1]}^{\rm mult}\{Q(x) = \lambda\} \le 6$. If $\lambda < Q(-1) = (1 + e_1)/(1 + e_2)$, then $Q(x) > \lambda$ on $[-1, x_*]$ and $Q' < 0$ strictly on $(x_*, 1]$, giving at most $1$ simple root on $[-1, 1]$, so $\#_{\rm mult}(F_+') \le 4$ and $M \le 4 + 4 + 2 = 10$. If $\lambda \ge Q(-1)$ (including equality, where a triple root at $\theta = \pi$ occurs), then strictly
+  \[
+  \frac{r_2(\pi)}{r_1(\pi)} = \lambda\frac{e_1(1 + e_2)}{e_2(1 + e_1)} \ge \frac{e_1}{e_2} > 1, \qquad \frac{r_2(0)}{r_1(0)} = \lambda\frac{e_1(1 - e_2)}{e_2(1 - e_1)} > \frac{r_2(\pi)}{r_1(\pi)} > 1,
+  \]
+  so $\mathcal{E}_1$ lies strictly inside $\mathcal{E}_2$ with $0$ intersections and $M \le 4 + 6 + 0 = 10$ with full multiplicity (sharp with $10$ simple roots at $e_1 = \frac{24}{25}$, $e_2 = \frac{4}{5}$, $a_2 = \frac{27}{20}$). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Why confocality is essential: non-confocal sharpness \texorpdfstring{$16$}{16}}\label{subsec:nonconfocal16}
+
+It is known that dropping the shared-focus assumption allows two ellipses to attain all $16$ complex stationary points \cite{KV1999,Gronchi2002,ACS2012}. For completeness, we include a short self-contained witness showing that $16$ nondegenerate real stationary points are already attained by two concentric congruent coplanar ellipses.
+
+\begin{proposition}\label{prop:nonconfocal16}
+Two concentric congruent coplanar ellipses $\mathcal{E}_1(u) = (\cos u, \beta\sin u)$ and $\mathcal{E}_2(v) = \frac{1}{\sqrt{2}}(\cos v - \beta\sin v,\, \cos v + \beta\sin v)$ rotated by $\frac{\pi}{4}$ possess all $16$ nondegenerate real stationary points ($4$ minima, $8$ saddles, $4$ maxima) for all sufficiently small $\beta > 0$.
+\end{proposition}
+
+\begin{proof}
+The four transverse crossings near $(\pm\frac{\pi}{2}, \pm\frac{\pi}{2})$ give $4$ nondegenerate minima. At $\beta = 0$, $d_0^2(u, v) = \cos^2 u + \cos^2 v - \sqrt{2}\cos u\cos v$ has $4$ nondegenerate maxima at $\{0, \pi\}^2$ (Hessians $-(2 \mp \sqrt{2}) I_2$) and $8$ nondegenerate saddles at $(0, \pm\frac{\pi}{4})$, $(\pi, \pi \pm \frac{\pi}{4})$, $(\pm\frac{\pi}{4}, 0)$, $(\pi \pm \frac{\pi}{4}, \pi)$ (Hessians $\operatorname{diag}(-1, +1)$ up to symmetry). By the Implicit Function Theorem, all $4 + 4 + 8 = 16$ persist for small $\beta > 0$.
+\end{proof}
+
+\section{Circle and Spatial Confocal Ellipse: Computer-Free Proof of \texorpdfstring{$M \le 10$}{M <= 10}}\label{sec:thmA}
+
+\begin{theorem}[Sharp circle--confocal ellipse bound]\label{thm:A}
+Let $\mathcal{E} \subset \mathbb{R}^3$ be a noncircular ellipse (semi-major axis $a > 0$, eccentricity $e \in (0, 1)$, minor-axis ratio $\beta := \sqrt{1 - e^2} \in (0, 1)$) and let $\mathcal{C} \subset \mathbb{R}^3$ be a circle of radius $R > 0$ centered at a focus $O$ of $\mathcal{E}$, lying in an arbitrary plane $\Pi_{\mathcal{C}}$ through $O$. Then $d^2(P, Q) = \|P - Q\|^2$ on $\mathcal{E} \times \mathcal{C}$ has at most $10$ stationary pairs (counted with full local complex intersection multiplicity). The bound $10$ is sharp and attained on an open set of oblique configurations.
+\end{theorem}
+
+\begin{remark}[Relation to prior work]\label{rem:mishra}
+Gronchi \cite{Gronchi2002,Gronchi2005} proved the algebraic upper bound $M \le 12$ and posed the sharp bound $M \le 10$ in Problem~8 of \cite{ACS2012}. In an independent preprint posted on 9~November~2026, Mishra and Senthilkumar \cite{MishraSenthilkumar2026} established $M \le 10$ via a $4$-parameter computer-assisted proof (certified box subdivision, weighted blow-ups at the parabolic limit, and certificate replay). Our proof of Theorem~\ref{thm:A} below is completely independent, completely computer-free, hand-verifiable line by line, and preserves full local complex intersection multiplicity.
+\end{remark}
+
+\subsection{Boundary cases, local-multiplicity preservation, and sharp \texorpdfstring{$10$}{10}-point witness}\label{subsec:thmA-boundary}
+
+Scale $a = 1$ and let $I \in [0, \pi/2]$ be the inclination between $\Pi_{\mathcal{E}}$ and $\Pi_{\mathcal{C}}$ ($c = \cos I$, $s = \sin I$), with $\alpha \in [0, \pi/2]$ the angle between the line of nodes $\Pi_{\mathcal{E}} \cap \Pi_{\mathcal{C}}$ and the major axis of $\mathcal{E}$.
+
+Wherever the orthogonal projection of $\mathbf{r}(u)$ onto $\Pi_{\mathcal{C}}$ has squared length $Q(u) > 0$, measuring the circle angle $v$ from that projection gives $\partial_v E(u, v) = R\sqrt{Q(u)}\sin v = 0$, whose $v$-derivative $\partial_{vv} E = \pm R\sqrt{Q(u)}$ is nonzero on both branches $v \equiv 0$ and $v \equiv \pi \pmod{2\pi}$. By the holomorphic Implicit Function Theorem, eliminating $v$ along each branch preserves local complex intersection multiplicity identically: $\dim_{\mathbb{C}}\mathcal{O}_{(u, v_\pm(u))} / (\partial_u E, \partial_v E)$ equals the vanishing order of $D_\pm'(u)$, where $D_\pm(u) = r(u)^2 + R^2 \mp 2 R\sqrt{Q(u)}$.
+
+\begin{enumerate}
+  \item \emph{Coplanar ($I = 0$):} Here $Q(u) = r(u)^2 > 0$ everywhere and $D_\pm'(u) = 2(r(u) \mp R) r'(u)$. Since $r'(u) = e\sin u = 0$ gives $4$ units at $u \in \{0, \pi\}$ across both branches and $r(u) = R$ contributes at most $2$ units (including tangency $r(0) = R$ or $r(\pi) = R$, where $(r - R) r'$ has order $3$ at that apsis plus $1$ at the opposite apsis and $2$ on $D_-$), we obtain $M \le 6$ with full local multiplicity.
+  \item \emph{Perpendicular ($I = \pi/2$):} Let $h(u)$ be the signed coordinate of $\mathbf{r}(u)$ along the line of nodes. Then $\partial_v E(u, v) = R h(u)\sin v = 0$. By additivity of local intersection multiplicity over product factors, $\dim_{\mathbb{C}}\mathcal{O}/(\partial_u E, h(u)\sin v) = \dim_{\mathbb{C}}\mathcal{O}/(\partial_u E, h(u)) + \dim_{\mathbb{C}}\mathcal{O}/(\partial_u E, \sin v)$ at every point. The two simple zeros of $h(u) = 0$ each yield a linear equation in $\cos v$ with nonzero coefficient ($\le 4$ units). The two zeros $\sin v = 0$ ($v \in \{0, \pi\}$) yield normal equations to $\mathcal{E}$ from two antipodal points on the node line; at least one lies at major-axis coordinate $\ge e > e^2$ relative to the ellipse center, hence strictly outside the evolute of $\mathcal{E}$ with only $2$ simple normals, while the other has $\le 4$ ($\le 6$ units). Total: $M \le 4 + 6 = 10$.
+  \item \emph{Principal-axis node line ($\alpha \in \{0, \pi/2\}$, $I \in (0, \pi/2)$):} Here $Q(u) \ge c^2 r(u)^2 > 0$ everywhere. Putting $t = \cos u \in [-1, 1]$, $Q(t)$ is strictly positive and quadratic on $[-1, 1]$:
+  \[
+  Q(t) = (t - e)^2 + c^2\beta^2(1 - t^2) \quad (\alpha = 0), \qquad Q(t) = c^2(t - e)^2 + \beta^2(1 - t^2) \quad (\alpha = \pi/2).
+  \]
+  Write $Q(t) = A_0 t^2 - 2 B_0 t + C_0$, $L_0(t) := \frac{1}{2} Q'(t) = A_0 t - B_0$, $K_0 := A_0 C_0 - B_0^2$ (so $A_0 Q - L_0^2 \equiv K_0$), $L := e/R > 0$, and $H(t) := L_0(t) / ((1 - e t)\sqrt{Q(t)})$. Differentiating $D_\pm(u)$ gives $D_\pm'(u) = 2 r(u) R\sin u\,(L \pm H(\cos u))$, yielding the exact closed-interval multiplicity identity
+  \[
+  M \;=\; 4 \;+\; 2\Big(\#_{[-1, 1]}^{\rm mult}\{H(t) = +L\} \;+\; \#_{[-1, 1]}^{\rm mult}\{H(t) = -L\}\Big).
+  \]
+  We have $H'(t) = N(t) / ((1 - e t)^2 Q(t)^{3/2})$ with $N(t) := K_0(1 - e t) + e L_0(t) Q(t)$ and $N'(t) = 3 e L_0(t)^2 \ge 0$ on $[-1, 1]$ (strictly positive wherever $H(t) = \pm L \ne 0$). Direct evaluation gives $K_0 = \beta^4 c^2(1 - c^2) > 0$ for $\alpha = 0$ and $K_0 = -\beta^4(1 - c^2) < 0$ for $\alpha = \pi/2$. On the level matching $\operatorname{sgn}(K_0)$, $\operatorname{sgn}(N) = \operatorname{sgn}(K_0) \ne 0$ strictly at every solution, giving $\le 1$ root on $[-1, 1]$ with multiplicity; on the opposite level, $N$ vanishes at most once with $N' > 0$, so Rolle's theorem with multiplicity gives $\le 2$ roots on $[-1, 1]$. Thus $M \le 4 + 2(1 + 2) = 10$.
+  \item \emph{Explicit sharp $10$-point witness:} Take $a = 1$, $e = R = \frac{1}{2}$, $\alpha = 0$, $I = \frac{\pi}{2}$. The stationarity equations reduce to $(\cos u - \frac{1}{2})\sin v = 0$ and $\sin u(1 - \frac{1}{2}\cos u + \cos v) = 0$, giving $2$ pairs at $v = 0$ ($u \in \{0, \pi\}$), $4$ pairs at $v = \pi$ ($u \in \{0, \pi, \pm\frac{\pi}{2}\}$), and $4$ pairs at $\cos u = \frac{1}{2}, \cos v = -\frac{3}{4}$. All $10$ pairs are simple and nondegenerate, so all $10$ persist on an open neighborhood of oblique configurations.
+\end{enumerate}
+
+\subsection{Generic oblique reduction and plus-half positive level}\label{subsec:thmA-pos}
+
+Assume now $I \in (0, \pi/2)$ and $\alpha \in (0, \pi/2)$. Place $\mathcal{E}$ in $\{z = 0\}$ with focus $O = (0,0,0)$ so $P(u) = (\cos u - e, \beta\sin u, 0)$ and $r(u) = 1 - e\cos u$. By reflections across $\{y = 0\}$ and $\Pi_{\mathcal{C}}$, write the unit normal to $\Pi_{\mathcal{C}}$ as $\mathbf{k} = (s B, s A, c)$ with $s, c, A, B \in (0, 1)$, $A = \cos\alpha$, $B = \sin\alpha$ (so the line of nodes lies along $(A, -B, 0)$ at angle $\alpha$ to the major axis). Then
+\[
+Q(u) = r(u)^2 - z(u)^2 \ge c^2 r(u)^2 > 0, \qquad z(u) = P(u)\cdot\mathbf{k} = s\big(B(\cos u - e) + A\beta\sin u\big).
+\]
+At $u \in \{0, \pi\}$, $r'(u) = 0$ while $z(u) z'(u) \ne 0$, so $u \in \{0, \pi\}$ are never stationary. Setting $t = \cos u \in (-1, 1)$ on each open half $\sin u = \pm\sqrt{1 - t^2}$ converts stationarity to
+\begin{equation}\label{eq:thmA-H}
+H_\sigma(t) := \frac{Q_\sigma'(t)}{2 r(t)\sqrt{Q_\sigma(t)}} = \frac{\rho_\sigma'(t)}{r(t)} = \pm L, \qquad L := \frac{e}{R} > 0, \quad r(t) = 1 - e t, \quad \rho_\sigma := \sqrt{Q_\sigma}.
+\end{equation}
+
+On the \emph{minus half} ($\sin u = +\sqrt{1 - t^2}$, named after the sign of the radical cross term in $Q$), $Q_{\min}(t) = \mathrm{quad}(t) - 2 s^2\beta A B(t - e)\sqrt{1 - t^2}$ (where $\mathrm{quad}(t)$ is the quadratic polynomial part of $Q$) satisfies $Q_{\min}'''(t) = +6 s^2\beta A B\, r(t)(1 - t^2)^{-5/2} > 0$, whence $N_{H,\min}'(t) = 2 r Q_{\min} Q_{\min}''' + 3 e (Q_{\min}')^2 > 0$ everywhere on $(-1, 1)$, where $H_{\min}' = N_{H,\min}/(4 r^2 Q_{\min}^{3/2})$. Hence $H_{\min}$ has at most $1$ critical point (a strict minimum), yielding at most $2$ roots at $+L$ and at most $2$ at $-L$ ($\le 4$ units with multiplicity).
+
+Work henceforth on the \emph{plus half} ($\sin u = -\sqrt{1 - t^2}$), dropping subscripts, and set
+\begin{equation}\label{eq:u0w}
+u_0(t) := -z(t) = s\big(A\beta\sqrt{1 - t^2} + B(e - t)\big), \qquad w(t) := B\beta\sqrt{1 - t^2} + A(t - e).
+\end{equation}
+
+\begin{lemma}[Pythagorean factorization and concavity]\label{lem:pyth}
+For all $t \in (-1, 1)$:
+\begin{enumerate}
+  \item $(u_0/s)^2 + w^2 = r^2$, hence $\rho^2 = Q = c^2 r^2 + s^2 w^2$ and $H(t) = \dfrac{s^2 w w' - e c^2 r}{r\sqrt{c^2 r^2 + s^2 w^2}}$ with $w'(t) = A - \dfrac{B\beta t}{\sqrt{1 - t^2}}$.
+  \item Both $u_0$ and $w$ are strictly concave, with $w(-1) = -(1 + e)A < 0$ and $w(1) = (1 - e)A > 0$.
+  \item $Q'''(t) = -6 s^2\beta A B\, r(t)(1 - t^2)^{-5/2} < 0$ and $Q'(t) \to -\infty$ as $t \to \pm 1$. Hence $\{t \in (-1, 1) : H(t) > 0\}$ is either empty or a single open interval $(t_1, t_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $A^2 + B^2 = 1$, $(u_0/s)^2 + w^2 = \beta^2(1 - t^2) + (t - e)^2 = (1 - e t)^2 = r^2$, giving $Q = r^2 - u_0^2 = c^2 r^2 + s^2 w^2$ and the formula for $H$. Statements (2) and (3) follow immediately from differentiating $\sqrt{1 - t^2}$ twice and three times.
+\end{proof}
+
+On the plus half, $H'(t) = N_H(t) / (4 r^2 Q^{3/2})$ satisfies $N_H'(t) = 12 e r^2 Q\big(H(t)^2 - g_*(t)^2\big)$, where $g_*(t) := s\sqrt{\frac{\beta A B}{e}}(1 - t^2)^{-5/4}$ strictly decreases on $(-1, 0)$ and strictly increases on $(0, 1)$.
+
+\begin{proposition}[Plus-half positive level]\label{prop:plus-pos}
+The equation $H(t) = +L$ has at most $2$ roots on $(-1, 1)$, counted with multiplicity.
+\end{proposition}
+
+\begin{proof}
+Assume $\{H > 0\} = (t_1, t_2) \ne \emptyset$.
+\emph{1. Barrier on $[0, t_2)$ when $0 \in (t_1, t_2)$:} $H(0) > 0 \implies s^2 w(0) A > e c^2 > 0 \implies w(0) = B\beta - A e > 0 \implies e A < \beta B$. Concavity of $w$ with $w(0), w(1) > 0$ gives $w > 0$ on $[0, 1]$, so $H(t) > 0 \implies w'(t) > 0$ and $H(t) < s w'(t) / (1 - e t)$. Differentiating gives $\frac{d}{dt}\bigl(\frac{w'(t)}{1 - e t}\bigr) = \frac{-B\beta(1 - e t^3) + e A(1 - t^2)^{3/2}}{(1 - e t)^2(1 - t^2)^{3/2}} < 0$ on $[0, 1)$ (since $e A < \beta B$ and $(1 - t^2)^{3/2} \le 1 - e t^3$). Therefore, for all $t \in [0, t_2)$,
+\begin{equation}\label{eq:barrier-pos}
+H(t) < \frac{s w'(t)}{1 - e t} \le s A < s\sqrt{\frac{\beta A B}{e}} = g_*(0) \le g_*(t).
+\end{equation}
+
+\emph{2. Uniqueness of local maximum:} Two local maxima $a_1 < a_2$ separated by a local minimum $b_0 \in (a_1, a_2)$ satisfy $g_*(b_0) \le H(b_0) < H(a_i) \le g_*(a_i)$ ($i = 1, 2$). Monotonicity of $g_*$ forces $a_1 < 0 < a_2$, hence $0 \in (t_1, t_2)$, contradicting~\eqref{eq:barrier-pos} at $a_2 > 0$ ($H(a_2) < g_*(0) \le g_*(b_0) \le H(b_0)$).
+
+\emph{3. Exclusion of stationary inflections:} At any point $t \in (t_1, t_2)$ with $H'(t) = H''(t) = 0$, we have $N_H(t) = N_H'(t) = 0 \implies H(t) = g_*(t)$ (impossible at $t = 0$ by~\eqref{eq:barrier-pos}) and $\operatorname{sgn} H'''(t) = \operatorname{sgn}(-g_*'(t)) \ne 0$. If $t < 0$, then $H'''(t) > 0$ forces the unique maximum $m > t$ with $H(m) > H(t) = g_*(t)$, contradicting $H(m) \le g_*(m) < g_*(t)$ (if $m \le 0$) or~\eqref{eq:barrier-pos} (if $m > 0$); symmetrically for $t > 0$. Thus $H'$ has a unique simple zero in $(t_1, t_2)$, giving $\le 2$ roots with multiplicity.
+\end{proof}
+
+\subsection{Plus-half negative level: quartic cancellation and \texorpdfstring{$e$}{e}-elimination}\label{subsec:thmA-neg}
+
+Notice $H(t) = -L \iff F_-(t) := \rho'(t) + L(1 - e t) = 0$, with $F_-'(t) = \rho''(t) - e L$ and $F_-''(t) = \rho'''(t)$.
+
+\begin{proposition}[Single-inflection convexity and quartic cancellation]\label{prop:quartic}
+Set $\psi(t) := \frac{t - e}{\sqrt{1 - t^2}} \in (-\infty, \infty)$ ($\psi' = r(1 - t^2)^{-3/2} > 0$), $\hat u(\psi) := \frac{u_0(t)}{s\sqrt{1 - t^2}} = A\beta - B\psi$, $\hat w(\psi) := \frac{w(t)}{\sqrt{1 - t^2}} = B\beta + A\psi$, and $\hat\rho(\psi)^2 := \frac{\rho^2}{1 - t^2} = c^2\hat u^2 + \hat w^2$. Then:
+\begin{enumerate}
+  \item $\rho^3\rho'' = \Phi(\psi) := s^2\beta(c^2 A\hat u^3 - B\hat w^3)$ with $\Phi'(\psi) = -3 s^2\beta A B\,\hat\rho^2 < 0$, so $\rho''$ has a unique zero $t_{\rm inf} \in (-1, 1)$ ($\rho'' > 0$ on $(-1, t_{\rm inf})$, $\rho'' \le 0$ on $[t_{\rm inf}, 1)$).
+  \item Writing $\rho''(t) = (1 - t^2)^{-3/2} Y(\psi)$ with $Y := \Phi/\hat\rho^3$, both quartic terms cancel identically: $Y'(\psi) = -3 c^2 s^2 \beta^3\,\hat u\hat w / \hat\rho^5$.
+  \item On $(-1, t_{\rm inf})$, $\hat u > 0$ strictly (since $\hat u = 0 \implies \hat w = \beta/B > 0 \implies \Phi < 0$), so $\tau := \hat w/\hat u$ is a strictly increasing diffeomorphism $(-1, t_{\rm inf}) \to (-A/B, \tau_{\rm inf})$ with $\tau_{\rm inf} := (c^2 A/B)^{1/3} > 0$, and
+  \begin{equation}\label{eq:rho3-Z}
+  \frac{(1 - t^2)^{5/2}}{3}\rho'''(t) = Y(\psi)\big(t - Z(\tau)\big), \qquad Z(\tau) := \sqrt{1 + \tau^2}\, D(\tau), \qquad D(\tau) := \frac{c^2\tau(A + B\tau)^2}{(c^2 + \tau^2)(c^2 A - B\tau^3)}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Differentiating $\rho^2 = c^2 r^2 + s^2 w^2$ twice gives $\rho^3\rho'' = c^2 s^2(r w' + e w)^2 + s^2\rho^2 w w''$; substituting $r w' + e w = \beta\hat u$, $w w'' = -B\beta\hat w/(1 - t^2)$, and $\beta - B\hat w = A\hat u$ gives (1). Computing $\Phi'\hat\rho^2 - 3\Phi\hat\rho\hat\rho'$ via $\hat\rho\hat\rho' = A\hat w - c^2 B\hat u$ and $A\hat u + B\hat w = \beta$ cancels $c^4\hat u^4$ and $\hat w^4$ identically, giving (2). Differentiating $(1 - t^2)^{-3/2} Y(\psi(t))$ using $r/\sqrt{1 - t^2} = \hat u\sqrt{1 + \tau^2}$ and $\beta/\hat u = A + B\tau$ gives (3).
+\end{proof}
+
+Set $\tau_A := c/\sqrt{1 - 2c^2}$ if $c^2 < \frac{1}{2}$ and $\tau_A := +\infty$ if $c^2 \ge \frac{1}{2}$.
+
+\begin{lemma}[Left-half unimodality of $-Z$]\label{lem:left-unimodal}
+On $(-A/B, 0)$ (setting $y := -\tau \in (0, A/B)$), $-Z(-y) > 0$ is strictly unimodal with a unique maximum $y_{\max} \in (0, \min(\tau_A, A/B))$.
+\end{lemma}
+
+\begin{proof}
+Logarithmic differentiation yields
+\[
+y\frac{d}{dy}\log\big(-Z(-y)\big) = \frac{c^2 + (2c^2 - 1)y^2}{(1 + y^2)(c^2 + y^2)} - \left(\frac{2 B y}{A - B y} + \frac{3 B y^3}{c^2 A + B y^3}\right).
+\]
+The subtracted bracket strictly increases from $0$ to $+\infty$ on $(0, A/B)$. Setting $u = y^2$, the first term $f(u) := (c^2 + (2c^2 - 1)u)/((1 + u)(c^2 + u))$ has $f'(u) = (c^2(c^2 - 2) - 2c^2 u - (2c^2 - 1)u^2)/((1 + u)^2(c^2 + u)^2) < 0$ for all $u > 0$ when $c^2 \ge \frac{1}{2}$, and strictly decreases where positive on $(0, \tau_A^2)$ (with $f \le 0$ for $u \ge \tau_A^2$) when $c^2 < \frac{1}{2}$. Hence $y\frac{d}{dy}\log(-Z(-y))$ strictly decreases wherever positive (from $+1$ at $0^+$ to $-\infty$ at $(A/B)^-$), vanishing at a unique $y_{\max} \in (0, \min(\tau_A, A/B))$.
+\end{proof}
+
+\begin{lemma}[Right-half barrier $Z(\tau) > 1$ on $[\tau_A, \tau_{\rm inf})$]\label{lem:right-barrier}
+On $(0, \tau_{\rm inf})$, $Z(\tau) > 0$ strictly increases on $(0, \min(\tau_A, \tau_{\rm inf}))$, and whenever $c^2 < \frac{1}{2}$ and $\tau_A < \tau_{\rm inf}$, $Z(\tau) > 1$ strictly for all $\tau \in [\tau_A, \tau_{\rm inf})$. Consequently, $Z(\tau) = 1$ has a unique solution $\tau_+ \in (0, \min(\tau_A, \tau_{\rm inf}))$, and $t(\tau) - Z(\tau) < 0$ strictly on $[\tau_+, \tau_{\rm inf})$.
+\end{lemma}
+
+\begin{proof}
+On $(0, \min(\tau_A, \tau_{\rm inf}))$, $Z'(\tau)/Z(\tau) = \frac{c^2 + (2c^2 - 1)\tau^2}{\tau(1 + \tau^2)(c^2 + \tau^2)} + \frac{2B}{A + B\tau} + \frac{3B\tau^2}{c^2 A - B\tau^3} > 0$. Suppose now $c^2 < \frac{1}{2}$ and $\tau \in [\tau_A, \tau_{\rm inf})$. Put $T := A/B > \tau^3/c^2 \ge \tau/(1 - 2c^2) > \tau$ and factor
+\[
+Z(\tau) = \underbrace{\frac{\tau\sqrt{1 + \tau^2}}{c^2 + \tau^2}}_{F_1} \cdot \underbrace{\frac{(T + \tau)^2}{\sqrt{1 + T^2}\,(T - \tau^3/c^2)}}_{F_2}.
+\]
+Since $(1 - 2c^2)\tau^2 \ge c^2 > c^4$, we have $\tau^4 + \tau^2 > (c^2 + \tau^2)^2$, so $F_1 > 1$.
+If $\tau T \ge \frac{1}{4}$, then $\sqrt{1 + T^2} < T + \frac{1}{2T}$ and $\tau^3/c^2 > \tau$ give $\sqrt{1 + T^2}(T - \tau^3/c^2) < T^2 + \frac{1}{2} \le T^2 + 2\tau T < (T + \tau)^2$, so $F_2 > 1$ and $Z(\tau) > 1$.
+If $\tau T < \frac{1}{4}$, then $\tau < \frac{1}{2}$ and $\tau \ge \tau_A > c \implies c^2 + \tau^2 < 2\tau^2 \implies F_1 > 1/(2\tau)$. When $T \ge 1$, $\tau < \frac{1}{4}$ and $F_2 > 1/\sqrt{2}$ give $Z(\tau) > \sqrt{2} > 1$; when $T < 1$, $\sqrt{1 + T^2} < \sqrt{2}$ and $(x + 1)^2 / (x - 1) \ge 8$ for $x = T/\tau > 1$ give $Z(\tau) > 2\sqrt{2} > 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The boundary cases are settled in Section~\ref{subsec:thmA-boundary}, the minus half contributes $\le 4$ units, and the plus-half positive level contributes $\le 2$ units (Proposition~\ref{prop:plus-pos}). It remains to show that $F_-(t) = \rho'(t) + L(1 - e t)$ has at most $4$ zeros on $(-1, 1)$ with multiplicity.
+
+Apply $e$-elimination: setting $x(\tau) := (A\tau - B)/\sqrt{1 + \tau^2} = (t - e)/(1 - e t) \in (-1, 1)$, on $\Omega := \{\tau \in (-A/B, \tau_+) : |Z(\tau)| < 1\}$ we have
+\begin{equation}\label{eq:e-elim}
+t(\tau) - Z(\tau) = \frac{1 - Z(\tau) x(\tau)}{1 + e x(\tau)}\big(e - E(\tau)\big), \qquad E(\tau) := \frac{Z(\tau) - x(\tau)}{1 - Z(\tau) x(\tau)},
+\end{equation}
+with $(1 - Z x)/(1 + e x) > 0$ smooth and nonvanishing. Hence $\rho'''(t)$ on $(-1, t_{\rm inf})$ has the exact same zeros and multiplicities as $E(\tau) - e$ on $\Omega$. Differentiating gives $\operatorname{sgn} E'(\tau) = \operatorname{sgn} N_E(\tau)$, where $N_E(\tau) = \sqrt{1 + \tau^2}\, S_\tau Z'(\tau) - (1 - Z(\tau)^2)$ with $S_\tau := A + B\tau > 0$ and $\mu(\tau) := c^2 S_\tau^2 / (c^2 A - B\tau^3) > 0$, expanding as
+\begin{equation}\label{eq:NE}
+\begin{aligned}
+N_E(\tau) &= T_1 + T_2 + T_3 + T_4 - 1, & T_4 &= Z^2,\\
+T_1 &= \frac{c^2 + (2c^2 - 1)\tau^2}{(c^2 + \tau^2)^2} S_\tau \mu, &
+T_2 &= \frac{2 B\tau(1 + \tau^2)}{c^2 + \tau^2} \mu, &
+T_3 &= \frac{3 B c^2\tau^3(1 + \tau^2) S_\tau^3}{(c^2 + \tau^2)(c^2 A - B\tau^3)^2}.
+\end{aligned}
+\end{equation}
+Note $E(-A/B^+) = 1$, $E(0) = B \in (0, 1)$, $E(\tau_+^-) = 1$, $N_E(0) = (A^2 - c^2)/c^2$, and $N_E'(0) = 5 A B / c^2 > 0$.
+
+\emph{Right half $[0, \tau_+)$.}
+Here $\tau < \tau_A$, so $c^2 + (2c^2 - 1)\tau^2 > 0$, $T_1, T_2, T_3, T_4 > 0$, and $\mu(\tau) - S_\tau = B\tau(c^2 + \tau^2) S_\tau / (c^2 A - B\tau^3) > 0 \implies \mu > S_\tau > A$.
+If $S_\tau \mu \ge 1$ (in particular if $S_\tau \ge 1$), then $\mu^2 > S_\tau \mu \ge 1$ gives $T_1 + T_4 > 1 + c^2 s^2 / (c^2 + \tau^2)^2 > 1 \implies N_E > 0$.
+If $A \ge c$ and $S_\tau < 1$, then $\mu > S_\tau > c$, $c^2(S_\tau^2 - c^2) > 0$, $1 - S_\tau^2 < B^2$, and $B S_\tau > B^2\tau$, so $2 B S_\tau(1 + \tau^2)(c^2 + \tau^2) > (1 - S_\tau^2)\tau(2c^2 + \tau^2) \implies T_1 + T_2 + T_4 > 1 \implies N_E > 0$.
+If $A < c$ (so $B^2 > s^2 = 1 - c^2$), suppose $N_E(\tau) = 0$ at $\tau \in (0, \tau_+)$. Then $S_\tau < 1$ and $T_2(\tau) < 1 \implies \tau S_\tau < (c^2 + \tau^2)/(2 B(1 + \tau^2))$. Differentiating $N_E$: $T_3'(\tau) > 0$; combining the $\tau$-derivatives of the rational prefactors of $T_1$ and $T_4$ cancels the negative $(2c^2 - 1)\tau^2$ term identically:
+\[
+\frac{2\tau \mu}{(c^2 + \tau^2)^3}\Big[\underbrace{(\mu - S_\tau)(c^2 + (2c^2 - 1)\tau^2)}_{> 0} - 2 c^2 s^2 S_\tau\Big];
+\]
+adding the $(S_\tau \mu)'$ term of $T_1'$ (using $(S_\tau \mu)' > 3 B \mu$) and the prefactor derivative of $T_2'$ contributes $\frac{\mu}{(c^2 + \tau^2)^3}\mathrm{POS}_A$ with $\mathrm{POS}_A := B(c^2 + \tau^2)[5c^2 + (12c^2 - 5)\tau^2 + 2\tau^4]$; using $\mu'(\tau) > \frac{2B}{S_\tau} \mu(\tau)$ inside $T_2'$ contributes $\frac{\mu}{(c^2 + \tau^2)^3}\mathrm{POS}_B$ with $\mathrm{POS}_B := 4 B^2 \tau(1 + \tau^2)(c^2 + \tau^2)^2 / S_\tau$; all remaining terms are strictly positive. Putting $k := c^2$, $n := \tau^2$, $\mathrm{NEG} := 4 c^2 s^2 \tau S_\tau$, dividing by $B(k + n)$, and applying $\tau S_\tau < (k + n)/(2 B(1 + n))$ and $B^2 > 1 - k$ yields $\mathrm{NEG}/(B(k + n)) < 2k$ and $\mathrm{POS}_B/(B(k + n)) > 8(1 - k)n$, whence
+\[
+\frac{\mathrm{POS}_A + \mathrm{POS}_B - \mathrm{NEG}}{B(k + n)} > \big(5k + (12k - 5)n + 2n^2\big) + 8(1 - k)n - 2k = 3k + (4k + 3)n + 2n^2 > 0.
+\]
+Hence $N_E'(\tau) > 0$ at every zero of $N_E = 0$ in $(0, \tau_+)$, so $N_E$ has a unique simple zero $\tau_{\min} \in (0, \tau_+)$.
+
+\emph{Left half $(-A/B, 0)$, $y := -\tau$.}
+Here $T_2, T_3 < 0$ and $0 < \mu_-(y) := c^2(A - B y)^2 / (c^2 A + B y^3) < A - B y = S_{-y} < A$. If $A \le c$, then $Z(-y)^2 < c^2 y^2(1 + y^2)/(c^2 + y^2)^2 < 1$ and $T_1 + T_4 < 1 \implies N_E(-y) < 0$ everywhere. If $A > c$, then $Z'(-y) \le 0 \implies N_E(-y) < 0$ on $[y_{\max}, A/B) \cap \Omega$, while on $(0, y_{\max})$ all three pieces $T_1 + T_4$, $T_2$, and $T_3$ strictly decrease in $y$: indeed, $-T_2 = 2 B\sqrt{1 + y^2}(-Z(-y))$ strictly increases since $-Z(-y)$ increases on $(0, y_{\max})$; $\frac{d}{dy}\log(-T_3) = 2\frac{d}{dy}\log(-Z(-y)) + \frac{1}{y} + \frac{B}{A - B y} + \frac{2y}{c^2 + y^2} > 0$; and for $T_1 + T_4$, both $S_{-y} \mu_-(y)$ and $\mu_-(y)^2$ strictly decrease while the combined prefactor derivative $\frac{2 y \mu_-}{(c^2 + y^2)^3}[(\mu_- - S_{-y})(c^2 + (2c^2 - 1)y^2) - 2 c^2 s^2 S_{-y}]$ is strictly negative because $\mu_- < S_{-y}$ and $y < y_{\max} < \tau_A$. Hence $\frac{d}{dy} N_E(-y) < 0$ strictly on $(0, y_{\max})$.
+
+\emph{Global closure.}
+Across all four regimes ($A < c$; $A = c$; $A > c$ with $-Z(-y_{\max}) < 1$; and $A > c$ with $-Z(-y_{\max}) \ge 1$, where $\Omega$ splits into two components $(-A/B, -y_L)$ with $E' < 0$ and $(-y_R, \tau_+)$ on which $Z(-y_R) = -1$ gives $N_E(-y_R) = S_{-y_R}\sqrt{1 + y_R^2}\,Z'(-y_R) \ge 0$ and hence $E' > 0$ on $(-y_R, \tau_+)$), $E(\tau) = e$ has at most $2$ roots on $\Omega$ with multiplicity. Hence $\rho'''$ has $\le 2$ zeros on $(-1, t_{\rm inf})$ with multiplicity. By Rolle's theorem with multiplicity, $F_-' = \rho'' - e L$ has $\le 3$ zeros on $(-1, t_{\rm inf})$ (and $0$ on $[t_{\rm inf}, 1)$ where $\rho'' \le 0 < e L$), so $F_-$ has at most $4$ zeros on $(-1, 1)$ with multiplicity. Summing minus half ($\le 4$), plus-half positive level ($\le 2$), and plus-half negative level ($\le 4$) yields $M \le 10$.
+\end{proof}
+
+\section{Non-Obtuse Two Confocal Parabolas: Unconditional Sharp Bound \texorpdfstring{$M \le 5$}{M <= 5}}\label{sec:thmC}
+
+The algebraic formulation of distance-stationary points for unbounded confocal Keplerian orbits---including two confocal parabolas of generic degree $9$---was introduced by Baluyev and Kholshevnikov \cite{BK2005} and Gronchi \cite{Gronchi2005}. Here we establish the sharp real bound $M \le 5$ across the entire non-obtuse regime.
+
+\begin{theorem}[Non-obtuse two-parabola bound]\label{thm:C}
+Let $\mathcal{P}_1, \mathcal{P}_2 \subset \mathbb{R}^3$ be two distinct confocal parabolas sharing focus $O$ with periapsis unit vectors $\mathbf{u}_1, \mathbf{u}_2$ satisfying $0 \le \mathbf{u}_1 \cdot \mathbf{u}_2 \le 1$ (non-obtuse axis angle, including aligned axes). Then $d^2$ on $\mathcal{P}_1 \times \mathcal{P}_2$ has at most $5$ real stationary points, counted with full local complex intersection multiplicity. The bound $5$ is sharp.
+\end{theorem}
+
+\subsection{Aligned-axis closure, cubic system, B\'ezout degree \texorpdfstring{$9$}{9}, and spectral obstruction}\label{subsec:thmC-system}
+
+Let $\mathcal{P}_1$ and $\mathcal{P}_2$ have periapsis distances $q_1, q_2 > 0$, periapsis unit vectors $\mathbf{u}_1, \mathbf{u}_2$, and in-plane unit transverse vectors $\mathbf{m}_1, \mathbf{m}_2$ ($\mathbf{u}_k \perp \mathbf{m}_k$). Rescaling and swapping orbits if necessary so $q_1 = 1$ and $q_2 = \lambda^2$ with $\lambda \in (0, 1]$, and reversing $\mathbf{m}_1, \mathbf{m}_2$ if needed so $Z := \mathbf{m}_1\cdot\mathbf{u}_2 \ge 0$ and $J := \mathbf{u}_1\cdot\mathbf{m}_2 \ge 0$, set $c := \mathbf{u}_1\cdot\mathbf{u}_2 \in [0, 1]$, $\gamma := 1 - c^2 \ge 0$, and $W := \mathbf{m}_1\cdot\mathbf{m}_2 \in [-1, 1]$. Parametrizing $\mathbf{r}_1(X) = (1 - X^2)\mathbf{u}_1 + 2 X\mathbf{m}_1$ and $\mathbf{r}_2(Y) = \lambda^2(1 - (Y/\lambda)^2)\mathbf{u}_2 + 2\lambda Y\mathbf{m}_2$ yields the exact cubic stationarity system
+\begin{align}
+F(X, Y) &:= X^3 - c X Y^2 + 2\lambda J X Y + Z Y^2 + (1 + c\lambda^2) X - 2\lambda W Y - \lambda^2 Z = 0, \label{eq:parab-F}\\
+G(X, Y) &:= Y^3 - c X^2 Y + 2 Z X Y + \lambda J X^2 - 2\lambda W X + (\lambda^2 + c) Y - \lambda J = 0. \label{eq:parab-G}
+\end{align}
+\emph{Aligned-axis case ($c = 1$, i.e., $\mathbf{u}_1 = \mathbf{u}_2$):} Here $Z = J = 0$, and adding and subtracting~\eqref{eq:parab-F}--\eqref{eq:parab-G} gives $(X + Y)[(X - Y)^2 + (1 + \lambda^2 - 2\lambda W)] = 0$ and $(X - Y)[(X + Y)^2 + (1 + \lambda^2 + 2\lambda W)] = 0$. Since $\mathcal{P}_1 \ne \mathcal{P}_2$ excludes $\lambda = |W| = 1$, both $1 + \lambda^2 \pm 2\lambda W \ge (1 - \lambda)^2 + 2\lambda(1 - |W|) > 0$ strictly, forcing $(X, Y) = (0, 0)$ as the unique real stationary point; its Jacobian determinant at $(0, 0)$ equals $(1 + \lambda^2 - 2\lambda W)(1 + \lambda^2 + 2\lambda W) > 0$, so $M = 1 \le 5$ with full local multiplicity.
+
+Assume henceforth $0 \le c < 1$ ($\gamma = 1 - c^2 > 0$). The leading homogeneous cubic forms of~\eqref{eq:parab-F}--\eqref{eq:parab-G} are $X(X^2 - c Y^2)$ and $Y(Y^2 - c X^2)$, which share no nontrivial projective zero $(X : Y) \in \mathbb{P}^1_{\mathbb{C}}$ whenever $c^2 < 1$. By B\'ezout's theorem (covering all affine roots in $\mathbb{C}^2$, including those on the coordinate axes), $(F, G) = (0, 0)$ has zero-dimensional affine solution set of total complex intersection multiplicity exactly $9$.
+
+Every physical non-obtuse configuration ($0 \le c < 1$, $Z, J \ge 0$, $\lambda \in (0, 1]$) is covered by two orientation charts $\sigma \in \{+1, -1\}$ on $(u, s_1, s_2, \lambda) \in (0, 1] \times [0, 1]^2 \times (0, 1]$, where $u := \tan(\frac{1}{2}\arccos c) \in (0, 1]$, $s_1, s_2 \in [0, 1]$ parametrize the transverse azimuths relative to $\operatorname{span}(\mathbf{u}_1, \mathbf{u}_2)$, and $\sigma \in \{+1, -1\}$ records the relative sign of their out-of-plane components, via $C(v) := (1 - v^2)/(1 + v^2)$ and $S(v) := 2 v / (1 + v^2)$:
+\begin{equation}\label{eq:parab-chart}
+\begin{aligned}
+c &= C(u), & n &:= \sqrt{1 - c^2} = S(u), & Z &= n\, C(s_1),\\
+J &= n\, C(s_2), & W &= -c\, C(s_1) C(s_2) + \sigma\, S(s_1) S(s_2). &&
+\end{aligned}
+\end{equation}
+The half-angle axis-separation parameter is $p := \sqrt{(1 - c)/2} = u / \sqrt{1 + u^2} \in (0, 1/\sqrt{2}]$, and the exact normalized distance to the coincident-parabolas locus ($q_1 = q_2, \mathbf{u}_1 = \mathbf{u}_2, \mathbf{m}_1 = \pm\mathbf{m}_2$) is
+\begin{equation}\label{eq:parab-delta}
+\delta \;:=\; \sqrt{\frac{\max\!\big((1 - \lambda^2)^2 + 2\lambda^2(1 - c),\; (1 - \lambda^2)^2 + 2\lambda^2(1 - |W|)\big)}{2(1 + \lambda^4)}}.
+\end{equation}
+For any projection slope $k \in \mathbb{R}$, substituting $X = w - k Y$ into~\eqref{eq:parab-F}--\eqref{eq:parab-G} produces two cubics $f(Y; w), g(Y; w)$ whose symmetric $3 \times 3$ B\'ezout matrix $B_k(w)$ (with entries $d_{ab} := f_a g_b - f_b g_a$, $B_{00} = d_{10}$, $B_{01} = d_{20}$, $B_{02} = d_{30}$, $B_{11} = d_{21} + d_{30}$, $B_{12} = d_{31}$, $B_{22} = d_{32}$) defines the degree-$9$ elimination polynomial
+\begin{equation}\label{eq:parab-Qk}
+Q_k(w) := \det B_k(w), \qquad \operatorname{lc}(Q_k) = \gamma^2 = (1 - c^2)^2 > 0.
+\end{equation}
+Every zero of $(F, G) = (0, 0)$ projects to a zero of $Q_k(w) = 0$ with multiplicity preserved. Hence certifying at least $2$ roots of $Q_k(w)$ (counted with multiplicity) strictly inside $\{\operatorname{Im} w > 0\}$ yields at least $4$ non-real roots by conjugation, proving $M(\mathcal{P}_1, \mathcal{P}_2) \le 9 - 4 = 5$.
+
+Two elementary spectral tests also certify at least $4$ non-real roots directly from the symmetric root-moment functions of~\eqref{eq:parab-F}--\eqref{eq:parab-G}:
+
+\begin{lemma}[Spectral obstructions for root moments]\label{lem:cov-obstruction}
+Let $\mathbf{v}_i = (X_i, Y_i)^T \in \mathbb{C}^2$ ($i = 1, \dots, 9$) be the $9$ affine complex zeros of~\eqref{eq:parab-F}--\eqref{eq:parab-G} counted with multiplicity, with real mean $\bar{\mathbf{v}} = (\bar X, \bar Y)^T := \frac{1}{9}\sum_{i=1}^9 \mathbf{v}_i$.
+\begin{enumerate}
+  \item \emph{Centered $2 \times 2$ root covariance:} Define the real symmetric matrix
+  \[
+  \Sigma \;:=\; \frac{1}{9}\sum_{i=1}^9 (\mathbf{v}_i - \bar{\mathbf{v}})(\mathbf{v}_i - \bar{\mathbf{v}})^T \;=\; \begin{pmatrix} C_{11} & C_{12} \\ C_{12} & C_{22} \end{pmatrix}.
+  \]
+  If $\Sigma$ is strictly negative definite ($C_{11} < 0$, $C_{22} < 0$, and $C_{11} C_{22} - C_{12}^2 > 0$), then $(F, G) = (0, 0)$ has at least $4$ non-real roots (hence $M \le 5$).
+  \item \emph{Hermite--B\'ezout quadratic form:} For any real projection $w_i = X_i + k Y_i$, let $H^{(5)}_k$ be the $5 \times 5$ real symmetric Hermite moment matrix $(H^{(5)}_k)_{rs} := \sum_{i=1}^9 (w_i - \bar w)^{r + s}$ ($0 \le r, s \le 4$), computable rationally from the coefficients of $Q_k(w)$. If $H^{(5)}_k$ has at least $2$ strictly negative eigenvalues, then $Q_k$ has at least $2$ non-real conjugate root pairs (hence $M \le 5$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), each real zero $\mathbf{v}_i \in \mathbb{R}^2$ contributes the positive semidefinite rank-$1$ matrix $(\mathbf{v}_i - \bar{\mathbf{v}})(\mathbf{v}_i - \bar{\mathbf{v}})^T \succeq 0$, whereas each non-real conjugate pair $\mathbf{a} \pm i\mathbf{b}$ ($\mathbf{a}, \mathbf{b} \in \mathbb{R}^2$) contributes $2(\mathbf{a} - \bar{\mathbf{v}})(\mathbf{a} - \bar{\mathbf{v}})^T - 2\mathbf{b}\mathbf{b}^T$, whose negative part has rank at most $1$. If at most one conjugate pair were non-real, $\Sigma$ would equal a positive semidefinite matrix minus a rank-$1$ positive semidefinite matrix, so $\Sigma$ would have at least one nonnegative eigenvalue, contradicting negative definiteness. Statement (2) is the classical Hermite--Sylvester theorem: each real root contributes a rank-$1$ positive semidefinite matrix and each non-real conjugate pair contributes at most one negative eigenvalue to the Hermite form $H^{(5)}_k$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \definecolor{collarTeal}{RGB}{152,208,186}
+  \definecolor{collarDark}{RGB}{32,130,96}
+  \definecolor{tileGreen}{RGB}{56,178,108}
+  \definecolor{windBlue}{RGB}{28,96,172}
+  \definecolor{rootRed}{RGB}{198,54,48}
+
+  \begin{axis}[
+    name=axC1,
+    width=0.49\textwidth,
+    height=5.2cm,
+    xmin=0, xmax=0.73,
+    ymin=0, ymax=1.04,
+    xlabel={Half-angle axis separation $p = \sqrt{(1-c)/2}$},
+    ylabel={Scale ratio $\lambda = \sqrt{q_2/q_1}$},
+    title={\footnotesize (a) Complete coverage of $(0, 1/\sqrt{2}] \times (0, 1]$},
+    title style={name=titleC1, yshift=-2pt},
+    xlabel style={yshift=2pt},
+    ylabel style={yshift=-2pt},
+    tick label style={font=\tiny},
+    xtick={0, 0.14, 0.3, 0.5, 0.7071},
+    xticklabels={$0$, $0.14$, $0.3$, $0.5$, $\frac{1}{\sqrt{2}}$},
+    ytick={0, 0.2, 0.4, 0.6, 0.8, 1.0},
+    clip=true,
+  ]
+    \fill[tileGreen!32] (axis cs:0.0797, 0.0199) rectangle (axis cs:0.7071, 1.0);
+    \draw[tileGreen!70!black, line width=0.5pt, densely dashed] (axis cs:0.0797, 0.0199) rectangle (axis cs:0.7071, 1.0);
+
+    \pgfplotsinvokeforeach{0.20, 0.33, 0.46, 0.59}{
+      \draw[tileGreen!55!black, line width=0.25pt, dotted] (axis cs:#1, 0.02) -- (axis cs:#1, 1.0);
+    }
+    \pgfplotsinvokeforeach{0.18, 0.34, 0.51, 0.67, 0.84}{
+      \draw[tileGreen!55!black, line width=0.25pt, dotted] (axis cs:0.08, #1) -- (axis cs:0.7071, #1);
+    }
+
+    \fill[collarTeal!70] (axis cs:0, 0.50) rectangle (axis cs:0.14, 1.0);
+    \fill[pattern=north east lines, pattern color=collarDark!60] (axis cs:0, 0.50) rectangle (axis cs:0.14, 1.0);
+    \draw[collarDark, line width=0.7pt] (axis cs:0, 0.50) rectangle (axis cs:0.14, 1.0);
+
+    \fill[collarDark!65] (axis cs:0, 0) rectangle (axis cs:0.08, 1.0);
+    \draw[collarDark!90!black, line width=0.75pt] (axis cs:0.08, 0) -- (axis cs:0.08, 1.0);
+
+    \fill[collarDark!85] (axis cs:0, 0) rectangle (axis cs:0.7071, 0.032);
+    \draw[collarDark!95!black, line width=0.65pt] (axis cs:0, 0.032) -- (axis cs:0.7071, 0.032);
+
+    \begin{scope}
+      \clip (axis cs:0, 0) rectangle (axis cs:0.7071, 1.0);
+      \draw[black, line width=0.9pt, fill=white, fill opacity=0.45] (axis cs:0, 1.0) ellipse [x radius=0.10, y radius=0.10];
+    \end{scope}
+
+    \draw[black, line width=0.8pt] (axis cs:0, 0) rectangle (axis cs:0.7071, 1.0);
+
+    \node[font=\tiny\bfseries, align=center, fill=white, fill opacity=0.92, rounded corners=1pt, inner sep=2pt]
+      at (axis cs:0.44, 0.59) {$960/960$ certified tiles\\($46.73\text{M}$ leaves, $0$ open)};
+
+    \draw[->, >=stealth, black!80, line width=0.55pt] (axis cs:0.24, 0.92) -- (axis cs:0.075, 0.96);
+    \node[right, font=\tiny, fill=white, fill opacity=0.92, inner sep=1pt] at (axis cs:0.24, 0.92) {Thm A.1 ($\delta \le \tfrac{1}{10}$)};
+
+    \draw[->, >=stealth, black!80, line width=0.55pt] (axis cs:0.24, 0.80) -- (axis cs:0.138, 0.76);
+    \node[right, font=\tiny, fill=white, fill opacity=0.92, inner sep=1pt] at (axis cs:0.24, 0.80) {Thm A.4 ($p \le \tfrac{7}{50},\, q \le \tfrac{1}{3}$)};
+
+    \draw[->, >=stealth, black!80, line width=0.55pt] (axis cs:0.19, 0.41) -- (axis cs:0.082, 0.41);
+    \node[right, font=\tiny, fill=white, fill opacity=0.92, inner sep=1pt] at (axis cs:0.19, 0.41) {Thm A.2 ($p \le \tfrac{2}{25}$)};
+
+    \draw[->, >=stealth, black!80, line width=0.55pt] (axis cs:0.21, 0.11) -- (axis cs:0.21, 0.036);
+    \node[anchor=south west, font=\tiny, fill=white, fill opacity=0.92, inner sep=1pt] at (axis cs:0.10, 0.11) {Thm A.3 ($\lambda \le \tfrac{1}{50}$)};
+
+    \addplot[only marks, mark=star, mark size=3.4pt, fill=rootRed, draw=black, line width=0.6pt] coordinates {(0.4472, 0.10)};
+    \draw[->, >=stealth, rootRed, line width=0.6pt] (axis cs:0.55, 0.24) -- (axis cs:0.46, 0.12);
+    \node[anchor=south east, font=\tiny\bfseries, text=rootRed, fill=white, fill opacity=0.92, inner sep=1.2pt] at (axis cs:0.685, 0.24) {Sharp $5$-pt witness};
+  \end{axis}
+
+  \begin{scope}[shift={(7.30cm, 0.00cm)}]
+    \draw[black!15, fill=windBlue!5] (0, 1.65) rectangle (6.40, 3.55);
+    \draw[black!10, fill=black!3] (0, 0.05) rectangle (6.40, 1.65);
+    \draw[black!85, line width=0.75pt, ->, >=stealth] (0, 1.65) -- (6.52, 1.65) node[right, font=\tiny] {$\operatorname{Re} w$};
+    \draw[black!85, line width=0.75pt, ->, >=stealth] (2.68, -0.02) -- (2.68, 3.72) node[right, font=\tiny, inner sep=2.5pt] {$\operatorname{Im} w$};
+    \coordinate (panelBcenter) at (3.20, 0);
+
+    \foreach \rx in {0.55, 1.52, 3.20, 4.35, 5.50} {
+      \filldraw[fill=black!80, draw=black] (\rx, 1.65) circle (1.7pt);
+    }
+    \node[below, font=\tiny, text=black!80] at (1.28, 1.52) {$\le 5$ real roots};
+
+    \draw[windBlue, line width=1.25pt, fill=windBlue!14, fill opacity=0.65] (3.16, 2.04) rectangle (5.64, 3.24);
+    \draw[windBlue, line width=1.1pt, ->, >=stealth] (4.20, 2.04) -- (4.60, 2.04);
+    \draw[windBlue, line width=1.1pt, ->, >=stealth] (5.64, 2.50) -- (5.64, 2.84);
+    \draw[windBlue, line width=1.1pt, ->, >=stealth] (4.60, 3.24) -- (4.20, 3.24);
+    \draw[windBlue, line width=1.1pt, ->, >=stealth] (3.16, 2.84) -- (3.16, 2.50);
+    \node[above right, font=\tiny\bfseries, text=windBlue] at (5.62, 3.00) {$\Gamma$};
+
+    \filldraw[fill=rootRed, draw=black, line width=0.5pt] (4.18, 2.82) circle (2.2pt);
+    \filldraw[fill=rootRed, draw=black, line width=0.5pt] (4.62, 2.86) circle (2.2pt);
+    \draw[rootRed!80!black, line width=0.6pt, <->, >=stealth] (4.26, 2.83) -- (4.54, 2.85);
+    \node[below, align=center, font=\tiny, text=rootRed!85!black] at (4.40, 2.71) {$2$ roots\\(even colliding)};
+
+    \draw[black!45, densely dashed, line width=0.65pt] (3.16, 0.62) rectangle (5.64, 1.32);
+    \filldraw[fill=rootRed!55, draw=black!70, line width=0.45pt] (4.18, 0.99) circle (2.0pt);
+    \filldraw[fill=rootRed!55, draw=black!70, line width=0.45pt] (4.62, 0.95) circle (2.0pt);
+    \node[below, font=\tiny, text=black!75] at (4.58, 0.57) {$2$ conjugates in $\{\operatorname{Im} w < 0\}$};
+
+    \node[anchor=east, align=left, font=\tiny, fill=white, draw=windBlue!70, rounded corners=1.5pt, inner sep=2.0pt]
+      at (2.46, 2.66) {$W(\Gamma, Q_k) \ge 2$\\$\Rightarrow\;\ge 4$ non-real\\$\Rightarrow\;M \le 9 - 4 = 5$};
+  \end{scope}
+  \node[anchor=base, font=\footnotesize] at (panelBcenter |- titleC1.base) {(b) Argument-principle winding on $Q_k(w)$};
+\end{tikzpicture}
+
+\caption{Complete proof architecture for Theorem~\ref{thm:C}. (a)~Coverage of the physical parameter projection $(p, \lambda) \in (0, 1/\sqrt{2}] \times (0, 1]$: Theorems~\ref{thm:A2} and~\ref{thm:A3} (Appendix~\ref{app:collars}) seal the full fibers over $p \le \frac{2}{25}$ and $\lambda \le \frac{1}{50}$, strictly overlapping the $960$ certified compact tiles ($46.73\text{M}$ verified leaves, $0$ open), while Theorems~\ref{thm:A1} and~\ref{thm:A4} cover the small-$\delta$ and small-$q$ subfibers (which also depend on $|W|$) across the near-coincident boundary; the star marks the explicit rational $5$-point sharpness witness at $(p, \lambda) = (1/\sqrt{5}, 0.10)$. (b)~Complex argument-principle winding certifier on a rectangular contour $\Gamma \subset \{\operatorname{Im} w > 0\}$: certifying winding number $W(\Gamma, Q_k) \ge 2$ proves $\ge 4$ non-real roots ($M \le 5$) even across codimension-$2$ complex double-root collisions where Krawczyk and Hermite forms degenerate.}
+\label{fig:thmC}
+\end{figure}
+
+\subsection{Analytic collars, \texorpdfstring{$960$}{960} certified compact tiles, and sharp \texorpdfstring{$5$}{5}-point witness}\label{subsec:thmC-closure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+The physical parameter space is covered with strict overlap by four self-contained analytic collars (proved completely by hand in Appendix~\ref{app:collars}) and a compact interior box certified by outward-rounded interval arithmetic (Figure~\ref{fig:thmC}(a)):
+\begin{enumerate}
+  \item \emph{Four analytic collars (Appendix~\ref{app:collars}):} Theorem~\ref{thm:A1} proves $M \le 5$ for all $0 < \delta \le \frac{1}{10}$; Theorem~\ref{thm:A2} proves $M \le 5$ for all $0 < p \le \frac{2}{25}$ (covering $u \le 0.080257\ldots$, all $\lambda \in (0, 1]$, and all $s_1, s_2, \sigma$); Theorem~\ref{thm:A3} proves $M \le 5$ for all $0 < \lambda \le \frac{1}{50}$; and Theorem~\ref{thm:A4} proves $M \le 5$ for $0 < p \le \frac{7}{50}$ and $q := \sqrt{(1 + \lambda^2 - 2\lambda|W|)/(1 + \lambda^2 + 2\lambda|W|)} \le \frac{1}{3}$ (covering the entire near-diagonal tile $u \in [u_{\min}, 0.1401]$, $|s_1 - s_2| \le \frac{1}{4}$, $\lambda \ge \frac{3}{4}$ on the $\sigma = -1$ chart independently by hand).
+  \item \emph{Compact interior certification ($960$ compact tiles, each subdivided dyadically; $0$ open):} On the compact 4D box $[u_{\min}, 1] \times [0, 1]^2 \times [\lambda_{\min}, 1]$ with exact binary64 dyadic boundaries $u_{\min} = 2882303761517117 \cdot 2^{-55} < \frac{2}{25}$ and $\lambda_{\min} = 2882303761517117 \cdot 2^{-57} < \frac{1}{50}$ (strictly overlapping Theorems~\ref{thm:A2} and~\ref{thm:A3}), partitioned in $(u, s_1, s_2, \lambda)$ into $5 \times 4 \times 4 \times 6 = 480$ tiles per chart $\times 2$ charts $= 960$ tiles (cutpoints recorded in the companion archive), our outward-rounded IEEE-754 interval certifier (\texttt{two\_parabola\_cert.cpp}, Table~\ref{tab:artifacts}) certifies every leaf sub-box via one of five rigorous predicates: (i) the analytic $\delta \le \frac{1}{10}$ collar~\eqref{eq:parab-delta} (Theorem~\ref{thm:A1}), (ii) negative definiteness of the centered $2 \times 2$ root covariance $\Sigma$ (Lemma~\ref{lem:cov-obstruction}(1)), (iii) complex 2D polydisc Krawczyk verification of two distinct non-real roots of~\eqref{eq:parab-F}--\eqref{eq:parab-G} in $\{\operatorname{Im} X > 0\}$ or $\{\operatorname{Im} Y > 0\}$ separated from their conjugates, (iv) two negative eigenvalues of the $5 \times 5$ Hermite--B\'ezout form $H^{(5)}_k$ (Lemma~\ref{lem:cov-obstruction}(2)), or (v) an exact zero-trigonometry 1D complex argument-principle four-half-plane winding-number test on $Q_k(w)$ around a rectangle $\Gamma \subset \{\operatorname{Im} w > 0\}$ (Figure~\ref{fig:thmC}(b)), which certifies $W(\Gamma, Q_k) \ge 2$ even across codimension-$2$ complex double-root collisions.
+  \item \emph{Partition verification and independent leaf replay:} Across all $960 / 960$ tiles ($100\%$), exact dyadic partition tree conservation (\texttt{verify\_two\_stage.cpp}, exact sum $2^{60}$ in integer units of $2^{-60}$ per tile with zero gaps or overlaps) verifies $46{,}731{,}554$ certified leaves ($\sigma = +1$: $4{,}864{,}036$; $\sigma = -1$: $41{,}867{,}518$) with $0$ open boxes. In addition, on the $42$ highest-$u$ tiles of the $\sigma = -1$ chart (where complex root collisions concentrate; $9{,}620{,}897$ leaves), every leaf was independently re-evaluated numerically by a standalone outward-rounded replay verifier alongside exact partition reconstruction, confirming zero predicate failures (Table~\ref{tab:artifacts}).
+  \item \emph{Explicit rational $5$-point sharpness witness:} Take $q_1 = \frac{1}{100}$, $q_2 = 1$ (equivalently $\lambda = \frac{1}{10}$ after swapping), $\mathbf{u}_2 = (1, 0, 0)$, $\mathbf{m}_2 = (0, 1, 0)$, $\mathbf{u}_1 = (\frac{3}{5}, \frac{4}{5}, 0)$, $\mathbf{m}_1 = (0, 0, 1)$ ($c = \frac{3}{5}$, $J = \frac{4}{5}$, $Z = W = 0$). Writing $\mathbf{r}_1(X) = (\frac{1}{100} - X^2)\mathbf{u}_1 + \frac{1}{5} X\mathbf{m}_1$ and $\mathbf{r}_2(Y) = (1 - Y^2)\mathbf{u}_2 + 2 Y\mathbf{m}_2$, the squared distance is $D(X, Y) := \|\mathbf{r}_1(X) - \mathbf{r}_2(Y)\|^2 = X^4 + 2 G(Y) X^2 + H(Y)$, where
+  \[
+  G(Y) = \frac{61}{100} - \frac{3}{5} Y^2 + \frac{8}{5} Y, \qquad H(Y) = Y^4 + \frac{503}{250} Y^2 - \frac{4}{125} Y + \frac{9881}{10000}.
+  \]
+  Since $H''(Y) = 12 Y^2 + \frac{503}{125} > 0$, $H'(Y)$ is strictly increasing and yields exactly $1$ simple axis minimum on $X = 0$. On the off-axis branch $X \ne 0$, eliminating $X^2 = -G(Y)$ produces the reduced distance $V(Y) := D(\sqrt{-G(Y)}, Y) = H(Y) - G(Y)^2$, whose derivative $V'(Y)/4 = (160 Y^3 + 360 Y^2 + 23 Y - 124)/250$ has signs $-, +, +, -$ at $Y = -3, -\frac{3}{2}, -1, -\frac{1}{2}$, isolating two simple roots in $(-3, -\frac{3}{2})$ and $(-1, -\frac{1}{2})$ where $G(Y) < 0$ (since $G$ increases on $[-3, -\frac{1}{2}]$ with $G(-\frac{1}{2}) = -0.34 < 0$). Each root yields two opposite nonzero $X$ values, giving $4$ simple off-axis pairs plus $1$ axis minimum $= 5$ simple nondegenerate real stationary points, persisting on an open spatial neighborhood by the Implicit Function Theorem. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Spatial Confocal Ellipses: Twelve-Chart Atlas and Certified \texorpdfstring{$86.64\%$}{86.64\%} Volume}\label{sec:thmE}
+
+\begin{theorem}[Certified 6D atlas volume and local boundary-guard architecture]\label{thm:E}
+Let $\mathcal{E}_1, \mathcal{E}_2 \subset \mathbb{R}^3$ be any two distinct noncircular confocal ellipses sharing focus $O$, mapped into the exact $12$-chart compact 6D atlas $\mathcal{K}_{\rm low} \sqcup \mathcal{K}_{\rm high}$ of Section~\ref{subsec:12chart}. Then:
+\begin{enumerate}
+  \item \emph{Global coprimality (unconditional, Theorem~\ref{thm:coprimality}):} For every distinct pair $\mathcal{E}_1 \ne \mathcal{E}_2$, the stationary locus is finite and satisfies $M(\mathcal{E}_1, \mathcal{E}_2) \le 16$.
+  \item \emph{Certified 6D atlas volume and explicit open residual:} Across all $76{,}800$ base dyadic 6D cubes of the $12$-chart atlas ($6{,}400$ per chart), $196{,}317{,}461$ independently verified closed 6D leaf boxes---covering $46{,}591 / 76{,}800$ ($60.665365\%$) fully certified base cubes, exact half-balanced atlas volume fraction $86.639020\%$ (Eq.~\eqref{eq:half-balanced}, weighting Half~I [$84.908594\%$] and Half~II [$88.369446\%$] equally; unweighted $12$-chart coordinate-volume ratio $87.215829\%$; exact rational fractions in Table~\ref{tab:tally})---satisfy $M(\mathcal{E}_1, \mathcal{E}_2) \le 12$ with full local complex intersection multiplicity, with exact rational volume conservation across every cube. The remaining uncertified set consists of the explicitly recorded raw open leaf list of half-balanced fraction $13.360980\%$ ($12.784171\%$ unweighted; $116{,}761{,}682$ open sub-boxes across $30{,}209$ partially closed cubes), which still includes boxes touching coordinate boundaries ($c = 0$, $c = 1$, $b = 0$, $c = \frac{1}{2}$).
+  \item \emph{$16$-stratum local boundary and corner guards:} Both verifiers implement outward-rounded local analytic and blow-up sufficient tests targeting $16$ stratum types of $\mathcal{K}_{\rm low} \sqcup \mathcal{K}_{\rm high}$ (summarized in Table~\ref{tab:strata}, Appendix~\ref{app:tables}, with full algebraic derivations and code implementations documented in the companion verification archive).
+  \item \emph{Sharpness:} The bound $12$ is sharp, attained on an open $4$D subset of the coplanar face $I = 0$ (modulo scaling; $5$D inside the blown-up atlas face $c = 1$) by Theorem~\ref{thm:B} and hence on an open $6$D subset of genuinely spatial pairs with $I > 0$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact symmetry reduction and disjoint \texorpdfstring{$12$}{12}-chart compact 6D atlas}\label{subsec:12chart}
+
+Modulo $O(3)$ rigid motions, uniform scaling, and orbit exchange $\mathcal{E}_1 \leftrightarrow \mathcal{E}_2$:
+\begin{enumerate}
+  \item Parametrize eccentricities rationally via $e_k = (1 - t_k^2)/(1 + t_k^2)$ and $\beta_k = 2 t_k/(1 + t_k^2)$ with $t_k \in (0, 1)$ ($t_k \to 0^+$ is the parabolic needle limit; $t_k \to 1^-$ is the circular limit).
+  \item Write $a_1 = (1 - b)(1 + t_1^2)$ and $a_2 = b(1 + t_2^2)$ so $R = \frac{b(1 + t_2^2)}{(1 - b)(1 + t_1^2)}$ and the periapsis distances are $q_1 = 2(1 - b) t_1^2$, $q_2 = 2 b t_2^2$. Orbit exchange sends $(t_1, t_2, b, Q) \mapsto (t_2, t_1, 1 - b, Q^T)$, reducing to $b \in (0, \frac{1}{2}]$.
+  \item Reversing $\mathbf{w}_2 \mapsto -\mathbf{w}_2$ reduces to $c := \cos I \in [0, 1]$, and the involutions $\tau_1(\omega_1, \omega_2) = (\omega_1 + \pi, \omega_2 + \pi)$ and $\tau_2(\omega_1, \omega_2) = (-\omega_1, -\omega_2)$ reduce $(\omega_1, \omega_2)$ to the fundamental domain $\mathcal{F} = (\mathbb{R}/2\pi\mathbb{Z})^2 / \langle\tau_1, \tau_2\rangle$ of area $\pi^2$.
+\end{enumerate}
+
+Splitting $c \in [0, 1]$ at $c = \frac{1}{2}$ (included on both closed halves) yields two slabs with $\cos_+(s) := (1 - s^2)/(1 + s^2)$ and $\sin_+(s) := 2s/(1 + s^2)$ on $s \in [0, 1]$:
+\begin{itemize}
+  \item \emph{Half~I ($c \in [0, \frac{1}{2}]$, $4$ charts \texttt{h1\_pp}, \texttt{h1\_pm}, \texttt{h1\_mp}, \texttt{h1\_mm}):} Indexed by $\chi = (\sigma_x, \sigma_y) \in \{\pm 1\}^2$ (recording the signs of $\cos\omega_2$ and $\sin\omega_2$) on the six-dimensional box $\mathcal{K}_{\rm low} := [0, 1]_{t_1} \times [0, 1]_{t_2} \times [0, 1]_{r_1} \times [0, 1]_{r_2} \times [0, \frac{1}{2}]_b \times [0, \frac{1}{2}]_c$ (coordinate volume $\frac{1}{4}$ each), substituting $C_1 := \cos\omega_1 = \cos_+(r_1)$, $S_1 := \sin\omega_1 = \sin_+(r_1)$, $C_2 := \cos\omega_2 = \sigma_x\cos_+(r_2)$, $S_2 := \sin\omega_2 = \sigma_y\sin_+(r_2)$ into~\eqref{eq:Q-explicit} gives $Q_{\rm low}$ with $\det Q_{\rm low} \equiv +c$.
+  \item \emph{Half~II ($c \in [\frac{1}{2}, 1]$, $8$ sum/difference-angle charts \texttt{ab\_ppp}--\texttt{ab\_mmm}):} Indexed by $\xi = (s_\alpha, s_{\beta,c}, s_{\beta,s}) \in \{\pm 1\}^3$ (recording the signs of $\cos(\omega_1 - \omega_2)$, $\cos(\omega_1 + \omega_2)$, and $\sin(\omega_1 + \omega_2)$) on $\mathcal{K}_{\rm high} := [0, 1]_{t_1} \times [0, 1]_{t_2} \times [0, 1]_{p_{\rm ang}} \times [0, 1]_{q_{\rm ang}} \times [0, \frac{1}{2}]_b \times [\frac{1}{2}, 1]_c$ (coordinate volume $\frac{1}{4}$ each). With $\alpha := \omega_1 - \omega_2 \in [0, \pi]$ and $\beta_{\rm ang} := \omega_1 + \omega_2 \in [-\pi, \pi]$ parametrized by $\cos\alpha = s_\alpha\cos_+(p_{\rm ang})$, $\sin\alpha = \sin_+(p_{\rm ang})$, $\cos\beta_{\rm ang} = s_{\beta,c}\cos_+(q_{\rm ang})$, $\sin\beta_{\rm ang} = s_{\beta,s}\sin_+(q_{\rm ang})$,
+  \begin{equation}\label{eq:Q-high}
+  Q_{\rm high}(\alpha, \beta_{\rm ang}, c) \;=\; \frac{1 + c}{2}\begin{pmatrix} \cos\alpha & \sin\alpha \\ -\sin\alpha & \cos\alpha \end{pmatrix} \;+\; \frac{1 - c}{2}\begin{pmatrix} \cos\beta_{\rm ang} & -\sin\beta_{\rm ang} \\ -\sin\beta_{\rm ang} & -\cos\beta_{\rm ang} \end{pmatrix},
+  \end{equation}
+  satisfying $\det Q_{\rm high} \equiv +c$. At $c = 1$, $Q_{\rm high}$ is independent of $q_{\rm ang}$, flattening the coincident-ellipses locus $\mathcal{E}_1 = \mathcal{E}_2$ onto $\{p_{\rm ang} = 0, b = \frac{1}{2}, c = 1, t_1 = t_2\}$ on the four $s_\alpha = +1$ charts and removing it from the four $s_\alpha = -1$ charts.
+\end{itemize}
+
+Each of the $12$ root boxes is partitioned into $6{,}400$ uniform base sub-boxes ($76{,}800$ total), each subdivided by exact rational dyadic midpoint splits into certified closed leaf boxes and explicitly retained open residual boxes. The independent exact-rational tally script (\texttt{frontier\_12chart.py}, Table~\ref{tab:artifacts}) enforces exact per-chart conservation $\mathrm{cert\_vol} + \mathrm{open\_vol} \equiv \frac{1}{4}$ and computes the half-balanced global fraction
+\begin{equation}\label{eq:half-balanced}
+\mathrm{CertFrac}_{\rm global} \;:=\; \frac{1}{2}\sum_{\chi \in \{\pm 1\}^2}\mathrm{cert\_vol}(\chi) \;+\; \frac{1}{4}\sum_{\xi \in \{\pm 1\}^3}\mathrm{cert\_vol}(\xi),
+\end{equation}
+which satisfies $\mathrm{CertFrac}_{\rm global} + \mathrm{OpenFrac}_{\rm global} \equiv 1$, alongside the unweighted $12$-chart coordinate-volume ratio $\frac{1}{3}\bigl(\sum_\chi \mathrm{cert\_vol}(\chi) + \sum_\xi \mathrm{cert\_vol}(\xi)\bigr)$.
+
+\subsection{Outward-rounded verification architecture and pure algebraic \texorpdfstring{$(w, z)$}{(w, z)} verifier}\label{subsec:verify-arch}
+
+By Theorem~\ref{thm:coprimality}, every distinct spatial pair has total complex local multiplicity at most $16$, with non-real zeros occurring in conjugate pairs. Certifying total non-real multiplicity $\ge 4$ uniformly across a closed 6D box $B$ therefore proves $M(\mathcal{E}_1, \mathcal{E}_2) \le 12$ on $B$. Both audited C verifiers (\texttt{spatial\_c\_reader\_stage2.c} and additive \texttt{spatial\_c\_reader\_stage3.c}, Table~\ref{tab:artifacts}, built with strict IEEE-754 rounding-preserving flags and executing a mandatory startup hardware-rounding self-test,\footnote{Exact compilation flags (\texttt{-O2 -frounding-math -fno-math-errno -ffp-contract=off -msse2 -mfpmath=sse}) and C source SHA-256 prefixes/suffixes are listed in Appendix~\ref{app:tables} (full $64$-character digests in the companion archive manifest).} with all transcendentals and rational conversions evaluated in $256$-bit outward MPFR) verify five complementary families of rigorous certificates:
+
+\begin{enumerate}
+  \item \emph{Holomorphic blow-up charts (\texttt{Chart A}, \texttt{B2}, \texttt{B1}):} Alongside $(u, v)$ directly (\texttt{Chart A}), substituting $\zeta := \frac{1}{2} R e_2^2 e^{iv}$ (\texttt{Chart B2}, analytic right onto $b = 0$ and $t_2 = 1$, where $|\zeta| > \frac{1}{2} R_+ e_{2,+}^2 \implies \operatorname{Im} v < 0$ for upper interval bounds $R_+ \ge \sup_B R$ and $e_{2,+} \ge \sup_B e_2$) and its mirror $\zeta_1 := \frac{1}{2} (e_1^2 / R) e^{iu}$ (\texttt{Chart B1}) desingularizes infinity branches at small $b$ or near-circular $t_k \to 1$.
+  \item \emph{Degree-$2$ and degree-$3$ complex Taylor-model Krawczyk:} On a 6D parameter box $B = p_0 + \prod_{m=0}^5 [-h_m, h_m]$, for each of two candidate non-real zeros ($j \in \{1, 2\}$) of the chart system $F(x; p) = 0$ ($x \in \mathbb{C}^2$), the verifier constructs a degree-$d$ ($d \in \{2, 3\}$) complex center polynomial $x_{c,j}(\Delta p)$ and approximate inverse Jacobian polynomial $A_j(\Delta p)$ ($\Delta p = p - p_0$), together with a fixed bidisc radius $r_j = (r_{j,1}, r_{j,2}) \in (0, \infty)^2$. Evaluating outward-rounded Taylor-model upper bounds
+  \[
+  c_{j,k} \ge \sup_{p \in B} \big|(A_j F(x_{c,j}; p))_k\big|, \qquad
+  E_{1,j,k\ell} \ge \sup_{p \in B} \big|(I_2 - A_j D_x F(x_{c,j}; p))_{k\ell}\big|,
+  \]
+  and $E_{2,j,k\ell} \ge \sup_{p \in B,\, x \in \widetilde D_j} \sum_{m=1}^2 |(A_j D_x^2 F(x; p))_{k,\ell m}| r_{j,m}$ over the swept hull $\widetilde D_j$ containing $x_{c,j}(B) + \overline B_{r_{j,1}}(0) \times \overline B_{r_{j,2}}(0)$, verifying the $\frac{1}{2}$-Kantorovich self-map and strict contraction inequalities
+  \begin{equation}\label{eq:krawczyk}
+  c_{j,k} + \sum_{\ell=1}^2 \Big(E_{1,j,k\ell} + \frac{1}{2} E_{2,j,k\ell}\Big) r_{j,\ell} < r_{j,k} \quad\text{and}\quad \sum_{\ell=1}^2 \big(E_{1,j,k\ell} + E_{2,j,k\ell}\big) r_{j,\ell} < r_{j,k} \quad (k = 1, 2)
+  \end{equation}
+  proves by Banach's Fixed-Point Theorem that every $p \in B$ admits a unique simple zero $x_j^*(p)$ inside the enclosure. Checking pointwise non-reality and $4$-point orbit disjointness (including conjugates and mod-$2\pi$ periodicity) certifies $M \le 12$.
+  \item \emph{Coplanar simplicity ($c = 1$) and non-real Rouch\'e collision certifiers:} On $c = 1$ ($\ell_1 := \beta_1^2$, $\ell_2 := R\beta_2^2$, $\Lambda := |\ell_2 e_1 - \ell_1 e_2 e^{i\alpha}|$), the two explicit non-real seed pairs---the aligned imaginary pair $(i\operatorname{arcosh}(1/e_1), i\operatorname{arcosh}(1/e_2))$ (with $|\det DF| = \Lambda^2/(e_1 e_2)$) and its antipodal-polar counterpart (with $\det DF \propto (\ell_1 + \ell_2)^2 - \Lambda^2$)---are both simple everywhere $\Lambda > 0$ and $(\alpha, e_1) \ne (\pi, e_2)$, including all sharp max-$12$ coplanar pairs. Near rank-$1$ non-real root collisions, 1D complex Rouch\'e on $32$ boundary arcs against a degree-$m$ ($m \ge 2$) reference polynomial certifies $M \le 16 - 2m \le 12$. On the coplanar focal-collision locus $\mathcal{L}_\Lambda := \{c = 1, \alpha = 0, \ell_2/e_2 = \ell_1/e_1, e_1 \ne e_2\}$ (where $\Lambda = 0$ off $\mathcal{E}_1 = \mathcal{E}_2$), 2D holomorphic Rouch\'e against the nondegenerate leading homogeneous quadratic proves an isolated quadruple non-real root ($4 + 4 = 8$ non-real roots, $M \le 8$).
+  \item \emph{Pure algebraic 2D $(w, z)$ Krawczyk:} To eliminate transcendental and periodic overhead while remaining smooth across the closed 6D atlas (including $t_k = 0, b = 0, c = 1$), the Stage-3 verifier checks the division-free polynomial system on $(w, z) = (e^{iu}, e^{i\sigma_f v})$ with orientation flip $f \in \{0, 1\}$, $\sigma_f := (-1)^f$, $Q^{(0)} := Q$, $Q^{(1)} := Q\operatorname{diag}(1, -1)$, $d_k = 1 + t_k^2$, $e_k^{\rm num} = 1 - t_k^2$, and $b_k^{\rm num} = 2 t_k$:
+  \begin{equation}\label{eq:wz-poly}
+  \begin{aligned}
+  \widetilde{\mathcal{G}}_1^{(f)}(w, z) &:= (1 - b) e_1^{\rm num} z T_1(w) - b\big(U_1(w)^T Q^{(f)} \tilde P_2(z)\big),\\
+  \widetilde{\mathcal{G}}_2^{(f)}(w, z) &:= b e_2^{\rm num} w T_2(z) - (1 - b)\big(\tilde P_1(w)^T Q^{(f)} U_2(z)\big),
+  \end{aligned}
+  \end{equation}
+  where $T_k(\zeta) := i(e_k^{\rm num}(\zeta^4 - 1) - 2 d_k\zeta(\zeta^2 - 1))$, $\tilde P_k(\zeta) := (d_k(\zeta^2 + 1) - 2 e_k^{\rm num}\zeta, -i b_k^{\rm num}(\zeta^2 - 1))^T$, and $U_k(\zeta) := (i d_k(\zeta^3 - \zeta), b_k^{\rm num}(\zeta^3 + \zeta))^T$ ($k = 1, 2$). Checking~\eqref{eq:krawczyk} inside $\{0 < |w| \le 1, 0 < |z| \le 1\}$ with strict inequality $|w| < 1$ or $|z| < 1$ (ensuring non-reality) avoids transcendental overhead across coordinate boundaries (Figure~\ref{fig:atlas}).
+  \item \emph{$16$-stratum local boundary and corner blow-up guards:} To certify boundary-touching leaves without leaving dyadic Cartesian trees, both verifiers include local outward-rounded analytic and blow-up sufficient tests covering small-scale Schur-complement bounds ($b \to 0$), parabolic needle wings ($t_k = 0$ via $\operatorname{sinc}$ rescaling), concentric coplanar near-circles ($t_1 = t_2 = c = 1$ across three overlapping blow-up/strip-Rouch\'e regimes), a projective $256$-arc Rouch\'e collar around the coincident locus $\mathcal{E}_1 = \mathcal{E}_2$, and set-theoretic sector covers for Corner~1 ($t_1 = t_2 = 0$) and Corner~2 / Triple Corner ($t_1 = b = 0$). All $16$ sufficient mathematical criteria and the complete per-chart exact-rational tally are tabulated in Appendix~\ref{app:tables}.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \definecolor{s2Slate}{RGB}{72,118,108}
+  \definecolor{s3Green}{RGB}{114,220,148}
+  \definecolor{openGray}{gray}{0.90}
+
+  \begin{axis}[
+    xbar stacked,
+    width=0.92\textwidth,
+    height=7.6cm,
+    bar width=7.5pt,
+    xmin=0, xmax=108,
+    ymin=-0.7, ymax=13.0,
+    xlabel={Certified fraction of chart coordinate volume ($\%$)},
+    xtick={0, 20, 40, 60, 80, 100},
+    xticklabels={$0\%$, $20\%$, $40\%$, $60\%$, $80\%$, $100\%$},
+    ytick={0,1,2,3,4,5,6,7, 8.7,9.7,10.7,11.7},
+    yticklabels={
+      \texttt{ab\_mmm}, \texttt{ab\_mmp}, \texttt{ab\_mpm}, \texttt{ab\_mpp},
+      \texttt{ab\_pmm}, \texttt{ab\_pmp}, \texttt{ab\_ppm}, \texttt{ab\_ppp},
+      \texttt{h1\_mm}, \texttt{h1\_mp}, \texttt{h1\_pm}, \texttt{h1\_pp}
+    },
+    ytick style={draw=none},
+    y tick label style={font=\scriptsize},
+    xmajorgrids=true,
+    grid style={black!12},
+    axis lines*=left,
+    legend style={
+      at={(0.5, 1.06)},
+      anchor=south,
+      legend columns=3,
+      font=\scriptsize,
+      draw=black!40,
+      column sep=8pt,
+      /tikz/every even column/.style={column sep=8pt},
+    },
+    clip=false,
+  ]
+    \addplot[fill=s2Slate, draw=black!80, line width=0.45pt] coordinates {
+      (75.525, 0) (78.318, 1) (72.814, 2) (75.806, 3)
+      (62.428, 4) (67.859, 5) (80.868, 6) (83.755, 7)
+      (79.270, 8.7) (74.464, 9.7) (83.167, 10.7) (79.519, 11.7)
+    };
+    \addlegendentry{Transcendental/blow-up ($76.15\%$ unwtd.)}
+
+    \addplot[fill=s3Green, postaction={pattern=north west lines, pattern color=s3Green!38!black}, draw=black!80, line width=0.45pt] coordinates {
+      (15.944, 0) (14.772, 1) (14.113, 2) (16.062, 3)
+      (17.384, 4) (9.673, 5) (12.494, 6) (9.140, 7)
+      (4.169, 8.7) (5.162, 9.7) (5.972, 10.7) (7.912, 11.7)
+    };
+    \addlegendentry{Algebraic $(w,z)$ gain ($+11.07\text{ pct.\ pts.}$)}
+
+    \addplot[fill=openGray, draw=black!80, line width=0.45pt] coordinates {
+      (8.531, 0) (6.910, 1) (13.073, 2) (8.132, 3)
+      (20.188, 4) (22.467, 5) (6.638, 6) (7.105, 7)
+      (16.562, 8.7) (20.374, 9.7) (10.861, 10.7) (12.570, 11.7)
+    };
+    \addlegendentry{Open residual ($?$)}
+
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 0)   {91.47\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 1)   {93.09\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 2)   {86.93\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 3)   {91.87\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 4)   {79.81\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 5)   {77.53\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 6)   {93.36\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 7)   {92.90\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 8.7) {83.44\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 9.7) {79.63\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 10.7){89.14\%};
+    \node[anchor=west, font=\tiny\bfseries] at (axis cs:100.8, 11.7){87.43\%};
+
+    \draw[black!55, densely dashed, line width=0.6pt] (axis cs:0, 8.15) -- (axis cs:107.5, 8.15);
+
+    \draw[black, densely dashed, line width=0.95pt] (axis cs:86.639, -0.7) -- (axis cs:86.639, 12.55);
+    \node[above, font=\tiny\bfseries, inner sep=1.5pt] at (axis cs:86.639, 12.56) {Global $86.64\%$};
+
+    \node[anchor=west, font=\tiny\bfseries, text=black!80, inner sep=1pt] at (axis cs:1.2, 12.56)
+      {Half I ($c \in [0,\tfrac{1}{2}]$, mean $84.91\%$)};
+    \node[anchor=west, font=\tiny\bfseries, text=black!80, inner sep=1pt] at (axis cs:1.2, 7.72)
+      {Half II ($c \in [\tfrac{1}{2},1]$, mean $88.37\%$)};
+  \end{axis}
+\end{tikzpicture}
+
+\caption{Exact per-chart certified volume fractions across all $12$ charts of the 6D spatial confocal-ellipses atlas (Theorem~\ref{thm:E}; $76{,}800$ base cubes, $196{,}317{,}461$ verified leaf boxes). The $4$ Half~I charts (\texttt{h1\_pp}--\texttt{h1\_mm}) index the $(\cos\omega_2, \sin\omega_2)$ sign quadrants on $c \in [0, \frac{1}{2}]$; the $8$ Half~II charts (\texttt{ab\_ppp}--\texttt{ab\_mmm}) index the $(\cos(\omega_1-\omega_2), \cos(\omega_1+\omega_2), \sin(\omega_1+\omega_2))$ sign octants on $c \in [\frac{1}{2}, 1]$. The transcendental/blow-up verifier (solid slate) certifies $76.15\%$ unweighted; the pure polynomial $(w, z)$ verifier~\eqref{eq:wz-poly} (hatched green) adds $+11.07$ percentage points unweighted (bringing Half~I to $84.91\%$, Half~II to $88.37\%$, the half-balanced Eq.~\eqref{eq:half-balanced} global fraction to $86.64\%$ [dashed vertical line], and the unweighted ratio to $87.22\%$). The remaining $13.36\%$ open residual (light gray) concentrates primarily near coordinate boundaries ($c = 0$, $c = 1$, $b = 0$).}
+\label{fig:atlas}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Combining the exact $12$-chart compact quotient of Section~\ref{subsec:12chart}, Theorem~\ref{thm:coprimality} ($M \le 16$ everywhere), exact rational dyadic volume conservation verified across all $76{,}800$ base cubes by \texttt{frontier\_12chart.py} (Table~\ref{tab:tally}), the Krawczyk, Rouch\'e, polynomial $(w, z)$, and local boundary-guard predicates implemented in the audited C source verifiers (Section~\ref{subsec:verify-arch}; full derivations of Table~\ref{tab:strata}'s local boundary guards are documented in the companion verification archive alongside Table~\ref{tab:artifacts}), and Theorem~\ref{thm:B} (sharpness $12$ persisting onto an open 6D spatial neighborhood) establishes Theorem~\ref{thm:E}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+The results of this paper reshape the landscape of the Kholshevnikov--Vassiliev--Gronchi stationary-point problem in two contrasting ways. On the one hand, the coplanar conjecture of Gronchi, Ba\`u, and Grassi \cite[\S 7]{GBG2023} turns out to be false: even in the plane, two noncircular confocal ellipses can realize all $12$ real stationary points (Theorem~\ref{thm:B}), matching the conjectured spatial ceiling. The reason numerical searches missed $12$ is now transparent: the two extra pairs hide in a narrow high-eccentricity boundary layer ($\beta_2/\beta_1 \gg 1$, $\omega = O(\beta_2)$) where support-function ratios cross $\lambda$ within $10^{-6}$ radians of $\omega$. On the other hand, across the circle--ellipse family (Theorem~\ref{thm:A}, now proved completely by hand), the non-obtuse two-parabola family (Theorem~\ref{thm:C}), and $86.64\%$ of the coordinate volume of the six-dimensional spatial ellipse atlas (Theorem~\ref{thm:E}), the sharp real ceilings hold without exception---even when stationary points are counted with full local complex intersection multiplicity.
+
+For the remaining unbounded mixed family of a confocal parabola $\mathcal{P}$ and a noncircular ellipse $\mathcal{E}$ in $\mathbb{R}^3$, algebraic elimination has generic degree $12$ \cite{BK2005,Gronchi2005} (matching the BKK mixed volume), and it is natural to ask whether $M(\mathcal{P}, \mathcal{E}) \le 10$ globally (matching the circle--ellipse ceiling $10$ attained by perturbing a high-eccentricity ellipse toward a parabola). Preliminary boundary-collar and contact-locus interval computations in our companion archive support this ceiling, while global exhaustion over unrestricted multi-fold configurations remains open; we record it as Conjecture~\ref{conj:mixed10} alongside the two remaining spatial and parabolic open problems directly motivated by our theorems.
+
+\begin{conjecture}[Global spatial two-ellipse bound]\label{conj:spatial12}
+For every pair of distinct noncircular confocal ellipses $\mathcal{E}_1, \mathcal{E}_2 \subset \mathbb{R}^3$, $M(\mathcal{E}_1, \mathcal{E}_2) \le 12$ counted with full local complex intersection multiplicity.
+\end{conjecture}
+
+\begin{conjecture}[Global mixed parabola--ellipse bound]\label{conj:mixed10}
+For every confocal parabola $\mathcal{P}$ and noncircular ellipse $\mathcal{E}$ in $\mathbb{R}^3$, $M(\mathcal{P}, \mathcal{E}) \le 10$ counted with full local complex intersection multiplicity.
+\end{conjecture}
+
+\begin{conjecture}[Obtuse two-parabola extension]\label{conj:obtuse5}
+For every pair of distinct confocal parabolas $\mathcal{P}_1, \mathcal{P}_2 \subset \mathbb{R}^3$ with obtuse axis angle ($-1 < \mathbf{u}_1 \cdot \mathbf{u}_2 < 0$), $M(\mathcal{P}_1, \mathcal{P}_2) \le 5$ counted with full local complex intersection multiplicity.
+\end{conjecture}
+
+Resolving Conjecture~\ref{conj:spatial12} closes the remaining $13.36\%$ open residual of Theorem~\ref{thm:E} and settles the two-ellipse part of Problem~8 in Albouy, Cabral, and Santos~\cite{ACS2012}; Conjecture~\ref{conj:mixed10} completes the unrestricted mixed parabola--ellipse case; and Conjecture~\ref{conj:obtuse5} extends Theorem~\ref{thm:C} to all non-antiparallel parabola pairs. Methodologically, the pure polynomial $(w, z)$ Krawczyk certifier~\eqref{eq:wz-poly} and the collision-immune complex argument-principle winding test (Figure~\ref{fig:thmC}(b)) provide natural tools for attacking the remaining $13.36\%$ spatial residual of Conjecture~\ref{conj:spatial12}, particularly along the coordinate faces $c = 0$, $c = 1$, and $b = 0$ where standard transcendental charts lose speed. Moreover, the pure-algebraic Theorems~\ref{thm:B}, \ref{thm:coprimality}, and~\ref{thm:A} require zero numerical certificates and are direct targets for formal verification in Lean~4, while the rational partition and interval certificates of Theorems~\ref{thm:C} and~\ref{thm:E} are structured for independent machine replay.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. Following extensive verification, the author stands unreservedly behind every result and claim in this paper and takes full responsibility for it.
+
+\appendix
+
+\section{Self-Contained Proofs of the Four Analytic Collars for Theorem~\ref{thm:C}}\label{app:collars}
+
+Throughout Appendix~\ref{app:collars} we use the two-parabola stationarity system~\eqref{eq:parab-F}--\eqref{eq:parab-G} with $q_1 = 1$, $q_2 = \lambda^2$, $\lambda \in (0, 1]$, $c = \mathbf{u}_1\cdot\mathbf{u}_2 \in [0, 1)$, $\gamma = 1 - c^2 > 0$, $p = \sqrt{(1 - c)/2} = u/\sqrt{1 + u^2}$, $Z = \mathbf{m}_1\cdot\mathbf{u}_2 \ge 0$, $J = \mathbf{u}_1\cdot\mathbf{m}_2 \ge 0$, $W = \mathbf{m}_1\cdot\mathbf{m}_2 \in [-1, 1]$, and $\delta$ as in~\eqref{eq:parab-delta}.
+
+\begin{theorem}[Coincident-parabola collar $\delta \le \frac{1}{10}$]\label{thm:A1}
+For every physical pair of distinct confocal parabolas with $0 \le c < 1$ and $0 < \delta \le \frac{1}{10}$, $M(\mathcal{P}_1, \mathcal{P}_2) \le 5$ counted with full local complex multiplicity.
+\end{theorem}
+
+\begin{proof}
+Reverse the second transverse sign if needed so $W \ge 0$, and rescale $(q_1, q_2)$ jointly so $\frac{1}{2}(q_1^2 + q_2^2) = 1$, writing the unscaled parabolic points as $\mathbf{r}_1(x) = q_1((1 - x^2)\mathbf{u}_1 + 2 x\mathbf{m}_1)$ and $\mathbf{r}_2(y) = q_2((1 - y^2)\mathbf{u}_2 + 2 y\mathbf{m}_2)$. Set half-sums $\mathbf{E} = \frac{1}{2}(q_1\mathbf{u}_1 + q_2\mathbf{u}_2)$, $\mathbf{T} = \frac{1}{2}(q_1\mathbf{m}_1 + q_2\mathbf{m}_2)$ and half-differences $\mathbf{P} = \frac{1}{2}(q_1\mathbf{u}_1 - q_2\mathbf{u}_2)$, $\mathbf{Q} = \frac{1}{2}(q_1\mathbf{m}_1 - q_2\mathbf{m}_2)$. Then $\delta = \max(\|\mathbf{P}\|, \|\mathbf{Q}\|)$, the Gram matrix of $(\mathbf{E}, \mathbf{T})$ equals $I_2 - \operatorname{Gram}(\mathbf{P}, \mathbf{Q})$ (eigenvalues in $[1 - 2\delta^2, 1]$), and $D := \mathbf{E}\cdot\mathbf{P} = \mathbf{T}\cdot\mathbf{Q}$, $H := \mathbf{T}\cdot\mathbf{P} = -\mathbf{E}\cdot\mathbf{Q}$ satisfy $D^2 + H^2 \le \delta^2$.
+
+In homogenized sum/difference coordinates $x = s + d$, $y = s - d$ with homogenizing variable $t$, the half-chord $\frac{1}{2}(\mathbf{r}_1 - \mathbf{r}_2)$ homogenizes to $\mathbf{A} + 2 d\mathbf{B} - d^2\mathbf{P}$ where $\mathbf{A} = (t^2 - s^2)\mathbf{P} + 2 s t\mathbf{Q}$ and $\mathbf{B} = t\mathbf{T} - s\mathbf{E}$. Setting $S = s^2 + t^2$ and $H_\pm = H t \pm D s$, the identities $\mathbf{A}\cdot\mathbf{B} = S H_+$ and $\mathbf{B}^2 = S - (t\mathbf{Q} - s\mathbf{P})^2$ give the exact quarter squared distance
+\begin{align*}
+V(s, t, d) &= 4 S\Big(d + \frac{H_+}{2}\Big)^2 + L + K d^2 - 4 H_- d^3 + \|\mathbf{P}\|^2 d^4,\\
+L &= \|\mathbf{A}\|^2 - S H_+^2, \qquad K = -4\|t\mathbf{Q} - s\mathbf{P}\|^2 - 2\mathbf{A}\cdot\mathbf{P}.
+\end{align*}
+The stationarity cubics are $V_s = 0$ and $V_d = 0$, with $K_s = 4(t\mathbf{Q} - s\mathbf{P})\cdot\mathbf{P}$.
+
+\emph{1. Real separation into two patches.}
+Viewing $(s : t : d) \in \mathbb{R}P^2$ via the two affine normalizations $S = s^2 + t^2 = 1$ (near-diagonal patch) and $d = 1$ (off-diagonal patch), for real $S = 1$, since $8 d$ and $4\|\mathbf{P}\|^2 d^3$ share the same sign, any real solution of $V_d = 0$ with $\delta \le |d| \le \frac{1}{2\delta}$ satisfies $8 \le \frac{4\delta}{|d|} + 24\delta^2 + 12\delta|d|$: on $[\delta, 3\delta]$ the RHS is $\le 4 + 60\delta^2 < 8$, and on $[3\delta, \frac{1}{2\delta}]$ it is $\le \frac{4}{3} + 24\delta^2 + 6 < 8$. Hence every real solution lies either in the near-diagonal patch $|d| < \delta$ ($S = 1$) or in the $d = 1$ patch with $\sqrt{s^2 + t^2} < 2\delta \le 0.2$.
+
+\emph{2. At most $2$ units in the $d = 1$ patch.}
+On $|s| \le 0.33, |t| \le \frac{1}{4}$, direct triangle-inequality bounds on $V_s - 8 s = 2\mathbf{A}\cdot\mathbf{A}_s + 4(2 s H_+ + S D) + K_s + 4 D$ (using $\|\mathbf{A}\| \le (|t|^2 + |s|^2 + 2|s||t|)\delta$, $\|\mathbf{A}_s\| \le 2(|s| + |t|)\delta$, $|H_+| \le (|t| + |s|)\delta$) yield $|V_s - 8 s| < 6.11\delta$, so $s \mapsto s - V_s/8$ maps $|s| \le 0.2$ into $|s| < 0.077$ with Lipschitz constant $\le 0.077/(0.33 - 0.2) < 1$ by Cauchy's derivative estimate. Substituting its unique holomorphic solution into $V_d/8 = S + S H_+/2 + K/4 - 3 H_-/2 + \|\mathbf{P}\|^2/2$ on $|t| = \frac{1}{4}$ gives $|V_d/8 - t^2| < 0.077^2 + 0.069(0.0262)/2 + 0.47(0.01)/4 + 1.5(0.0262) + 0.01/2 < \frac{1}{16} = |t^2|$, yielding exactly $2$ complex units by Rouch\'e's theorem.
+
+\emph{3. At most $3$ units in the near-diagonal patch.}
+Put $s = \frac{z + 1}{2}$, $t = \frac{z - 1}{2i}$ ($S = z$, real directions $|z| = 1$), $x = \sqrt{D^2 + H^2}/\delta \in [0, 1]$, and $r = |z|$. Since $\operatorname{Gram}(\mathbf{E}, \mathbf{T}) \le I_2$, $\operatorname{Gram}(\mathbf{P}, \mathbf{Q}) - x^2\delta^2 I_2 \succeq 0$, so $|\mathbf{P}\cdot\mathbf{Q}| \le (1 - x^2)\delta^2$. Putting $j := \sqrt{1 + (1 - x^2)^2}$ ($j \le \sqrt{2}$, $x j \le 1$) gives $|K| \le ((1 + r^2) j + 4 r)\delta^2$ and $|K_s| \le 2(1 + r) j\delta^2$. On $\frac{1}{16} \le r \le 1$, the map $d \mapsto -\frac{1}{2} H_+ - (2 K d - 12 H_- d^2 + 4\|\mathbf{P}\|^2 d^3)/(8 z)$ contracts $|d| \le \delta$ (Lipschitz $< 0.65$ on $[\frac{1}{16}, \frac{1}{4}]$ and $< 0.25$ on $[\frac{1}{4}, 1]$) and extends holomorphically to $1 \le r \le 16$ by conjugate reciprocity. Setting $w = d + \frac{1}{2} H_+$, on $r = \frac{1}{16}$ (resp.\ $r = \frac{1}{2}$) it preserves $|d| \le 0.30 x\delta$ (resp.\ $0.39 x\delta$) and gives $|V_s - L_s| = |8 s w^2 + 4 S D w + K_s d^2 + 4 D d^3| \le 1.38\delta^4 \le 0.0138\delta^2$ (resp.\ $\le 2.85\delta^4 \le 0.0285\delta^2$). Meanwhile, letting $p_\perp, q_\perp$ be the signed normal components of $\mathbf{P}, \mathbf{Q}$ relative to $\operatorname{span}(\mathbf{E}, \mathbf{T})$ and defining
+\[
+L_0(s, t) \;:=\; S(D t - H s)^2 + \big((t^2 - s^2) p_\perp + 2 s t q_\perp\big)^2, \qquad L - L_0 \;=\; \mathbf{v}^T\!\big(\operatorname{Gram}(\mathbf{E}, \mathbf{T})^{-1} - I_2\big)\mathbf{v},
+\]
+with $\mathbf{v} = ((t^2 - s^2) D - 2 s t H,\; (t^2 - s^2) H + 2 s t D)^T$, on $s^2 + t^2 = 1$ we have $|L_s - (L_0)_s| \le 8\delta^4 / (1 - 2\delta^2)$. Letting $m_0 := \sup_{s^2 + t^2 = 1} |(L_0)_s|$, evaluation at $(1, 0)$ gives $m_0 \ge 4(H^2 + p_\perp^2)$ and the half-difference at $(\pm\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}})$ gives $m_0 \ge (D^2 + 3 H^2 + 4 q_\perp^2)/\sqrt{2}$, whence $\delta^2 \le (\frac{\sqrt{2}}{1 - 2\delta^2} + \frac{1}{4}) m_0$ and $\sup_{|z| = 1} |L_s| > 0.50\delta^2$. The real binary cubic $L_s(z)$ has a unit-circle root and either two more unit-circle roots (take $r = \frac{1}{16}$) or a reciprocal pair of moduli $t_0, 1/t_0$ ($0 \le t_0 < 1$); choosing $r = \frac{1}{16}$ if $t_0 \ge \frac{3}{20}$ and $r = \frac{1}{2}$ if $t_0 < \frac{3}{20}$ yields $\min_{|z| = r} |L_s| / \sup_{|z| = 1} |L_s| \ge \frac{1 - r}{2}\frac{|t_0 - r|(1 - r t_0)}{(1 + t_0)^2} > 0.030$ (resp.\ $> 0.061$), hence $|L_s| > 0.015\delta^2 > 0.0138\delta^2$ (resp.\ $> 0.0305\delta^2 > 0.0285\delta^2$) on $|z| = r$ and by reciprocity on $|z| = 1/r$. By the argument principle on $r \le |z| \le 1/r$, the near-diagonal branch has at most $\deg L_s = 3$ complex units. Total: $M \le 3 + 2 = 5$.
+\end{proof}
+
+\begin{theorem}[All-scale small axis-separation collar $p \le \frac{2}{25}$]\label{thm:A2}
+For every physical pair with $0 < p = \sqrt{(1 - c)/2} \le \frac{2}{25}$ (covering $u \le 0.080257\ldots$, all $\lambda \in (0, 1]$, and all transverse orientations), $M(\mathcal{P}_1, \mathcal{P}_2) \le 5$ with full local complex multiplicity.
+\end{theorem}
+
+\begin{proof}
+Reverse the second transverse sign if needed so $W \ge 0$, and set $U = 1 + \lambda^2$, $A = U + 2\lambda|W|$, $B = U - 2\lambda|W|$, and $q := \sqrt{B/A} \in [0, 1]$. If $q = 0$, then $\lambda = |W| = 1$, so $\delta = p \le 0.08 < \frac{1}{10}$ and Theorem~\ref{thm:A1} applies. For $q > 0$, set $\rho := p/q$ and $\eta := p q$.
+
+\emph{Case 1 ($\rho \le 0.12$: four explicit non-real polydiscs).}
+In sum/difference coordinates $\ell = X + Y = \sqrt{A}\,z$, $d = X - Y = \sqrt{B}\,w$ with $\mathbf{E} = \frac{1}{2}(\mathbf{u}_1 + \mathbf{u}_2)$, $\mathbf{P} = \frac{1}{2}(\mathbf{u}_1 - \mathbf{u}_2)$, $\mathbf{T} = \mathbf{m}_1 + \lambda\mathbf{m}_2$, $\mathbf{Q} = \mathbf{m}_1 - \lambda\mathbf{m}_2$, the exact chord is $(1 - \lambda^2 - \ell d)\mathbf{E} + [U - \frac{1}{2}(\ell^2 + d^2)]\mathbf{P} + \ell\mathbf{Q} + d\mathbf{T}$. Dividing the two stationary equations by $\ell B$ and $d A$ gives reference terms $1 + w^2$ and $1 + z^2$ on the four disjoint non-real polydiscs $|z \mp i| \le a$, $|w \mp i| \le b_0$ ($a, b_0 \in (0, 1)$), where $|1 + w^2| \ge f(b_0)$ on $|w \mp i| = b_0$ and $|1 + z^2| \ge f(a)$ on $|z \mp i| = a$ with $f(r) = r(2 - r)$. Bounding the perturbation terms on the distinguished boundary via the exact identities $|\mathbf{E}\cdot\mathbf{Q}| = |\mathbf{P}\cdot\mathbf{T}| \le p\sqrt{A}$ and $|\mathbf{E}\cdot\mathbf{T}| = |\mathbf{P}\cdot\mathbf{Q}| \le p\sqrt{B}$ shows that homotopy preserves one simple zero in each polydisc whenever
+\begin{align*}
+m(a, b_0)\rho + n(a)\rho^2 + k(a, b_0) p^2 + \frac{f(b_0)\eta}{2(1 - a)} &< f(b_0),\\
+m(b_0, a)\eta + n(b_0)\eta^2 + k(b_0, a) p^2 + \frac{f(a)\rho}{2(1 - b_0)} &< f(a),
+\end{align*}
+where $m(a, b_0) = 1 + b_0 + \frac{3}{2}(1 + a) + \frac{3}{2(1 - a)}$, $n(a) = \frac{1}{2}(1 + (1 + a)^2)$, and $k(a, b_0) = n(b_0) + \frac{1 + b_0}{1 - a}$. For $\rho \le 0.095$, $a = b_0 = \frac{1}{2}$ yields $6.75(0.095) + 1.625(0.095)^2 + 4.625(0.08)^2 + 0.75(0.08) < 0.75$. For $0.095 \le \rho \le 0.12$, $a = 0.38, b_0 = 0.58$ with $\eta \le 0.0064/\rho$ gives convex upper bounds $< 0.815 < 0.8236$ and $< 0.603 < 0.6156$ at both endpoints. Thus $4$ distinct non-real roots exist, proving $M \le 9 - 4 = 5$.
+
+\emph{Case 2 ($\rho > 0.12$, hence $q < \frac{2}{3}$).}
+Writing $\ell = \sqrt{A}\,s$, $d = \sqrt{A}\,w$, homogenizing with $t$, and applying the shift $w = -\frac{1}{2} p h t + v$ (where $h = (\mathbf{P}\cdot\mathbf{T})/(p\sqrt{A})$, $k = (\mathbf{P}\cdot\mathbf{Q})/(p\sqrt{B})$, $\mu = (\mathbf{T}\cdot\mathbf{Q})/\sqrt{AB}$ satisfy $|h - 2\mu k| \le 1$ and $|2\mu - h k| \le 2$) produces the quartic $V = L + R v + (S + T_0) v^2 + N v^3 + \frac{1}{4} p^2 v^4$ ($S = s^2 + t^2$, $b_1 := p^2 + q^2 \le 0.451$) with
+\begin{align*}
+R &= \big[p q^2(h - 2\mu k) + p^3 h(\tfrac{1 + q^2}{2} - (\tfrac{3}{4} + \tfrac{p^2}{8})h^2)\big] t^3 + p^2 q(2\mu - h k) s t^2 + \tfrac{1}{2} p^3 h s^2 t,\\
+T_0 &= p q k s t - \tfrac{1}{2} p^2 s^2 + p^2\big((\tfrac{3}{2} + \tfrac{3 p^2}{8})h^2 - \tfrac{1 + q^2}{2}\big) t^2, \qquad N = -p h(1 + \tfrac{1}{2} p^2) t.
+\end{align*}
+For any $H > 0$, on $|s|, |t| \le H$, termwise bounds give $|R| \le p b_1 R_0 H^3$, $|R_s| \le p b_1 R_1 H^2$, $|T_0| \le T_* H^2$, $|(T_0)_s| \le 0.060 H$, $|N| \le 1.004 p H$ with $(R_0, R_1, T_*) = (2.23, 1.62, 0.063)$ (sharpened for $q \le 0.4$ to $T_* < 0.042, p^2 b_1 < 0.001066$, and for $q > 0.4$ to $R_0 \le 1.40, R_1 \le 0.44, p^2 b_1 < 0.00289$), separating all real roots into $|v| < 10 p b_1$ ($S = 1$) or $\sqrt{s^2 + t^2} < 3 p \le 0.24$ ($v = 1$). On $v = 1$, $s \mapsto s - V_s/2$ contracts $|s| \le 0.24$ (norm $< 0.029$) and Rouch\'e on $|t| = \frac{1}{4}$ gives $|V_v/2 - t^2| < 0.040 < \frac{1}{16}$, yielding $\le 2$ units. On $\frac{1}{8} \le |z| \le 1$, $v \mapsto -(R + 2 T_0 v + 3 N v^2 + p^2 v^3)/(2 z)$ contracts $|v| \le 10 p b_1$, preserving $|v| \le C p b_1$ on $r \in \{\frac{1}{8}, \frac{1}{2}\}$ with $C = 2.2$ ($q \le 0.4$) and $C = 1.25$ ($q > 0.4$), yielding $|V_s - L_s|/b_1 < 0.0073$ (resp.\ $< 0.0103$) for $q \le 0.4$ and $< 0.0059$ (resp.\ $< 0.0080$) for $q > 0.4$. Meanwhile $L = C_4 s^4 + \dots + C_0 t^4$ has $C_4 = \frac{1}{4} p^2, C_2 \ge q^2 - 0.975 p^2$, giving $\sup_{|z| = 1} |L_s| \ge 0.34 b_1$. Choosing $r = \frac{1}{8}$ when $t_0 \ge 0.225$ (or three unit-circle roots) and $r = \frac{1}{2}$ when $t_0 \le 0.225$ gives $|L_s| > 0.00952 b_1 > 0.0073 b_1$ on $r = \frac{1}{8}$ and $|L_s| > 0.0136 b_1 > 0.0103 b_1$ on $r = \frac{1}{2}$ (and by reciprocity on $1/r$), yielding $\le 3$ units by the argument principle. Total: $M \le 3 + 2 = 5$.
+\end{proof}
+
+\begin{theorem}[All-angle small scale-ratio collar $\lambda \le \frac{1}{50}$]\label{thm:A3}
+For every physical pair with $0 \le c < 1$ and $0 < \lambda \le \frac{1}{50}$, $M(\mathcal{P}_1, \mathcal{P}_2) \le 5$ with full local complex multiplicity.
+\end{theorem}
+
+\begin{proof}
+Expanding the top three coefficients of the degree-$9$ resultants $\operatorname{Res}_Y(F, G)$ and $\operatorname{Res}_X(F, G)$ of~\eqref{eq:parab-F}--\eqref{eq:parab-G} (with leading coefficient $\gamma^2 = (1 - c^2)^2$) and applying Vieta's formulas gives the exact first and second Newton sums over all $9$ complex roots $(X_i, Y_i)$:
+\begin{align*}
+\sum_{i=1}^9 X_i &= -\frac{6 c Z}{\gamma}, \qquad \sum_{i=1}^9 Y_i = -\frac{6 c\lambda J}{\gamma},\\
+\gamma^2 S_X &= (8 + 10 c^2) Z^2 - 2\gamma(3 + c^2) + 2 c\lambda^2[(10 - c^2) J^2 - \gamma(5 - c^2)],\\
+\gamma^2 S_Y &= \lambda^2[(8 + 10 c^2) J^2 - 2\gamma(3 + c^2)] + 2 c[(10 - c^2) Z^2 - \gamma(5 - c^2)],\\
+\gamma^2 S_{XY} &= \lambda\big((19 c^2 + 17) J Z + 16 c\gamma W\big),
+\end{align*}
+where $S_X = \sum_{i=1}^9 X_i^2$, $S_Y = \sum_{i=1}^9 Y_i^2$, and $S_{XY} = \sum_{i=1}^9 X_i Y_i$. Every real root satisfies $|X|\sqrt{1 + X^2} \le Y^2 + \lambda^2$ and $|Y|\sqrt{\lambda^2 + Y^2} \le X^2 + 1$ (by Cauchy--Schwarz on~\eqref{eq:parab-F}--\eqref{eq:parab-G}, as $\|(Z - c X, W - J X)\| \le \sqrt{1 + X^2}$). Assume for contradiction that at least $7$ units are real. Whenever one non-real conjugate pair $(X_\pm, Y_\pm)$ is isolated below, denote by $S := \sum_{i=1}^7 X_i^2$ and $T := \sum_{i=1}^7 Y_i^2$ the square sums over the remaining $7$ real units, with $r := \max_{1 \le i \le 7} |Y_i|$.
+
+\emph{1. Perpendicular corner ($0 \le c \le \frac{1}{50}$).}
+Here $|S_X - (8 Z^2 - 6)| < 0.015$ and $S_Y \le 2.01\lambda^2 + c(10.02\max(2 Z^2 - 1, 0) + 0.006)$. If $Z \le \frac{1}{4}$, setting $R_0 = 1.25$ in~\eqref{eq:parab-F}--\eqref{eq:parab-G} gives $|X|^3 \ge 1.25^3 > 1.953 > |c X Y^2 + \dots|$ whenever $|X| = \max(|X|, |Y|) \ge 1.25$ (and similarly for $|Y|$), so all $9$ complex roots satisfy $\max(|X|, |Y|) < 1.25$; thus two conjugate roots contribute at least $-2(1.25)^2 = -3.125$ to $S_X$, contradicting $S_X < 8/16 - 6 + 0.015 = -5.485$. For $Z \ge \frac{1}{4}$, at $\lambda = 0$ the system decouples into $X(X^2 + 1) = 0$ (at $Y = 0$) and $Y(Y^2 + 2 Z X - c X^2 + c) = 0$; at $(X, Y) = (\pm i, 0)$ the Jacobian has diagonal entries $-2$ and $2 c \pm 2 i Z$ (with $|2 c \pm 2 i Z| \ge 2 Z \ge \frac{1}{2}$), so 2D Rouch\'e polydiscs isolate a simple conjugate pair in $|X \mp i| \le 32\lambda^2, |Y| \le 5\lambda$ (sharpened to $|X \mp i| \le 8\lambda^2, |Y| \le 1.7\lambda$ for $Z \ge 0.65$). Removing this pair (whose $X^2$-sum is $-2 + O(\lambda^2)$) makes the remaining real $X^2$-sum $S < 0$ for $Z \le 0.65$ and forces $0.49 < Z^2 < 0.51$, $r^2 \le T \le 8\lambda^2 + 0.21 c$, and $r < 0.09$. On $|y| \le r$, $F(X, y) = 0$ defines a unique analytic graph $x(y)$ with $F_X > 0.996$ and slope $k := x'(y) = -F_y/F_x$, and $g(y) := G(x(y), y)$ must have $7$ real zeros (with multiplicity), hence Rolle zeros of $g'$ and $g''$. At the zero of $g'$, $g' \ge c - 0.08 r^2 - 9\lambda r - 4\lambda^2$ combined with $r^2 \le 8\lambda^2 + 0.21 c$ forces $r < 4.3\lambda$, $c < 45\lambda^2$, and $|x| < 23\lambda^2$, which via $G = 0$ forces $J < 0.2 \implies |W| > 0.6$; by gradient symmetry $F_y = G_x$, differentiating $F(x(y), y) = 0$ eliminates $k'$ and yields $g''/6 = y + (Z - c x) k + (\lambda J - c y) k^2 + x k^3$, which differs from $(1 - 2 Z^2) y + 2 Z\lambda W$ by $< 0.08\lambda$ while $|2 Z\lambda W| > 0.84\lambda > |(1 - 2 Z^2) y| + 0.08\lambda$, contradicting $g'' = 0$.
+
+\emph{2. Moderate angle ($0.02 \le c \le 0.6$).}
+Setting $t = c^2$, $z = Z^2/\gamma$, $j = J^2/\gamma$, $\alpha = c(10 - c^2)/(4 + 5 c^2) \in [0, 1]$ gives $S_Y - \alpha(S_X + 2) = [-6 c^3 + \lambda^2\{2(t^2 - 44 t + 16) j - 2 t^2 + 38 t - 24\}]/(4 + 5 t)$. If $z \le 0.4$, direct evaluation of the centered $2 \times 2$ root covariance matrix $\Sigma$ of Lemma~\ref{lem:cov-obstruction}(1) from the exact Newton sums gives $C_{11} = \frac{1}{9} S_X - \bar X^2 < -2.65/9$, $C_{22} = \frac{1}{9} S_Y - \bar Y^2 < -0.037/9$, and $\det \Sigma > 0$, so $\Sigma$ is strictly negative definite and Lemma~\ref{lem:cov-obstruction}(1) yields $\ge 4$ non-real roots directly. If $z > 0.4$, removing the far conjugate pair $|X \mp i| \le 8\lambda^2, |Y| \le 1.7\lambda$ and using $S \le T + 7\lambda^2$ gives $(1 - \alpha) T \le -6 c^3/(4 + 5 t) + (7.78 + 39.02\alpha)\lambda^2$, iteratively forcing $c < 0.22$, $T < 26\lambda^2$, $r < 5.1\lambda$, and $Z^2 < 0.502$. Then $g' \ge c - 0.06 r^2 - 9\lambda r - 4\lambda^2$ at a Rolle zero of $g'$ forces $c < 53\lambda^2 \implies \alpha \le 0.053$, refining to $T < 10.5\lambda^2$ and $r < 3.25\lambda$; substituting back gives $c < 34\lambda^2 \le 0.0136 < 0.02$, contradiction.
+
+\emph{3. Large angle ($0.6 \le c < 1$; here $\alpha = c(10 - c^2)/(4 + 5 c^2)$ may exceed $1$).}
+Removing the far conjugate pair $|X \mp i| \le 10\lambda^2, |Y| \le 2\lambda$ from the exact first and second Newton sums gives $\gamma S \le (8 + 10 t) z - 4(1 + t) + 0.021$ and $\sqrt{\gamma}|\sum_{i=1}^7 X_i| \ge 6 c\sqrt{z} - 0.008$ (since $\sum_{i=1}^9 X_i = -6 c Z/\gamma$ and the conjugate pair has $|\operatorname{Re} X_\pm| \le 10\lambda^2$). Using $Y^2 \ge X^2 + \varphi(X^2) - \lambda^2$ with $\varphi(a) = \sqrt{a(1 + a)} - a \ge a/(2 a + 1)$ and Cauchy's inequality gives $\Phi := \sum_{i=1}^7 \varphi(X_i^2) \ge 0.992 \cdot 36 t / (15 + 5 t + 0.042)$, whereas the eliminated Newton-sum identity bounds $\Phi \le (\alpha - 1) S - 6 c^3/(4 + 5 t) + (18 + 40.1\alpha)\lambda^2$: this is $< 0.024$ for $\alpha \le 1$, $< 0.34$ vs.\ $\Phi > 0.76$ on $0.6 \le c \le 0.75$, and $< 1.05$ vs.\ $\Phi > 1.12$ on $0.75 \le c < 1$, contradiction.
+\end{proof}
+
+\begin{theorem}[Extended near-diagonal collar $p \le \frac{7}{50},\; q \le \frac{1}{3}$]\label{thm:A4}
+For every physical pair with $0 < p \le \frac{7}{50}$ and $0 \le q \le \frac{1}{3}$, $M(\mathcal{P}_1, \mathcal{P}_2) \le 5$ with full local complex multiplicity. In particular, this covers the entire near-diagonal tile $u \in [u_{\min}, 0.1401]$, $|s_1 - s_2| \le \frac{1}{4}$, $\lambda \ge \frac{3}{4}$ on the $\sigma = -1$ chart.
+\end{theorem}
+
+\begin{proof}
+First treat $q = 0$ directly: after reversing the second transverse sign so $W \ge 0$, $q = 0 \implies \lambda = 1$ and $W = 1$, forcing $\mathbf{m}_1 = \mathbf{m}_2 \perp \mathbf{u}_1, \mathbf{u}_2$, so $Z = J = 0$. Subtracting~\eqref{eq:parab-G} from~\eqref{eq:parab-F} yields $(X - Y)(X^2 + (1 + c) X Y + Y^2 + 3 + c) = 0$. For $c \in [0, 1)$, the quadratic bracket is strictly positive on $\mathbb{R}^2$, forcing $X = Y$; substituting into~\eqref{eq:parab-F} gives $(1 - c) X(X^2 - 1) = 0$, which has exactly $3$ simple real pairs ($X = Y \in \{-1, 0, +1\}$).
+
+For $q > 0$, in the shifted quartic $V = L + R v + (S + T_0) v^2 + N v^3 + \frac{1}{4} p^2 v^4$ of Theorem~\ref{thm:A2} Case~2, for any $H > 0$ on $|s|, |t| \le H$, we have $b_1 = p^2 + q^2 < 0.131$, $p^2 b_1 < 0.00257$, $|R| \le 2.06 p b_1 H^3$, $|R_s| \le 1.62 p b_1 H^2$, $|T_0| \le 0.077 H^2$, $|(T_0)_s| \le 0.067 H$, $|N| \le 1.01 p H$. On real $S = 1$, $V_v = 0$ excludes $10 p b_1 \le |v| \le 3/(4 p)$, separating real roots into $|v| < 10 p b_1$ or $\sqrt{s^2 + t^2} < \frac{4}{3} p < 0.19$ ($v = 1$). On $v = 1$ ($|s| \le 0.31, |t| \le 0.35$), $s \mapsto s - V_s/2$ contracts $|s| \le 0.19$ into $|s| < 0.027$ and Rouch\'e on $|t| = 0.35$ gives $|V_v/2 - t^2| < 0.096 < 0.35^2$, contributing $\le 2$ units. On $\frac{1}{8} \le r = |z| \le 1$, the fixed-point map for $v$ contracts $|v| \le 10 p b_1$ (preserving $|v| \le 1.95 p b_1$ on $r = \frac{1}{8}$ and $|v| \le 1.10 p b_1$ on $r = \frac{1}{2}$), giving $|V_s - L_s|/b_1 < 0.0140$ (resp.\ $< 0.0075$), while $\sup_{|z| = 1} |L_s| \ge 0.34 b_1$ and the reciprocal-pair minimum-to-supremum factor exceeds $0.043$ on $r = \frac{1}{8}$ (for $t_0 \ge 0.30$ or three unit roots) and $0.025$ on $r = \frac{1}{2}$ (for $t_0 < 0.30$), strictly dominating both errors and yielding $\le 3$ diagonal units. Finally, on the near-diagonal tile $u \le 0.1401$, $|s_1 - s_2| \le \frac{1}{4}$, $\lambda \ge \frac{3}{4}$ ($\sigma = -1$), $1 - |W| \le 1 + W \le 2 p^2 + 2(s_1 - s_2)^2 < \frac{1}{6}$ gives $q \le \frac{1}{3}$ directly.
+\end{proof}
+
+\section{Boundary-Guard Summary, Per-Chart 6D Tally, and Companion Source Registry}\label{app:tables}
+
+This appendix summarizes the mathematical sufficient conditions for the $16$ local boundary and corner stratum types of Theorem~\ref{thm:E} (Table~\ref{tab:strata}), the exact per-chart $12$-chart verification tally (Table~\ref{tab:tally}), and the cryptographic SHA-256 registry of human-inspectable source files and verification receipts backing Theorems~\ref{thm:C} and~\ref{thm:E} (Table~\ref{tab:artifacts}). All source files, Makefiles with exact IEEE-754 rounding-preserving flags, full $64$-character SHA-256 manifests, and certificate bundles accompany the public archival release of this paper.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{0.94}
+\caption{Mathematical summary of the $16$ local boundary, interior-collision, and corner sufficient tests implemented in the spatial verifiers (Theorem~\ref{thm:E}). Each row states sufficient local hypotheses on distinct physical pairs $\mathcal{E}_1 \ne \mathcal{E}_2$ yielding $\ge 4$ (or $\ge 8$) non-real roots and hence $M \le 12$ (or $M \le 8$) by Theorem~\ref{thm:coprimality}.}
+\label{tab:strata}
+\scriptsize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{6.5cm}c@{}}
+\toprule
+\# & Stratum / domain ($\mathcal{E}_1 \ne \mathcal{E}_2$) & Charts & Mathematical sufficient test verified on leaf box & Cap \\
+\midrule
+1 & Generic 6D interior & All $12$ & Degree-$2/3$ Taylor-model Krawczyk in $(u,v)$, $(w,z)$~\eqref{eq:wz-poly}, or blow-up charts \texttt{B1}/\texttt{B2} & $12$ \\
+2 & Half-atlas seam $c = \frac{1}{2}$ & All $12$ & Identical interior/boundary tests evaluated on both closed halves & $12$ \\
+3 & Rank-$1$ non-real double root & All $12$ & 1D Banach elimination + $32$-arc complex Rouch\'e ($m \ge 2$ non-real roots) & $12$ \\
+4 & Interior branch singularity $\omega_1 = \frac{\pi}{2}, c = \beta_1$ (\texttt{Chart A}) & All $12$ & Blow-up chart \texttt{B1} ($\zeta_1 = \frac{e_1^2}{2R}e^{iu}$) or pure polynomial $(w,z)$ Krawczyk & $12$ \\
+5 & Coplanar face $c = 1$ ($\Lambda > 0$) & Half~II ($8$) & Direct Krawczyk on the two simple coplanar non-real seed pairs (\S\ref{subsec:verify-arch}(3)) & $12$ \\
+6 & Coplanar antipodal equal-ecc.\ ($c=1, \alpha=\pi, e_1=e_2$) & Half~II ($s_\alpha=-1$) & Hybrid \texttt{B2}/\texttt{A} or $(w,z)$ Krawczyk lifting the second non-real pair smoothly & $12$ \\
+7 & Coplanar focal-collision $\mathcal{L}_\Lambda \setminus \{\mathcal{E}_1 = \mathcal{E}_2\}$ & Half~II ($s_\alpha=+1$) & 2D holomorphic Rouch\'e against nondegenerate leading quadratic ($4+4$ non-real) & $8$ \\
+8 & Punctured coincident collar ($\mathcal{E}_1 \approx \mathcal{E}_2$) & Half~II ($s_\alpha=+1$) & $4$ off-diagonal simple roots + projective $256$-arc 1D Rouch\'e ($\le 8$ near-diagonal) & $12$ \\
+9 & Small-scale face $b = 0$ ($b > 0$ pairs) & All $12$ & Real implicit Schur-complement bound ($M = 4$) or $(w,z)$ Krawczyk / 1D Rouch\'e & $12$ \\
+10 & Parabolic faces $t_1 = 0$ or $t_2 = 0$ & All $12$ & $\operatorname{sinc}$-rescaled periapsis blow-up ($u = 2 t_1 U$) or $(w,z)$ Krawczyk & $12$ \\
+11 & Mixed edge $(t_1 = 0, t_2 = 1)$ \& mirror & All $12$ & Combined periapsis + infinity-branch Krawczyk across \texttt{B1}/\texttt{B2} & $12$ \\
+12 & Perpendicular needle edge ($t_1=0, c=0, r_1=1$) & Half~I ($c = 0$) & Real middle-arc exclusion + $16$-arc 1D Rouch\'e on $|u|=\delta$ and $|u-\pi|=\delta$ & $8$ \\
+13 & Corner~1 double-parabola ($t_1 = t_2 = 0, b > 0$) & All $12$ & Exact closed sector cover $\{t_2 \le t_1\} \cup \{t_1 \le t_2\}$ via high-eccentricity needle bounds, double-parabola Krawczyk, and 1D minor-axis Rouch\'e & $12$ \\
+14 & Corner~2 ($t_1=b=0$) \& triple corner & All $12$ & Exact closed sector cover $\{b \le K t_1^2\} \cup \{t_1^2 \le b/K\}$ with $t_1^2$-cancelled blow-ups & $12$ \\
+15 & Coincident double-parabola collar & Half~II ($s_\alpha=+1$) & Analytic coincident-parabola collar (Theorem~\ref{thm:A1}) + double-parabola Krawczyk & $12$ \\
+16 & Punctured 3D concentric-circles edge ($t_1=t_2=c=1$) & Half~II ($8$) & Overlapping infinity-branch, weight-$2$ blow-up, and degree-$2/4$ strip Rouch\'e & $12$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exact per-chart and global $12$-chart verification tally for Theorem~\ref{thm:E} (companion tally receipt in Table~\ref{tab:artifacts}). Every chart has $6{,}400$ processed base cubes (split into \texttt{Cubes (S2 / S3)} according to whether the cube's final certificate uses the transcendental/blow-up verifier or the pure algebraic $(w, z)$ verifier), root coordinate volume $\frac{1}{4}$, and exact rational volume conservation.}
+\label{tab:tally}
+\setlength{\tabcolsep}{5.5pt}
+\resizebox{0.92\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{@{}lcrr>{\tiny}rrr@{}}
+\toprule
+Chart (Half) & Cubes (S2 / S3) & Full Cert ($+$S3) & Verified Certs & \multicolumn{1}{r}{\scriptsize Exact \texttt{cert\_coord\_vol} (Root $1/4$)} & Final $\%$ & S2 $\%$ \\
+\midrule
+\texttt{h1\_pp} (I) & 3,804 / 2,596 & 3,988 ($+$910) & 16,388,697 & 123047453661939/562949953421312 & 87.430474 & 79.518603 \\
+\texttt{h1\_pm} (I) & 3,940 / 2,460 & 4,144 ($+$895) & 15,182,947 & 16057916277023849/72057594037927936 & 89.139342 & 83.167455 \\
+\texttt{h1\_mp} (I) & 3,815 / 2,585 & 3,170 ($+$430) & 13,030,097 & 28015942293943/140737488355328 & 79.626097 & 74.464235 \\
+\texttt{h1\_mm} (I) & 3,871 / 2,529 & 3,427 ($+$373) & 13,427,021 & 939433565902469/4503599627370496 & 83.438462 & 79.269729 \\
+\midrule
+\texttt{ab\_ppp} (II) & 3,932 / 2,468 & 4,147 ($+$931) & 15,851,971 & 2091811580686961/9007199254740992 & 92.895095 & 83.755470 \\
+\texttt{ab\_ppm} (II) & 4,221 / 2,179 & 4,495 ($+$1,248) & 19,693,262 & 137777842803368525775/590295810358705651712 & 93.361898 & 80.867624 \\
+\texttt{ab\_pmp} (II) & 4,866 / 1,534 & 3,044 ($+$655) & 13,399,161 & 27279359585217/140737488355328 & 77.532603 & 67.859281 \\
+\texttt{ab\_pmm} (II) & 4,547 / 1,853 & 3,145 ($+$1,051) & 18,530,323 & 230043311322513431/1152921504606846976 & 79.812307 & 62.428364 \\
+\texttt{ab\_mpp} (II) & 4,078 / 2,322 & 4,354 ($+$1,062) & 20,625,464 & 129292070650163/562949953421312 & 91.867542 & 75.806010 \\
+\texttt{ab\_mpm} (II) & 5,230 / 1,170 & 3,930 ($+$908) & 15,703,618 & 31318884943799879/144115188075855872 & 86.927368 & 72.814205 \\
+\texttt{ab\_mmp} (II) & 4,019 / 2,381 & 4,421 ($+$898) & 18,445,245 & 268313475478142883/1152921504606846976 & 93.089937 & 78.317875 \\
+\texttt{ab\_mmm} (II) & 5,568 / 832 & 4,326 ($+$1,031) & 16,039,655 & 32182730429427/140737488355328 & 91.468821 & 75.525024 \\
+\midrule
+\textbf{Total (12)} & \textbf{51,891 / 24,909} & \textbf{46,591 ($+$10,392)} & \textbf{196,317,461} & \multicolumn{1}{r}{\scriptsize\textbf{Eq.~\eqref{eq:half-balanced}: 86.639020\%}} & \textbf{87.215829} & \textbf{76.149490} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Cryptographic SHA-256 registry of companion verification source files and tally receipts accompanying Theorems~\ref{thm:C} and~\ref{thm:E}. Full $64$-character digests and complete source code accompany the public archival release.}
+\label{tab:artifacts}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabular}{@{}cl>{\ttfamily\tiny}l>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Ref. & Source / receipt filename & \textrm{SHA-256 (prefix...suffix)} & Role \\
+\midrule
+Thm.~\ref{thm:C} & \texttt{two\_parabola\_cert.cpp} & 17770135...d785b0a0 & C++17 outward-rounded two-parabola certifier \\
+Thm.~\ref{thm:C} & \texttt{verify\_two\_stage.cpp} & b75175ee...defb4648 & Exact dyadic partition verifier ($960$ tiles, $46.73\text{M}$ leaves) \\
+Thm.~\ref{thm:C} & \texttt{certify\_42\_v73.cpp} & 48b69a65...1e59e2db & Certifier for the $42$ high-$u$ tiles ($\sigma=-1$) \\
+Thm.~\ref{thm:C} & \texttt{replay\_leaves\_v73.cpp} & 25e7c81a...8a3f0ab7 & Independent numerical leaf replayer ($9.62\text{M}$ leaves) \\
+Thm.~\ref{thm:C} & \texttt{two\_parabola\_42tiles\_summary.txt} & 10be0797...d8f5d765 & Signed $42$-tile replay summary ($0$ open) \\
+\midrule
+Thm.~\ref{thm:E} & \texttt{spatial\_c\_reader\_stage2.c} & 98ac43d2...feb8dc46 & Stage-2 IEEE-754 + $256$-bit MPFR C verifier source \\
+Thm.~\ref{thm:E} & \texttt{spatial\_c\_reader\_stage3.c} & 5fc0e5a7...8ec64dd4 & Stage-3 pure-polynomial $(w,z)$ C verifier source \\
+Thm.~\ref{thm:E} & \texttt{frontier\_12chart.py} & 1eb21e53...ecf6e1bd & Independent exact-rational volume-conservation script \\
+Thm.~\ref{thm:E} & \texttt{spatial\_12chart\_tally\_20261209.json} & 4e96dce5...95b8edbe & Final $12$-chart tally ($76{,}800$ cubes, $196.32\text{M}$ leaves) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{ACS2012}
+A.~Albouy, H.~E.~Cabral, and A.~A.~Santos,
+\emph{Some problems on the classical $n$-body problem},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{113} (2012), no.~4, 369--375,
+\url{https://doi.org/10.1007/s10569-012-9431-1} \ \textup{|}\ 
+arXiv:1305.3191, \url{https://arxiv.org/abs/1305.3191}
+
+\bibitem{BK2005}
+R.~V.~Baluyev and K.~V.~Kholshevnikov,
+\emph{Distance between two arbitrary unperturbed orbits},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{91} (2005), no.~3--4, 287--300,
+\url{https://doi.org/10.1007/s10569-004-3207-1}
+
+\bibitem{Bernshtein1975}
+D.~N.~Bernshtein,
+\emph{The number of roots of a system of equations},
+Funct.\ Anal.\ Appl.\ \textbf{9} (1975), no.~3, 183--185,
+\url{https://doi.org/10.1007/BF01075595}
+
+\bibitem{Gronchi2002}
+G.~F.~Gronchi,
+\emph{On the stationary points of the squared distance between two ellipses with a common focus},
+SIAM J.\ Sci.\ Comput.\ \textbf{24} (2002), no.~1, 61--80,
+\url{https://doi.org/10.1137/S1064827500374170}
+
+\bibitem{Gronchi2005}
+G.~F.~Gronchi,
+\emph{An algebraic method to compute the critical points of the distance function between two Keplerian orbits},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{93} (2005), no.~1--4, 295--329,
+\url{https://doi.org/10.1007/s10569-005-1623-5}
+
+\bibitem{GBG2023}
+G.~F.~Gronchi, G.~Ba\`u, and C.~Grassi,
+\emph{Revisiting the computation of the critical points of the Keplerian distance},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{135} (2023), no.~5, Art.~48,
+\url{https://doi.org/10.1007/s10569-023-10161-4} \ \textup{|}\ 
+arXiv:2305.13900, \url{https://arxiv.org/abs/2305.13900}
+
+\bibitem{KV1999}
+K.~V.~Kholshevnikov and N.~N.~Vassiliev,
+\emph{On the distance function between two Keplerian elliptic orbits},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{75} (1999), no.~2, 75--83,
+\url{https://doi.org/10.1023/A:1008312521428}
+
+\bibitem{MilaniGronchi2010}
+A.~Milani and G.~F.~Gronchi,
+\emph{Theory of Orbit Determination},
+Cambridge University Press, Cambridge, 2010,
+\url{https://doi.org/10.1017/CBO9781139175371}
+
+\bibitem{MishraSenthilkumar2026}
+A.~Mishra and A.~Senthilkumar,
+\emph{A circle and a confocal ellipse have at most ten distance-stationary points},
+Research Square preprint, 9~November~2026,
+\url{https://doi.org/10.21203/rs.3.rs-11496437/v1}
+
+\end{thebibliography}
+
+\end{document}
