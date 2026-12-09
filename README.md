@@ -1,7 +1,9 @@
 # The Gronchi–Baù–Grassi Coplanar Conjecture Is False: Exact Stationary-Point Maxima Are 12 (Coplanar Ellipses) and 5 (Non-Obtuse Parabolas)
 
 **Author:** Dave Goel  
-**First version:** December 9, 2026 (v1.08)
+**First version:** December 9, 2026 (v1.08)  
+**Zenodo DOI:** https://doi.org/10.5281/zenodo.25009551  
+**Hexagon:** https://hexagonmath.org/2612.00926
 
 ## Abstract
 
