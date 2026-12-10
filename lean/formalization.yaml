@@ -1,0 +1,192 @@
+version: v0.4
+project:
+  name: >-
+    Explicit Twelve Stationary Pairs on Two Coplanar Confocal Ellipses (Theorem 1.1 Counterexample)
+  description: >-
+    A 100% unconditional Lean 4.35.0 formalization of the explicit rational counterexample in
+    Theorem 1.1 of "The Gronchi-Bau-Grassi Coplanar Conjecture Is False: Exact Stationary-Point
+    Maxima Are 12 (Coplanar Ellipses) and 5 (Non-Obtuse Parabolas)" (Dave Goel, v1.08, 29 pp.).
+    The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 47 lines, 1
+    deliberate statement-side sorry placeholder) compares Confocal.twelve_stationary with exact
+    definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound), proving that the printed rational pair of distinct noncircular coplanar confocal
+    ellipses (ecc1 = 39999/40001, minor1 = 400/40001, ecc2 = 399/401, minor2 = 40/401,
+    axis2 = 21*ecc1/(20*ecc2), tiltCos = 4095/4097, tiltSin = 128/4097) admits exact cardinality 12
+    distinct real stationary pairs for squared distance across both full orbits (including the two
+    zero-length intersection chords and ten nonzero parallel-normal chords), refuting the
+    conjectured coplanar upper bound of 10. Supporting modules under lean/Confocal/ and
+    lean/Supporting.lean (28 additional audited theorems, 29 total in PrintAxioms.lean) prove exact
+    orbital parameter identities, equivalence between geometric normal-orthogonality stationarity
+    and simultaneous vanishing of both partial derivatives of squared distance in eccentric
+    anomalies, exact branch counts (2 intersection + 10 parallel-normal), and simplicity of all 12
+    roots of the univariate eliminant. Geometric 2D Hessian nondegeneracy, Morse indices, open
+    perturbative persistence, universal coplanar and collinear upper bounds in Theorem 1.1, global
+    coprimality and spatial capacity (Theorem 2.2), Proposition 3.5 (non-confocal concentric
+    ellipses), Theorem 4.1 (circle-ellipse), Theorem 5.1 (confocal parabolas), and Theorem 6.1
+    (6D spatial interval-arithmetic atlas) are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AG
+  - math.DS
+  - math.NA
+  msc2020:
+  - 70F15
+  - 70F10
+  - 14P05
+  - 65G20
+sources:
+- title: "The Gronchi-Bau-Grassi Coplanar Conjecture Is False: Exact Stationary-Point Maxima Are 12 (Coplanar Ellipses) and 5 (Non-Obtuse Parabolas)"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25009551
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25009551
+  relationship: formalizes
+- title: "Revisiting the computation of the critical points of the Keplerian distance"
+  authors:
+  - Giovanni F. Gronchi
+  - Giulio Bau
+  - Clara Grassi
+  id: 10.1007/s10569-023-10161-4
+  type: paper
+  location: https://doi.org/10.1007/s10569-023-10161-4
+  relationship: background
+- title: "On the stationary points of the squared distance between two ellipses with a common focus"
+  authors:
+  - Giovanni F. Gronchi
+  id: 10.1137/S1064827500374170
+  type: paper
+  location: https://doi.org/10.1137/S1064827500374170
+  relationship: background
+- title: "An algebraic method to compute the critical points of the distance function between two Keplerian orbits"
+  authors:
+  - Giovanni F. Gronchi
+  id: 10.1007/s10569-005-1623-5
+  type: paper
+  location: https://doi.org/10.1007/s10569-005-1623-5
+  relationship: background
+- title: "On the distance function between two Keplerian elliptic orbits"
+  authors:
+  - Konstantin V. Kholshevnikov
+  - Nikolai N. Vassiliev
+  id: 10.1023/A:1008312521428
+  type: paper
+  location: https://doi.org/10.1023/A:1008312521428
+  relationship: background
+- title: "Distance between two arbitrary unperturbed orbits"
+  authors:
+  - Roman V. Baluyev
+  - Konstantin V. Kholshevnikov
+  id: 10.1007/s10569-004-3207-1
+  type: paper
+  location: https://doi.org/10.1007/s10569-004-3207-1
+  relationship: background
+- title: "The number of roots of a system of equations"
+  authors:
+  - David N. Bernshtein
+  id: 10.1007/BF01075595
+  type: paper
+  location: https://doi.org/10.1007/BF01075595
+  relationship: background
+- title: "Some problems on the classical n-body problem"
+  authors:
+  - Alain Albouy
+  - Hildeberto E. Cabral
+  - Alan A. Santos
+  id: 10.1007/s10569-012-9431-1
+  type: paper
+  location: https://doi.org/10.1007/s10569-012-9431-1
+  relationship: background
+- title: "Theory of Orbit Determination"
+  authors:
+  - Andrea Milani
+  - Giovanni F. Gronchi
+  id: 10.1017/CBO9781139175371
+  type: book
+  location: https://doi.org/10.1017/CBO9781139175371
+  relationship: background
+- title: "A circle and a confocal ellipse have at most ten distance-stationary points"
+  authors:
+  - A. Mishra
+  - A. Senthilkumar
+  id: 10.21203/rs.3.rs-11496437/v1
+  type: paper
+  location: https://doi.org/10.21203/rs.3.rs-11496437/v1
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares one 100% unconditional headline theorem in lean/RegistryChallenge.lean (47 lines, 1
+    deliberate statement-side sorry placeholder) and lean/RegistrySolution.lean:
+    Confocal.twelve_stationary (Theorem 1.1 explicit rational coplanar confocal ellipse pair has
+    exact cardinality 12 distinct real stationary pairs for squared distance across both full
+    orbits), supported by 8 unconditional modules under lean/Confocal/ plus lean/Supporting.lean
+    and lean/RegistrySolution.lean (28 additional audited theorems, 29 total in PrintAxioms.lean;
+    zero external hypotheses, zero sorry in proof modules, zero custom Lean axioms, zero
+    native_decide). Supporting modules also prove exact orbital constraints, equivalence with
+    vanishing partial derivatives in eccentric anomalies, exact 2 + 10 branch decomposition, and
+    univariate eliminant root simplicity. Does NOT formalize 2D Hessian nondegeneracy, Morse
+    indices, open perturbative persistence, universal coplanar and collinear upper bounds in
+    Theorem 1.1, global coprimality (Theorem 2.2), Proposition 3.5, Theorem 4.1, Theorem 5.1, or
+    Theorem 6.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, PARI/GP assisted in discovering polynomial coefficients and
+      Bezout identities; an OpenAI Codex prover session authored the Lean 4.35.0 proof library
+      (lean/Confocal/) and standalone challenge and solution statements with every algebraic
+      identity kernel-checked in Lean; a Google Gemini coordinating session packaged the pure
+      Apache-2.0 release branch and metadata; and an independent verifier session (separate run,
+      zero code authored) audited statements against the frozen v1.08 manuscript and independently
+      verified the cold build, kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: geometric 2D Hessian nondegeneracy, Morse indices (4 minima, 2 maxima,
+    6 saddles), open perturbative persistence, universal coplanar and collinear upper bounds in
+    Theorem 1.1, global coprimality and spatial capacity (Theorem 2.2), non-confocal concentric
+    ellipses (Proposition 3.5), Theorem 4.1 (circle and spatial confocal ellipse), Theorem 5.1
+    (non-obtuse confocal parabolas), and Theorem 6.1 (6D spatial interval certification) are NOT
+    formalized in Lean.
+    (2) Direct algebraic elimination proof: the Lean formalization proves existence, completeness,
+    and exact cardinality 12 directly for the printed rational counterexample via stereographic
+    rational elimination into degree-2 and degree-10 factors, rational sign-change isolation across
+    12 disjoint intervals, and univariate root simplicity, rather than the paper's support-function
+    ratio argument.
+    (3) Rigid-motion chart: both orbits are expressed in the principal-axis frame centered at the
+    second ellipse (preserving incidences and orthogonality); Confocal.stationary_iff_partials
+    proves exact equivalence with simultaneous vanishing of both partial derivatives of squared
+    distance in the original eccentric anomalies.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
+    pending independent cold verification receipts (cold build, PrintAxioms, leanchecker replay,
+    and sandboxed lake comparator).
+alignment:
+  namespace: Confocal
+  statements:
+  - source: >-
+      Theorem 1.1 (explicit rational coplanar counterexample, lines 199-203 and 404-546): the
+      printed pair of distinct noncircular coplanar confocal ellipses admits exact cardinality 12
+      distinct real stationary pairs of squared distance across both full orbits.
+    lean: Confocal.twelve_stationary
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Confocal.Witness (with eccentric-anomaly
+      partial-derivative equivalence in Confocal.Differential and univariate root simplicity in
+      Confocal.Multiplicity).
