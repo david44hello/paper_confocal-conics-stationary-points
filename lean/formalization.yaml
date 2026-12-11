@@ -173,9 +173,16 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
-    pending independent cold verification receipts (cold build, PrintAxioms, leanchecker replay,
-    and sandboxed lake comparator).
+    Independent statement audit against frozen v1.08 manuscript and independent cold verification
+    on Lean 4.35.0 / Mathlib v4.35.0 passed with zero defects, zero errors, and zero warnings:
+    cold scripts/check.sh (3252 jobs, 10 zero-sorry proof modules; RegistryChallenge 1048 jobs
+    with 1 deliberate statement-side sorry), PrintAxioms.lean (29/29) + independent public-theorem
+    axiom probe (29/29) strictly [propext, Classical.choice, Quot.sound], leanchecker .olean
+    replay (8/8 leaf modules accepted), and sandboxed bwrap lake comparator (4/4 PASS across 7/7
+    kernels: standard 3146 jobs, external standalone nanoda 0.4.32, --paranoid with Lean paranoid
+    + lean4lean 16838 decls + nanoda + con-leche --verified 16841 decls + con-ron --verified
+    16841 decls + Lean default, and negative-control rejection exit 1 on mutated
+    Confocal.twelve_stationary).
 alignment:
   namespace: Confocal
   statements:

@@ -50,6 +50,24 @@ Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
 
 ## 4. Verification
 
-See `scripts/check.sh`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, and `AUDIT_NOTES.md`. Pending
-independent cold verification receipts (`scripts/check.sh`, `PrintAxioms.lean`, independent
-`leanchecker` `.olean` replay, and sandboxed `bwrap` `lake comparator` across all kernels).
+See `scripts/check.sh`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, and `AUDIT_NOTES.md`. Independently
+verified from a clean cold checkout on Lean `4.35.0` / Mathlib `v4.35.0` with zero code defects,
+zero errors, and zero warnings:
+
+- **Cold `bash scripts/check.sh`:** `FROZEN_STATEMENTS_SHA256SUMS` `3/3 OK`, `Build completed
+  successfully (3252 jobs)`, `0` errors and `0` warnings across all `10` zero-sorry proof modules
+  (`RegistryChallenge` `1,048` jobs with the exact `1` deliberate statement-side `sorry`
+  placeholder), `Verified 29 named axiom reports`.
+- **Kernel axiom audits:** `PrintAxioms.lean` (`29/29`) and an independent all-declarations axiom
+  probe (`29/29` public theorems) all report strictly standard axioms
+  (`[propext, Classical.choice, Quot.sound]`, zero custom axioms, zero `native_decide`).
+- **Independent `leanchecker` `.olean` replay:** `8/8` leaf modules accepted
+  (`Confocal.{Geometry, Chart, Count, Differential, Elimination, Factors, Multiplicity, Witness}`).
+- **Sandboxed `bwrap` `lake comparator` suite (`4/4` PASS, `7/7` kernels, `Confocal.twelve_stationary`):**
+  - Standard (`3,146` jobs): `Your solution is okay!` (Lean default kernel).
+  - External standalone `nanoda 0.4.32`: `Your solution is okay!`.
+  - Paranoid (`--paranoid`): `Your solution is okay!` across all `6/6` bundled kernels (`Lean
+    paranoid`, `lean4lean` `16,838` declarations, `nanoda`, `con-leche --verified` `16,841`
+    declarations, `con-ron --verified` `16,841` declarations, and `Lean default`).
+  - Negative control (mutating `ncard = 12` to `ncard = 10` in `Confocal.twelve_stationary` inside
+    `RegistryChallenge.lean`): rejected cleanly (`exit 1`, statement mismatch).
