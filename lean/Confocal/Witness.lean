@@ -49,8 +49,8 @@ theorem witness_complete (z p : Plane) (h : Stationary z p) :
       linarith [mul_comm q (slope (chart t))]
     exact ⟨t,by simp [eliminant,hn],by simp [witnessPair,chordParameter,hc,eq]⟩
 
-/-- The rational coplanar confocal ellipses in Theorem B have exactly twelve
-distinct real stationary pairs on the product of the two whole orbits. -/
+/-- The ellipses in the explicit rational example in Theorem 1.1 have exactly
+twelve distinct real stationary pairs on the product of the two whole orbits. -/
 theorem twelve_stationary :
     {x : Plane × Plane | Stationary x.1 x.2}.ncard = 12 := by
   have hi : Function.Injective witnessPair := by
