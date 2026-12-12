@@ -144,13 +144,12 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, PARI/GP assisted in discovering polynomial coefficients and
-      Bezout identities; an OpenAI Codex prover session authored the Lean 4.35.0 proof library
-      (lean/Confocal/) and standalone challenge and solution statements with every algebraic
-      identity kernel-checked in Lean; a Google Gemini coordinating session packaged the pure
-      Apache-2.0 release branch and metadata; and an independent verifier session (separate run,
-      zero code authored) audited statements against the frozen v1.08 manuscript and independently
-      verified the cold build, kernel axiom reports, and comparator checks.
+      Under the author's direction, PARI/GP helped find the polynomial coefficients and
+      Bezout identities. OpenAI Codex wrote the Lean proofs and comparison files and later
+      corrected the citations and verification notes. Google Gemini packaged the original
+      library and metadata. Separate sessions of Google Gemini for the original package
+      and OpenAI Codex for the revision check the results independently of the sessions
+      that produced the files.
 fidelity:
   divergences: >-
     (1) Partial paper scope: geometric 2D Hessian nondegeneracy, Morse indices (4 minima, 2 maxima,
@@ -172,17 +171,22 @@ review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
+  - OpenAI Codex
   notes: >-
-    Independent statement audit against frozen v1.08 manuscript and independent cold verification
-    on Lean 4.35.0 / Mathlib v4.35.0 passed with zero defects, zero errors, and zero warnings:
-    cold scripts/check.sh (3252 jobs, 10 zero-sorry proof modules; RegistryChallenge 1048 jobs
-    with 1 deliberate statement-side sorry), PrintAxioms.lean (29/29) + independent public-theorem
-    axiom probe (29/29) strictly [propext, Classical.choice, Quot.sound], leanchecker .olean
-    replay (8/8 leaf modules accepted), and sandboxed bwrap lake comparator (4/4 PASS across 7/7
-    kernels: standard 3146 jobs, external standalone nanoda 0.4.32, --paranoid with Lean paranoid
-    + lean4lean 16838 decls + nanoda + con-leche --verified 16841 decls + con-ron --verified
-    16841 decls + Lean default, and negative-control rejection exit 1 on mutated
-    Confocal.twelve_stationary).
+    The original independent audit matched Confocal.twelve_stationary to the explicit
+    example in Theorem 1.1 of v1.08. The clean build passed, all 29 theorems used only
+    standard axioms and leanchecker accepted all eight Confocal modules. Three Comparator
+    runs accepted the solution. Standard mode used Lean's default kernel. The external run
+    used standalone NanoDa 0.4.32 and Lean's default kernel. Paranoid mode used Lean in
+    default and paranoid modes, lean4lean, bundled NanoDa, con-leche and con-ron. Both
+    NanoDa runs used one implementation. A separate negative control changed 12 to 10
+    in the challenge. Comparator rejected the mismatch with exit code 1.
+    For the corrected citations, an independent OpenAI Codex session checked the clean
+    build and 29 axiom reports. The only warning was the intentional challenge placeholder.
+    The ten compiled proof modules and the full declaration export matched the original
+    results byte for byte. The same three Comparator configurations accepted the corrected
+    example. The separate 12-to-10 control again failed with a statement mismatch and exit
+    code 1.
 alignment:
   namespace: Confocal
   statements:

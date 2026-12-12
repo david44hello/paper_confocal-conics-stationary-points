@@ -50,24 +50,49 @@ Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
 
 ## 4. Verification
 
-See `scripts/check.sh`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, and `AUDIT_NOTES.md`. Independently
-verified from a clean cold checkout on Lean `4.35.0` / Mathlib `v4.35.0` with zero code defects,
-zero errors, and zero warnings:
+Run `bash scripts/check.sh` in the `lean` directory to verify the frozen inputs, build the
+library and challenge, and check the axiom reports. Run `lake comparator --config=comparator.json`
+for the standard comparison.
 
-- **Cold `bash scripts/check.sh`:** `FROZEN_STATEMENTS_SHA256SUMS` `3/3 OK`, `Build completed
-  successfully (3252 jobs)`, `0` errors and `0` warnings across all `10` zero-sorry proof modules
-  (`RegistryChallenge` `1,048` jobs with the exact `1` deliberate statement-side `sorry`
-  placeholder), `Verified 29 named axiom reports`.
-- **Kernel axiom audits:** `PrintAxioms.lean` (`29/29`) and an independent all-declarations axiom
-  probe (`29/29` public theorems) all report strictly standard axioms
-  (`[propext, Classical.choice, Quot.sound]`, zero custom axioms, zero `native_decide`).
-- **Independent `leanchecker` `.olean` replay:** `8/8` leaf modules accepted
-  (`Confocal.{Geometry, Chart, Count, Differential, Elimination, Factors, Multiplicity, Witness}`).
-- **Sandboxed `bwrap` `lake comparator` suite (`4/4` PASS, `7/7` kernels, `Confocal.twelve_stationary`):**
-  - Standard (`3,146` jobs): `Your solution is okay!` (Lean default kernel).
-  - External standalone `nanoda 0.4.32`: `Your solution is okay!`.
-  - Paranoid (`--paranoid`): `Your solution is okay!` across all `6/6` bundled kernels (`Lean
-    paranoid`, `lean4lean` `16,838` declarations, `nanoda`, `con-leche --verified` `16,841`
-    declarations, `con-ron --verified` `16,841` declarations, and `Lean default`).
-  - Negative control (mutating `ncard = 12` to `ncard = 10` in `Confocal.twelve_stationary` inside
-    `RegistryChallenge.lean`): rejected cleanly (`exit 1`, statement mismatch).
+### Original checks on the example
+
+The original verification used Lean 4.35.0 and Mathlib v4.35.0 at commit `409acce6`. The
+same Lean sources were included in `b3ed7a95`. This revision corrects both references
+to the example in Theorem 1.1, Section 3.2, equation (11), without changing any
+definition, theorem statement or proof.
+
+The clean build completed 3,252 jobs for the library. The ten proof modules had no
+errors or warnings. The challenge build completed 1,048 jobs with the expected warning
+for its one statement-side `sorry`. Both `PrintAxioms.lean` and a separate audit of the
+29 public theorems reported only `propext`, `Classical.choice` and `Quot.sound`.
+Lean's `leanchecker` also accepted the compiled files of all eight `Confocal` modules.
+
+The following three sandboxed Comparator runs accepted `Confocal.twelve_stationary`.
+
+| Configuration | Checks that accepted the solution |
+|---|---|
+| Standard | Lean in default mode |
+| External | Standalone NanoDa 0.4.32 and Lean in default mode |
+| Paranoid | Lean in paranoid and default modes, lean4lean, bundled NanoDa, con-leche and con-ron |
+
+In the paranoid run, lean4lean checked 16,838 declarations. Both con-leche and con-ron
+accepted 16,841 declarations each with `--verified`. Default and paranoid are modes of
+Lean. The standalone and bundled NanoDa runs used one checker implementation.
+
+A separate negative control changed the challenge count from 12 to 10. Comparator
+rejected the altered statement with exit code 1 because it differed from the solution.
+
+### Citation correction
+
+A separate check of the revised Lean files at `29ea0513` started with an empty build
+directory. The proof library built without warnings. Only the deliberate challenge
+placeholder produced a warning. The 29 axiom reports again listed only the three
+standard axioms. All ten compiled proof modules matched the original files byte for
+byte. The declaration exports from both builds also matched byte for byte, including
+all 119 requested names in 28,117 records. The eight original module replays therefore
+apply to the revised files. The original export was reconstructed from the retained
+build for this comparison.
+
+All three Comparator configurations in the table accepted the revised example.
+The separate negative control again changed 12 to 10 and failed with the expected
+statement mismatch and exit code 1.
