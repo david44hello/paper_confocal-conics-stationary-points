@@ -183,8 +183,9 @@ review:
     in the challenge. Comparator rejected the mismatch with exit code 1.
     For the corrected citations, an independent OpenAI Codex session checked the clean
     build and 29 axiom reports. The only warning was the intentional challenge placeholder.
-    The ten compiled proof modules and the full declaration export matched the original
-    results byte for byte. The same three Comparator configurations accepted the corrected
+    All ten main .olean files and the full declaration export matched byte for byte.
+    The separate compiler metadata changed with the docstring.
+    The same three Comparator configurations accepted the corrected
     example. The separate 12-to-10 control again failed with a statement mismatch and exit
     code 1.
 alignment:

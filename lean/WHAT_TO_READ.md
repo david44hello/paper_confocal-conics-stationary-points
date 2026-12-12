@@ -87,11 +87,11 @@ rejected the altered statement with exit code 1 because it differed from the sol
 A separate check of the revised Lean files at `29ea0513` started with an empty build
 directory. The proof library built without warnings. Only the deliberate challenge
 placeholder produced a warning. The 29 axiom reports again listed only the three
-standard axioms. All ten compiled proof modules matched the original files byte for
-byte. The declaration exports from both builds also matched byte for byte, including
-all 119 requested names in 28,117 records. The eight original module replays therefore
-apply to the revised files. The original export was reconstructed from the retained
-build for this comparison.
+standard axioms. All ten main `.olean` files matched the originals byte for byte.
+The separate `Witness.olean.server` and `Witness.olean.private` files changed with
+the docstring. The full declaration export matched the export reconstructed from
+the retained original build byte for byte, with all 119 requested names present
+in 28,117 records. The eight original module replays therefore still apply.
 
 All three Comparator configurations in the table accepted the revised example.
 The separate negative control again changed 12 to 10 and failed with the expected
