@@ -13,7 +13,7 @@ How many stationary points can the squared distance between two orbits with a co
 
 ## Lean 4 Verification
 
-Lean 4 source: [https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/v2.02/lean](https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/v2.02/lean) (checked with `lake comparator` using `nanoda` 0.4.32; registered on Palomar at [PALOMAR-2026-12-14-000038 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000038&version=1)). One statement is proved unconditionally, using only Lean's three standard axioms: the explicit pair of ellipses in Theorem 1.1(ii) has exactly twelve stationary pairs. The types of these twelve points, the upper bounds, and the other theorems are not formalized in Lean.
+Lean 4 source: [https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/main/lean](https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/main/lean) (synced unchanged from public tag `v2.02`; checked with `lake comparator` using `nanoda` 0.4.32; registered on Palomar at [PALOMAR-2026-12-14-000038 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000038&version=1)). One statement is proved unconditionally, using only Lean's three standard axioms: the explicit pair of ellipses in Theorem 1.1(ii) has exactly twelve stationary pairs. The types of these twelve points, the upper bounds, and the other theorems are not formalized in Lean.
 
 ## Data and Programs
 
@@ -23,6 +23,7 @@ The programs and the lists of boxes are available from the author on request.
 
 - `paper/P056_v2.pdf` — Compiled preprint PDF (44 pages, v2).
 - `tex/P056_v2.tex` — Complete standalone LaTeX source (`pdflatex`, three passes).
+- `lean/` — Lean 4 formalization (synced unchanged from public tag `v2.02`).
 - `timestamps/` — Cryptographic timestamp proofs (RFC 3161 + OpenTimestamps).
 - `CITATION.cff` and `SHA256SUMS` — Citation metadata and file checksums.
 
@@ -43,6 +44,8 @@ Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manife
 
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-## Rights
+## License
 
-All rights reserved.
+- The paper (`paper/`, `tex/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Earlier public files (`lean/`, prior to `v3`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (preserved from public tag `v2.02`; see `LICENSE-APACHE`).
+- New files and revised repository documentation (added from `v3` on): Copyright (C) Dave Goel 2026–now. All rights reserved.

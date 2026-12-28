@@ -1,0 +1,8 @@
+Paper location	Mathematical content	Lean declaration or scope
+Theorem 1.1, lines 199–203 and 404–546	Exactly twelve distinct real stationary pairs for the printed rational coplanar witness	Confocal.twelve_stationary
+Lines 408–416	Exact axis, eccentricity and rotation constraints	Confocal.orbit_parameters
+Lines 255–267 and 337	Two stationarity equations in angular coordinates	Confocal.stationary_iff_partials for the witness
+Lines 521–546	Two intersection roots and ten parallel-normal roots	Confocal.branch_counts, Confocal.witness_stationary, Confocal.witness_complete
+Alternate proof of Theorem 1.1 witness	Simple real roots of the witness eliminant	Confocal.simple_roots
+Remaining clauses of Theorem 1.1	Geometric nondegeneracy, Morse indices, open persistence, universal and collinear upper bounds	Outside checked scope
+Global coprimality and spatial capacity (Theorem 2.2); Proposition 3.5; Theorems 4.1, 5.1, and 6.1; remaining results	Spatial families, non-confocal concentric ellipses, parabolas and interval verification	Outside checked scope
