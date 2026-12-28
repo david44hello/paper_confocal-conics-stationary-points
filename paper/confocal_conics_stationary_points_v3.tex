@@ -83,8 +83,9 @@ How many stationary points can the squared distance between two orbits with a co
 \item \textbf{2026-11-09} --- A.~Mishra and A.~Senthilkumar, \href{https://doi.org/10.21203/rs.3.rs-11496437/v1}{doi:10.21203/rs.3.rs-11496437/v1}
 \item \textbf{2026-12-09, 11:14 UTC} --- This paper, v1: \href{https://doi.org/10.5281/zenodo.25009552}{doi:10.5281/zenodo.25009552} (latest \href{https://doi.org/10.5281/zenodo.25009551}{25009551}) $\cdot$ \href{https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/v1.08}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.00926}{Hexagon 2612.00926}
 \item \textbf{2026-12-23, 12:45 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25565693}{doi:10.5281/zenodo.25565693} $\cdot$ \href{https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/v2}{GitHub v2}
+\item \textbf{2026-12-28, 13:25 UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25717010}{doi:10.5281/zenodo.25717010} $\cdot$ \href{https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/v2.02/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000038&version=1} ). One statement is proved unconditionally, using only Lean's three standard axioms: the explicit pair of ellipses in Theorem~\ref{thm:B}(ii) has exactly twelve stationary pairs. The types of these twelve points, the upper bounds, and the other theorems are not formalized in Lean.}
+\footnotetext[2]{{\scriptsize Lean~4 source: \url{https://github.com/david44hello/paper_confocal-conics-stationary-points/tree/main/lean}}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -273,7 +274,7 @@ The independent proof of Mishra and Senthilkumar \cite{MishraSenthilkumar2026} d
 Let $\PP_1\neq\PP_2$ be two parabolas in $\R^3$ with a common focus, and let $\mathbf u_1,\mathbf u_2$ be the unit vectors from the focus toward their vertices. If $\mathbf u_1\cdot\mathbf u_2\ge 0$, that is, if the angle between the two axes is not obtuse, then $M(\PP_1,\PP_2)\le 5$. The bound is attained on an open set of pairs.
 \end{theorem}
 
-The only earlier bound that we know is $9$, from the number of complex solutions \cite{BK2005}. The proof is by hand near the boundary of the parameter space and by interval arithmetic on the rest. We do not expect the condition $\mathbf u_1\cdot\mathbf u_2\ge0$ to be necessary (Conjecture~\ref{conj:obtuse5}). Without it, the axes can become opposite, where solutions run to infinity, and we have no estimates there.
+The only earlier bound that we know is $9$, from the number of complex solutions \cite{BK2005}. The proof is by hand near the boundary of the parameter space and by interval arithmetic on the rest. The condition $\mathbf u_1\cdot\mathbf u_2\ge0$ is not necessary; see the remark after Conjecture~\ref{conj:obtuse5}. Our own proof needs it, because without it the axes can become opposite, where solutions run to infinity, and we have no estimates there.
 
 \begin{theorem}[Two ellipses in space: at most $16$ complex solutions]\label{thm:coprimality}
 Let $\EE_1\neq\EE_2$ be two noncircular ellipses in $\R^3$ with a common focus. Then the system $E_u=E_v=0$ has only finitely many complex solutions $(u,v)$ modulo $2\pi$, and their multiplicities add up to at most $16$. In particular, $M(\EE_1,\EE_2)\le 16$.
@@ -1080,7 +1081,7 @@ This is the first question of Problem~8 in \cite{ACS2012}, here with multiplicit
 We have $M(\PP_1,\PP_2)\le5$ for all pairs of distinct parabolas in $\R^3$ with a common focus whose axes do not point in opposite directions.
 \end{conjecture}
 
-Theorem~\ref{thm:C} proves this when $\mathbf u_1\cdot\mathbf u_2\ge0$. In $10{,}000$ examples with $\mathbf u_1\cdot\mathbf u_2<0$, with random directions and random $\lambda\in[0.02,1]$, we did not find more than five stationary points.
+Theorem~\ref{thm:C} proves this when $\mathbf u_1\cdot\mathbf u_2\ge0$. In $10{,}000$ examples with $\mathbf u_1\cdot\mathbf u_2<0$, with random directions and random $\lambda\in[0.02,1]$, we did not find more than five stationary points. Subsequent to the posting of version~2 of this paper, Y.~Roguski~\cite{Roguski2026} proved the remaining strictly obtuse case $-1<\mathbf u_1\cdot\mathbf u_2<0$ by a computer-assisted proof formalized in Lean~4; together with Theorem~\ref{thm:C}, this settles Conjecture~\ref{conj:obtuse5}.
 
 \begin{conjecture}[A parabola and an ellipse]\label{conj:mixed10}
 We have $M(\PP,\EE)\le10$ for every parabola $\PP$ and every noncircular ellipse $\EE$ in $\R^3$ with a common focus.
@@ -1098,7 +1099,7 @@ Our example lies in the regime $\beta_1\ll\omega\lesssim\beta_2\ll1$. Are there 
 There are programs for Proposition~\ref{prop:compact} and Theorem~\ref{thm:E}, complete lists of the boxes, a table with the result for each of the $76{,}800$ boxes in the proof of Theorem~\ref{thm:E}, and instructions for repeating the computations. The page \url{https://doi.org/10.5281/zenodo.25009551} says where to find them or how to request them.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+We thank Yanni Roguski for correspondence. This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \appendix
 
@@ -2193,7 +2194,7 @@ The discussion of coplanar ellipses with major axes on one line left out the cas
 Some theorems have new numbers. Theorems 2.2, 4.1, 5.1, and 6.1 of the first version are now Theorems~\ref{thm:coprimality}, \ref{thm:A}, \ref{thm:C}, and~\ref{thm:E}. Theorems A.1, A.2, and A.3 are now parts (a), (b), and (c) of Theorem~\ref{thm:collars}. Proposition~3.5 is now Proposition~\ref{prop:nonconfocal16}, and Conjectures 7.1, 7.2, and 7.3 are now Conjectures~\ref{conj:spatial12}, \ref{conj:mixed10}, and~\ref{conj:obtuse5}.
 
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 
 \bibitem{ACS2012}
 A.~Albouy, H.~E.~Cabral, and A.~A.~Santos,
@@ -2248,6 +2249,12 @@ A.~Mishra and A.~Senthilkumar,
 \emph{A circle and a confocal ellipse have at most ten distance-stationary points},
 Research Square preprint, 9~November~2026,
 \url{https://doi.org/10.21203/rs.3.rs-11496437/v1}
+
+\bibitem{Roguski2026}
+Y.~Roguski,
+\emph{Five stationary pairs for confocal parabolic orbits},
+report and Lean~4 repository, December~2026,
+\url{https://github.com/Its-Mr-Y/five-stationary-pairs}
 
 \end{thebibliography}
 
