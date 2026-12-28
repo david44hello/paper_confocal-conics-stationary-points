@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-28 13:26:01 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 4f9ed9d60865f33077f59097cb53a8a7368b40073f567135ec83a95dbc2e9658
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-28 13:25:55 UTC (signed by DigiCert, serial 0x8010C7F1C97D15417FFCD5AD7798116D; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-28 13:25 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #982006 at 2026-12-28 13:35:03 UTC (block hash 000000000000000000015b4726d08159bf35feff0e4d5df15046ff3aafbdc127; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 4f9ed9d60865f33077f59097cb53a8a7368b40073f567135ec83a95dbc2e9658) at 2026-12-28 13:25:55 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): confocal_conics_stationary_points_v3.pdf.tsr certifies confocal_conics_stationary_points_v3.pdf (SHA-256 b51eb34ed5911918252bd56547e4f1842c91e35bcba24842291a9e222b45cf07) at 2026-12-28 13:25:55 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 4f9ed9d60865f33077f59097cb53a8a7368b40073f567135ec83a95dbc2e9658) — Pending Bitcoin confirmation — submitted 2026-12-28 13:25 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): confocal_conics_stationary_points_v3.pdf.ots certifies confocal_conics_stationary_points_v3.pdf (SHA-256 b51eb34ed5911918252bd56547e4f1842c91e35bcba24842291a9e222b45cf07) — Pending Bitcoin confirmation — submitted 2026-12-28 13:25 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 4f9ed9d60865f33077f59097cb53a8a7368b40073f567135ec83a95dbc2e9658) — Confirmed in Bitcoin block #982006 at 2026-12-28 13:35:03 UTC (block 000000000000000000015b4726d08159bf35feff0e4d5df15046ff3aafbdc127).
+- OpenTimestamps (.ots): confocal_conics_stationary_points_v3.pdf.ots certifies confocal_conics_stationary_points_v3.pdf (SHA-256 b51eb34ed5911918252bd56547e4f1842c91e35bcba24842291a9e222b45cf07) — Confirmed in Bitcoin block #982006 at 2026-12-28 13:35:03 UTC (block 000000000000000000015b4726d08159bf35feff0e4d5df15046ff3aafbdc127).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
